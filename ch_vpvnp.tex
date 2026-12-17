@@ -1,0 +1,253 @@
+\chapter[VP versus VNP and P = RP]{VP versus VNP: What a Claimed Algebraic Separation Would Say About P = RP}
+\label{ch:vpvnp}
+
+The paper discussed in this chapter is unrefereed, and no human mathematician has checked its proof. Everything below that depends on it is conditional on it.
+
+In 2026 Anthropic released a paper, \emph{VP $\neq$ VNP over every field}, together with a Lean 4 formalization \cite{Claude26}. It claims an unconditional superpolynomial lower bound for general arithmetic circuits that compute the permanent and the Hamiltonian cycle polynomial. If the claim stands it settles Valiant's conjecture \cite{Val79}, the algebraic shadow of $\Pc \neq \NP$, after nearly fifty years. The authors are explicit that it does not settle $\Pc$ versus $\NP$. It does not settle $\Pc$ versus $\RP$ either.
+
+On the same day OpenAI posted a separate AI written paper, \emph{VP and VNP are different}, with a Lean development \cite{OAI26b}; it claims a border circuit lower bound $\exp(\Omega((\log n)^{5/4}))$ for an explicit $\VNP$ family over every field, transferred to $\HC$ and to the permanent outside characteristic $2$. We have not examined it, and its repository states that later preprints subsume it. A bound of this form would give, by the argument of Section~\ref{vp:sec:pit}, an identity test in time $2^{2^{O((\log n)^{4/5})}}$, slower than the one from Claimed Theorem~\ref{vp:thm:main}.
+
+This chapter places the claim inside the programme of this book, whose thesis is that Monte Carlo counting, and vertical likelihood sampling in particular, is the right lens on $\Pc = \RP$. The claimed theorem separates exact algebraic counting, which it asserts is expensive, from randomized evaluation on Boolean inputs, which it leaves untouched. If it is correct, then through the hardness versus randomness theorem of Kabanets and Impagliazzo \cite{KI} it would yield a deterministic identity test for low degree circuits in time $2^{2^{O((\log n)^{3/4})}}$, a consequence the paper mentions and does not pursue. If correct, it would also discharge the arithmetic lower bound that a proof of $\Pc = \RP$ was known to imply.
+
+We treat the claim as one whose Lean development, according to its repository, is accepted by the Lean kernel; a reader must still compare its Lean statement with the mathematics, and every consequence drawn from it is conditional on it. Section~\ref{vp:sec:claim} states the claim, Section~\ref{vp:sec:classes} recalls randomized polynomial time, Section~\ref{vp:sec:proof} gives a reader's map of the proof, Section~\ref{vp:sec:boolean} explains why Boolean computation is untouched, and Section~\ref{vp:sec:pit} derives from the claim a conditional deterministic identity test. The Monte Carlo side of the programme, the design principles and the open problems are in Chapter~\ref{ch:vpmc}; the large deviation theory of the attack count is in Chapter~\ref{ch:attacks}.
+
+\section{The Claim}\label{vp:sec:claim}
+
+For an $m \times m$ matrix of indeterminates $x = (x_{ij})$ the permanent and the Hamiltonian cycle polynomial are
+\[
+\PERM_m = \sum_{\sigma \in S_m} \prod_{i=1}^m x_{i,\sigma(i)}, \qquad
+\HC_m = \sum_{\sigma \ \text{an $m$ cycle}} \prod_{i=1}^m x_{i,\sigma(i)} .
+\]
+An arithmetic circuit over a field $k$ is a list of polynomials, each a variable, a constant of $k$, or the sum or product of two earlier entries. Its size is the length of the list. It must compute the polynomial as a formal object, so it is correct on every input from every extension of $k$, not only on $\{0,1\}$. A family $(f_n)$ is in $\VP$ if the number of variables, the degree and the circuit size are polynomially bounded. It is in $\VNP$ if
+\begin{equation}\label{vp:eq:vnp}
+f_n(x) = \sum_{e \in \{0,1\}^{r(n)}} g_n(x,e) \qquad \text{for a family } (g_n) \text{ in } \VP .
+\end{equation}
+
+\begin{claimedthm}[Claude (Anthropic), 2026, unrefereed; Lean name \texttt{thm\_allfields}]\label{vp:thm:main}
+There is an absolute constant $c > 0$ such that for every characteristic $p$ there is $m_0$ with the following property. Over every field of characteristic $p$ and for every $m \ge m_0$, every arithmetic circuit for $\HC_m$, and every circuit for $\PERM_m$ when $p \neq 2$, has more than
+\[
+m^{c(\log m)^{1/3}} = 2^{c(\log m)^{4/3}}
+\]
+gates. Here $\log = \log_2$, as in the paper. The same bound holds for circuits that only approximate, in the sense of border complexity. If correct, this gives $\VP \subsetneq \VNP$ and $\VNP \not\subseteq \overline{\VP}$ over every field. As of December 2026 no human mathematician has checked the proof \cite{Claude26}.
+\end{claimedthm}
+
+Four features of the statement matter for us.
+
+\emph{Quasipolynomial, not exponential.} The bound is $2^{\Theta((\log m)^{4/3})}$, far below Ryser's upper bound $2^{O(m)}$. Section~\ref{vp:sec:pit} shows that the exponent $4/3$ is what fixes the speed of the derandomization it would imply.
+
+\emph{Almost everywhere, but ineffective.} The bound holds for all $m \ge m_0$, not merely for infinitely many $m$. But $m_0$ is not computed: in one branch of the proof it depends on an integer $\mu$ whose existence comes from compactness, and the functionals used are known to exist only by Zorn's lemma.
+
+\emph{Asymptotic in earnest.} In the branch where the constant is explicit, the paper's Theorem E.11 gives more than $2^{(\log m)^{4/3}/1600^2}$ gates. This exceeds the trivial bound $m^2$, the number of variables, only when $(\log m)^{1/3} > 2 \cdot 1600^2$, that is, when $\log_2 m > 8 \cdot 1600^6 \approx 1.3 \times 10^{20}$. The claimed theorem is a statement about the limit and gives no information about any matrix that will ever be written down.
+
+\emph{Every field, including characteristic zero.} Circuits over $\mathbb{Q}$ with arbitrary rational constants are covered, so circuits over $\mathbb{Z}$ are covered too. This is the setting of identity testing.
+
+\section{Randomized Polynomial Time}\label{vp:sec:classes}
+
+\subsection{The classes}
+
+\begin{definition}
+A language $A$ is in $\RP$ if there is a polynomial time probabilistic machine $M$ with $\PP[M(x) \text{ accepts}] \ge 1/2$ for $x \in A$ and $\PP[M(x) \text{ accepts}] = 0$ for $x \notin A$. The class $\coRP$ consists of the complements, and $\ZPP$, the class of zero error algorithms, equals $\RP \cap \coRP$. $\BPP$ allows error at most $1/3$ on both sides. Thus $\Pc \subseteq \RP \subseteq \NP$ and $\RP \cup \coRP \subseteq \BPP$.
+\end{definition}
+
+An $\RP$ machine is a sampler: its acceptance event has probability at least one half when a witness exists and zero otherwise. The statement $\Pc = \RP$ says every such sampler can be replaced by a deterministic search of polynomial length.
+
+\begin{definition}
+A fully polynomial randomized approximation scheme (FPRAS) for a function $f$ is a randomized algorithm that on input $x$ and $\varepsilon > 0$ returns $\hat f$ with $\PP[(1-\varepsilon) f(x) \le \hat f \le (1+\varepsilon) f(x)] \ge 3/4$ in time polynomial in $|x|$ and $1/\varepsilon$.
+\end{definition}
+
+An FPRAS has two sided error, so it is an object of $\BPP$ type. It becomes an $\RP$ algorithm for the decision problem ``is $f(x) > 0$'' when the estimator is zero whenever $f$ is.
+
+\subsection{The classical algorithms}
+
+It helps to have the short list of randomized algorithms in view, with what became of each.
+
+\begin{table}[h]
+\centering
+\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{p{2.5cm}p{3.6cm}p{4.2cm}}
+\toprule
+Problem & Randomized algorithm & Deterministic status \\
+\midrule
+Primality & Solovay and Strassen \cite{SolovayStrassen}; Miller \cite{Miller} and Rabin \cite{Rabin} ($\coRP$) & in $\Pc$: Agrawal, Kayal and Saxena \cite{AKS}; earlier under GRH (Miller) \\
+Identity testing & Schwartz \cite{SchwartzZippel}, Zippel \cite{Zippel}, DeMillo and Lipton \cite{DeMilloLipton78} ($\coRP$) & open; subexponential if the claimed separation holds (Section~\ref{vp:sec:pit}) \\
+Perfect matching & Lovász \cite{Lovasz79}, by a random determinant & in $\Pc$ (Edmonds \cite{Edmonds}); deterministic NC open, quasi NC known (Fenner, Gurjar and Thierauf; Svensson and Tarnawski) \\
+DNF counting & Karp and Luby \cite{KL} (FPRAS) & quasipolynomial schemes known \\
+Sampling versus counting & Jerrum, Valiant and Vazirani \cite{JVV} & equivalence for self reducible problems \\
+Volume & Dyer, Frieze and Kannan \cite{DFK} (FPRAS) & impossible in the oracle model \\
+Permanent, entries $\ge 0$ & Jerrum, Sinclair and Vigoda \cite{JSV} (FPRAS) & only $c^n$ factors known, $c > 1$ \\
+\bottomrule
+\end{tabular}
+\caption{Randomized polynomial time algorithms and their derandomizations.}
+\label{vp:tab:rp}
+\end{table}
+
+Three lessons follow. First, derandomization has happened: primality left $\RP \cup \coRP$ for $\Pc$ in 2002, and under GRH it had done so in 1976. Second, where it has not happened, the gap is wide. The best deterministic polynomial time approximations of the permanent of a nonnegative matrix are within a factor $e^n$ (Linial, Samorodnitsky and Wigderson \cite{LSW00}), later $2^n$ and $\sqrt2^{\,n}$ (Gurvits and Samorodnitsky \cite{GS14}; Anari and Rezaei \cite{AR19}), against $1 + \varepsilon$ with randomness. Third, the matching row shows the two faces of one polynomial. A bipartite graph has a perfect matching if and only if its symbolic determinant is a nonzero polynomial, which is an identity test; counting the matchings is the permanent. Deciding is easy; counting exactly is hard.
+
+\begin{lemma}[Schwartz, Zippel, DeMillo and Lipton]\label{vp:lem:SZ}
+Let $f \in k[x_1, \dots, x_N]$ be nonzero of total degree $d$ and let $T \subseteq k$ be finite. If $a$ is uniform on $T^N$ then $\PP[f(a) = 0] \le d/|T|$.
+\end{lemma}
+
+The lemma puts $\PIT$, the set of arithmetic circuits over $\mathbb{Z}$ that compute the zero polynomial, in $\coRP$: for circuits of polynomial degree take $|T| \ge 2d$ and evaluate once; for general circuits, whose degree and values can be exponential, evaluate modulo a random prime as well (Ibarra and Moran \cite{IbarraMoran83}). It is the simplest Monte Carlo algorithm there is, a single draw with one sided error. Any proof of $\Pc = \RP$ contains a deterministic polynomial time algorithm for $\PIT$. This makes $\PIT$ the test case for our thesis. Low degree $\PIT$ restricts to circuits of size $n$ whose formal degree is at most a fixed polynomial in $n$.
+
+\section{How the Proof Works}\label{vp:sec:proof}
+
+We give a reader's map, enough to see which steps could bear on randomized computation. Details are in the paper's appendices and the Lean files.
+
+\subsection{Spectral points and prices}
+The key objects are functionals in the spirit of Strassen's asymptotic spectrum \cite{Str88}. For a finite set $V$ of parties, a spectral point $\varphi$ assigns a number $\varphi(t) \ge 0$ to every tensor $t$ with one index per party. It is normalized, multiplicative under tensor products, and subadditive over sums of restrictions. On the wire $\langle q \rangle_{uv}$, the $q \times q$ identity joining parties $u$ and $v$, one has $\varphi(\langle q\rangle_{uv}) = q^{d_\varphi(u,v)}$ for a pseudometric $d_\varphi$ with values in $[0,1]$. A network of wires therefore has $\log \varphi$ equal to its length, meaning the sum of wire sizes times the distances between their ends. A price is a limit of scaled metrics $c\, d_\varphi$.
+
+\subsection{From circuits to geometry}
+A tensor of rank at most $r$ across a split of the parties is a restriction of a hub network whose middle wire has dimension $r$. A circuit with $L$ gates for a polynomial that is linear in $k$ blocks writes it as a sum of at most $2^k$ pieces, each of rank at most $L$ across a balanced split, as in classical depth reduction. So for a polynomial $f$ whose tensor is a product of wires, and some balanced set $S$ with hubs $o_S, o_S'$,
+\[
+\text{length of } f \;\le\; k + \text{length of wires to the hubs} + d_\varphi(o_S, o_S')\log L ,
+\]
+and $\log L$ must be large if some price makes $f$ long while the hubs are close.
+
+\subsection{Curvature and the two cases}
+An integer tensor identity for two crossing wires shows that every price obeys the inequality of Bruhat and Tits,
+\[
+|zy|^2 \le \tfrac12 |zx|^2 + \tfrac12 |zx'|^2 - \tfrac14 |xx'|^2 \qquad (y \text{ a midpoint of } x, x'),
+\]
+so prices are CAT(0) metrics, of nonpositive curvature. Within nonpositive curvature the paper shows that at least one of two hypotheses on the field must hold. It is not known which, even over $\mathbb{R}$.
+\begin{itemize}
+\item \emph{Flat case.} Euclidean configurations are prices. Take the polynomial $f_{k,\ell}$ of a complete graph on $k$ nodes whose edges carry $\ell$ bit strings. A constant fraction of its wires cross every balanced set, and the comparison of lengths gives $\log L \ge \ell k^{3/2}/16$. With $k = r^2$ and $\ell = 100 r$ one has $\log m \asymp r^3$ and $\log L \asymp r^4$, which is the $(\log m)^{4/3}$ exponent.
+\item \emph{Contracting case.} A Poincaré inequality on unitriangular groups over $\mathbb{F}_2$, together with Strassen duality, gives rerouting laws that cut every weighted nondeterministic computation into short pieces. A small circuit for the permanent would then accelerate all such computations at every scale, and a diagonal argument refutes this: a program applied to itself would have a value $V$ with $V = 1 + V$ in a nonzero ring. This branch gives the stronger bound $2^{c(\log m)^2/\log\log m}$.
+\end{itemize}
+A reader from Markov chain theory will recognize the second branch. A Poincaré inequality on a finite group, bounding the mean square distance of two random elements by the mean square displacement under generators, is a spectral gap statement of the kind Diaconis and his coauthors use to bound mixing times (Section~\ref{vp:sec:diaconis}). Here it is applied to metrics, not to functions.
+
+\subsection{Where the permanent and the circuit enter}
+The permanent is used only through Valiant's completeness. Both $f_{k,\ell}$ and the run polynomial $\Phi$ of the contracting case are clause sums, sums over bit vectors of products of local weights, so a circuit for $\PERM_m$ gives circuits of comparable size for them by substitution. This is the step that fails for the determinant. The circuit itself is opened at exactly two places: the balanced decomposition in the flat case and a low degree evaluation lemma in the contracting case. Both read the polynomial computed at every gate as a formal expression. Section~\ref{vp:sec:boolean} turns on this fact.
+
+\section{Why the Boolean World Is Untouched}\label{vp:sec:boolean}
+
+The paper's Section 2.5 explains exactly why the argument says nothing about Turing machines. A Boolean circuit for $\HC_m$ is an arithmetic circuit over $\mathbb{F}_2$ that must be correct only on $\{0,1\}^{m^2}$. It may compute any
+\[
+g = \HC_m + \sum_{i} (x_i^2 - x_i)\, h_i ,
+\]
+and the two steps that look inside the circuit see the multilinear and low degree parts of $g$. These need have nothing to do with those of $\HC_m$. For example $(x_{11}^2 - x_{11})x_{21}\cdots x_{k1}$ vanishes on the cube, yet its multilinear part is $-x_{11}x_{21}\cdots x_{k1}$.
+
+\begin{remark}[Three freedoms]\label{vp:rem:freedoms}
+Compared with an arithmetic circuit for $\PERM_m$, a Monte Carlo algorithm for the permanent of a $0/1$ matrix may (i) be correct only on the cube, (ii) branch on bits, compare and reject, operations with no polynomial counterpart, and (iii) return an answer that is wrong with small probability or accurate only to a relative error $\varepsilon$. Claimed Theorem~\ref{vp:thm:main} constrains none of these. Freedom (i) alone already defeats the proof, as the display above shows.
+\end{remark}
+
+So the claimed theorem by itself neither supports nor refutes $\Pc = \RP$. Its bearing on randomness is indirect, and runs through identity testing.
+
+\section{Identity Testing: The Bridge to RP}\label{vp:sec:pit}
+
+\subsection{The theorems of Kabanets and Impagliazzo}
+
+% KI04: the theorem numbers 18 and 31 are those of the STOC 2003 version; the numbering of the journal version (Computational Complexity 13, 2004) is awaiting a check against the published text.
+Part (a) of the theorem of Kabanets and Impagliazzo \cite[Theorem~18 of the STOC 2003 version]{KI} is Theorem~\ref{thm:KI}, which they prove under the weaker hypothesis that $\PIT$ has a nondeterministic subexponential time algorithm: then either $\NEXP \not\subseteq \Ppoly$ or the permanent has no polynomial size arithmetic circuits; in particular, if $\Pc = \RP$ then one of these two lower bounds holds. We also need the converse.
+
+\begin{theorem}[Kabanets and Impagliazzo, part (b) {\cite[Theorem~31 of the STOC 2003 version]{KI}}]\label{vp:thm:KIb}
+If the permanent requires superpolynomial size arithmetic circuits, then identity testing of arithmetic formulas can be done in deterministic subexponential time, for infinitely many input lengths. The same argument applies to circuits of polynomial formal degree; Proposition~\ref{vp:prop:pit} carries it out under the claimed theorem.
+\end{theorem}
+
+In its general form, part (b) assumes hardness only for infinitely many $m$ and so yields a test that is guaranteed only for infinitely many input lengths. Claimed Theorem~\ref{vp:thm:main} would give more: hardness for all $m \ge m_0$, with explicit quasipolynomial growth. Figure~\ref{vp:fig:map} shows how the pieces fit.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+  box/.style={draw, rounded corners=2pt, align=center, font=\footnotesize, inner sep=4pt, text width=3.1cm},
+  arr/.style={-{Latex[length=2mm]}, semithick},
+  lab/.style={font=\scriptsize, align=center}]
+\node[box] (thm) at (0,0) {$\PERM_m$ needs $2^{c(\log m)^{4/3}}$ gates (Claimed Theorem~\ref{vp:thm:main})};
+\node[box] (pit) at (5.4,0) {low degree $\PIT$ in time $2^{2^{O((\log n)^{3/4})}}$ (Proposition~\ref{vp:prop:pit})};
+\node[box] (prp) at (5.4,-2.6) {$\Pc = \RP$};
+\node[box] (lb) at (0,-2.6) {$\NEXP \not\subseteq \Ppoly$ or $\PERM$ hard};
+\node[box] (vc) at (0,1.4) {$\VP \neq \VNP$ over $\mathbb{C}$};
+\node[box] (np) at (0,3.0) {$\NP \not\subseteq \Ppoly$, with GRH};
+\node[box] (pnp) at (5.4,2.5) {$\Pc \neq \NP$};
+\draw[arr] (thm) -- node[lab, above] {KI (b)} (pit);
+\draw[arr] (prp) -- node[lab, above] {KI (a)} (lb);
+\draw[arr] (thm) -- node[lab, right] {if the claim holds} (lb);
+\draw[arr] (np) -- node[lab, right] {Bürgisser} (vc);
+\draw[arr, dashed] (thm) -- node[lab, above, sloped] {no implication known} (pnp);
+\draw[arr, dashed] (pit) -- node[lab, right] {gap: time, degree,\\ all of $\RP$} (prp);
+\end{tikzpicture}
+\caption{The logical position of the claimed theorem; arrows leaving it hold only if the claim is correct. Solid arrows are implications; dashed arrows mark what is missing. If correct, the claimed theorem supplies the arithmetic disjunct that Kabanets and Impagliazzo showed a proof of $\Pc = \RP$ would have to deliver.}
+\label{vp:fig:map}
+\end{figure}
+
+\subsection{Consequence one: an obstruction removed}
+
+Before the claimed theorem, part (a) was read as a barrier: anyone proving $\Pc = \RP$ would at the same time prove a circuit lower bound thought to be out of reach. If Claimed Theorem~\ref{vp:thm:main} is correct, the second disjunct of (a) would hold unconditionally, over $\mathbb{Z}$ and with arbitrary constants.
+
+\begin{corollary}\label{vp:cor:barrier}
+Assume Claimed Theorem~\ref{vp:thm:main}. Then the implication ``$\Pc = \RP$ implies a new circuit lower bound'' of \cite{KI} would be discharged: its arithmetic conclusion would already hold.
+\end{corollary}
+
+This does not remove every barrier. For promise problems, Impagliazzo, Kabanets and Wigderson \cite{IKW02} showed that derandomizing promise $\BPP$, even in nondeterministic subexponential time, implies $\NEXP \not\subseteq \Ppoly$, which is a Boolean statement. That implication is unaffected. The point for this book is narrower. If the claim is correct, a Monte Carlo route to $\Pc = \RP$ for languages would no longer be known to require proving an unknown arithmetic lower bound first.
+
+\subsection{Consequence two: a deterministic identity test}
+
+We now make part (b) quantitative. The following is our derivation from Claimed Theorem~\ref{vp:thm:main}, along the lines of \cite{KI}. It is not in the paper, and we flag the points that need checking in Remark~\ref{vp:rem:caveats}.
+
+\begin{proposition}\label{vp:prop:pit}
+Assume Claimed Theorem~\ref{vp:thm:main}. Fix $b \ge 1$. There is a deterministic algorithm that, given an arithmetic circuit $C$ over $\mathbb{Z}$ of size $n$ and formal degree at most $n^b$, decides whether $C \equiv 0$ in time
+\[
+T(n) = 2^{2^{O((\log n)^{3/4})}} ,
+\]
+correctly for all $n \ge n_0(b)$. Since $2^{O((\log n)^{3/4})} = n^{o(1)}$, this is below $2^{n^{\varepsilon}}$ for every $\varepsilon > 0$. The algorithm is explicit; the threshold $n_0$ is ineffective, inherited from $m_0$.
+\end{proposition}
+
+\begin{proof}
+Let $N \le n$ be the number of variables and $d \le n^b$ the degree. Fix $m$, to be chosen, and put $a = \lceil \log N \rceil$.
+
+\emph{Step 1: the design.} By the construction of Nisan and Wigderson \cite{NW} there are sets $S_1, \dots, S_N \subseteq [\ell]$, each of size $m^2$, with $|S_i \cap S_j| \le a$ for $i \ne j$ and $\ell = O(m^4/a)$, computable in time polynomial in $N$ and $2^{\ell}$. Define the generator
+\[
+G(y) = \bigl(\PERM_m(y|_{S_1}), \dots, \PERM_m(y|_{S_N})\bigr), \qquad y = (y_1, \dots, y_\ell).
+\]
+
+\emph{Step 2: a failure of the generator computes the permanent.} Suppose $C \not\equiv 0$ but $C \circ G \equiv 0$. Consider the hybrids
+\[
+H_i = C\bigl(G_1(y), \dots, G_i(y), x_{i+1}, \dots, x_N\bigr), \qquad 0 \le i \le N .
+\]
+Then $H_0 = C \ne 0$ and $H_N = 0$, so there is $i$ with $H_{i-1} \ne 0$ and $H_i = 0$. Since $\mathbb{Q}$ is infinite we may fix $x_{i+1}, \dots, x_N$ and all $y_j$ with $j \notin S_i$ to rational constants that keep $H_{i-1}$ nonzero. Call the result $P(z, x_i)$, where $z = y|_{S_i}$. Then $P \ne 0$ and $P(z, \PERM_m(z)) = 0$, so $x_i - \PERM_m(z)$ divides $P$.
+
+\emph{Step 3: the size of $P$.} For $j < i$ the restricted $G_j$ depends on at most $a$ variables of $z$ and is multilinear, so it has at most $2^a \le 2N$ monomials and a circuit of size $O(Na)$. Hence $P$ has a circuit over $\mathbb{Q}$ of size $s = n + O(N^2 a) = \mathrm{poly}(n)$ and degree at most $D = da$.
+
+\emph{Step 4: factors.} By Kaltofen's theorem \cite{Kal89, Bur04}, every factor of a polynomial with a circuit of size $s$ and degree $D$ over a field of characteristic zero has a circuit of size polynomial in $s$ and $D$. So $\PERM_m$ has a circuit over $\mathbb{Q}$ of size at most $(nd)^{K}$ for an absolute constant $K$.
+
+\emph{Step 5: the contradiction.} Claimed Theorem~\ref{vp:thm:main} forbids such a circuit once $m \ge m_0$ and
+\[
+c(\log m)^{4/3} > K \log(nd) ,
+\]
+which holds for $\log m = \lceil (K' \log n)^{3/4} \rceil$ with $K' = K' (b, c, K)$. With this choice, $C \not\equiv 0$ implies $C \circ G \not\equiv 0$ for all large $n$.
+
+\emph{Step 6: the test.} $C\circ G$ has $\ell$ variables and degree at most $dm$. By Lemma~\ref{vp:lem:SZ} applied one variable at a time, it is zero if and only if it vanishes on the grid $T^\ell$ with $T = \{0, 1, \dots, dm\}$. Each grid point costs $N$ evaluations of $\PERM_m$ by Ryser's formula \cite{Ryser63}, $O(2^m m^2)$ operations each, and one evaluation of $C$. The number of grid points is
+\[
+(dm+1)^{\ell} \le 2^{O(m^4 \log (dm))} ,
+\]
+and $m^4 \log(dm) = 2^{O((\log n)^{3/4})}$, since $\log(dm) = O(\log n)$, so the total time is $2^{2^{O((\log n)^{3/4})}}$.
+\end{proof}
+
+\begin{remark}[What needs checking]\label{vp:rem:caveats}
+Four points. First, bit complexity: with formal degree bounded and grid entries at most $dm$, the integers that arise have $\mathrm{poly}(n) \cdot m \log(dm)$ bits, provided the constants of $C$ are themselves of polynomial bit length or built within the formal degree bound; \cite{KI} work under the same restriction. Second, Step 4 needs the factor circuit to be free of divisions; over infinite fields divisions can be eliminated at polynomial cost. Third, the factor $1/\log N$ in $\ell$ is not needed: with $\ell = O(m^4)$ the grid has $2^{O(m^4 \log n)} = 2^{2^{O((\log n)^{3/4})}}$ points. Fourth, if the factor circuit of Step 4 needs constants from an algebraic extension of $\mathbb{Q}$, nothing changes: Claimed Theorem~\ref{vp:thm:main} holds over every field of characteristic zero, including $\overline{\mathbb{Q}}$.
+\end{remark}
+
+\begin{remark}[The contradiction lives in the limit]
+Step 5 needs $2^{c(\log m)^{4/3}} > (nd)^K$. With the explicit flat constant $c = 1600^{-2}$ this forces $\log_2 m$ beyond $10^{20}$. Proposition~\ref{vp:prop:pit} is thus a statement about asymptotic complexity classes, in the same sense as the theorem behind it. It is not an algorithm anyone will run.
+\end{remark}
+
+The speed of the derandomization is set entirely by the exponent in the lower bound. Writing the bound as $2^{(\log m)^\gamma}$ one gets $\log m \asymp (\log n)^{1/\gamma}$ and time $2^{2^{O((\log n)^{1/\gamma})}}$.
+
+\begin{table}[h]
+\centering
+\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lll}
+\toprule
+Lower bound for $\PERM_m$ & Choice of $m$ & Deterministic $\PIT$ time \\
+\midrule
+superpolynomial (KI) & unspecified & subexponential, i.o. \\
+$2^{c(\log m)^{4/3}}$ (flat case) & $2^{(\log n)^{3/4}}$ & $2^{2^{O((\log n)^{3/4})}}$ \\
+$2^{c(\log m)^{2}/\log\log m}$ (contracting) & $2^{\sqrt{\log n \log\log n}}$ & $2^{2^{O(\sqrt{\log n \log\log n})}}$ \\
+$2^{cm}$ (Valiant's strong form) & $O(\log n)$ & $2^{O(\log^4 n)}$, quasipolynomial \\
+\bottomrule
+\end{tabular}
+\caption{How the exponent of an arithmetic lower bound for the permanent sets the speed of deterministic identity testing, by the argument of Proposition~\ref{vp:prop:pit}. The proof of Claimed Theorem~\ref{vp:thm:main} does not say which of its two cases holds, so the flat row is what is unconditionally claimed.}
+\label{vp:tab:rates}
+\end{table}
+
+Even the last row, the strongest lower bound anyone expects for the permanent, gives only quasipolynomial time by this argument. Polynomial time identity testing from hardness is known only under a different kind of hypothesis: Guo, Kumar, Saptharishi and Solomon \cite{GKSS19} obtain it from sufficiently strong lower bounds for explicit polynomials in a bounded number of variables, which Claimed Theorem~\ref{vp:thm:main} does not provide. And $\PIT$ is one problem in $\coRP$; no reduction of all of $\RP$ to it is known. So the hardness route alone does not reach $\Pc = \RP$. This is the strongest argument for the direct, constructive Monte Carlo route, to which we now turn.
+

@@ -5,7 +5,7 @@ from matplotlib.patches import Polygon, Rectangle, Circle
 from matplotlib.collections import PolyCollection
 from matplotlib.colors import LinearSegmentedColormap
 import matplotlib.patheffects as pe
-PAGES=337
+PAGES=389
 if len(sys.argv)>1: PAGES=int(sys.argv[1])
 TW,TH=7.0,10.0; k=TW/6; kv=TH/9
 spine=PAGES*0.002252; bleed=0.125; W=2*(TW+bleed)+spine; H=TH+2*bleed

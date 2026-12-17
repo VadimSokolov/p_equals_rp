@@ -1,0 +1,345 @@
+\chapter{The Attack Count: Variance, Normality and Large Deviations}
+\label{ch:attacks}
+
+This chapter continues the discussion of the rate function in Chapter~\ref{ch:entropy}. It collects what can be proved, and what we computed, about the number $h$ of attacking pairs of a uniform random permutation (in the notation of the book, $h = S$ and $\sigma = x$). The rate at which permutations with at most $cN$ attacks thin out is, for every $N$, bounded by a least relative entropy that the tempered law attains. The variance of the attack count is given by an exact formula for every $N$, with limit $61N/90$ and not the Poisson $2N/3$. The attack count is asymptotically normal, with all cumulants of order $N$. A moderate deviation principle fails in the upper tail and holds in the lower tail under one explicit condition on the tempered model, and the full large deviation principle is reduced to the smoothness of one convex function, which we compute. The computations are in \texttt{vp\_ldp.py}, \texttt{vp\_ldp\_legendre.py}, \texttt{vp\_variance\_exact.py} and \texttt{vp\_cumulants\_check.py}.
+
+
+Simkin's theorem gives one number, the exponential rate at which solutions thin out among permutations. The vertical axis needs the whole curve: the rate at which permutations with at most $cN$ attacks thin out, for every $c$ between $0$ and $2/3$. This chapter sets out what can be proved about that curve, what Simkin's method says at its endpoint, and what our computations show in between. Throughout, $U$ is the uniform law on $S_N$, $h$ is the number of attacking pairs, and $m_N = \EE_U h / N = (2N-1)/(3N)$.
+
+\begin{lemma}\label{att:lem:meanh}
+For $\sigma$ uniform on $S_N$, $\EE\, h(\sigma) = (2N-1)/3$.
+\end{lemma}
+
+\begin{proof}
+Rows $i < j$ with $j - i = k$ attack when $|\sigma(i) - \sigma(j)| = k$. The pair $(\sigma(i), \sigma(j))$ is uniform over ordered pairs of distinct columns, and $2(N-k)$ of the $N(N-1)$ such pairs differ by $k$. There are $N - k$ pairs of rows at distance $k$, so $\EE\, h = \frac{2}{N(N-1)} \sum_{k=1}^{N-1} (N-k)^2 = (2N-1)/3$.
+\end{proof}
+
+\section{Simkin's theorem as a relative entropy}
+
+Let $U_{\mathcal{Q}}$ be the uniform law on the solutions. Then
+\[
+H = \log \frac{N!}{Q(N)} = D(U_{\mathcal{Q}} \,\|\, U),
+\]
+the relative entropy of the solution law with respect to the uniform law on permutations. Simkin's theorem is the statement that this relative entropy has a rate: $H/N \to \alpha - 1$.
+
+Simkin obtains $\alpha$ from a variational problem. A queenon is a limit of $N$ queens configurations: a probability measure $\gamma$ on the unit square with uniform marginals whose two diagonal marginals $\gamma^{+}, \gamma^{-}$ on $[-1,1]$ are dominated by Lebesgue measure. Write $\rho^{\pm} \le 1$ for their densities; $\rho^{\pm}(u)$ is the fraction of diagonals near offset $u$ that carry a queen. Simkin's entropy \cite[Definition~2.9, arXiv version 3]{Simkin} is
+\[
+H_q(\gamma) = -D(\gamma \| \mathcal{U}_\square) - D(\bar\gamma^{+} \| \mathcal{U}_{[-1,1]}) - D(\bar\gamma^{-} \| \mathcal{U}_{[-1,1]}) + 2 \log 2 - 3 ,
+\]
+where $\bar\gamma^{\pm}$ has density $1 - \rho^{\pm}$, the law of an empty diagonal. He proves that the number of solutions whose empirical measure is near $\gamma$ is $(N e^{H_q(\gamma) + o(1)})^N$, a large deviation principle for configurations, and that $-\alpha = \max_\gamma H_q(\gamma)$ with a unique maximiser.
+
+Since $\bar\gamma^{\pm}$ has total mass one, $D(\bar\gamma^{\pm} \| \mathcal{U}_{[-1,1]}) = \int (1-\rho^{\pm}) \log (1 - \rho^{\pm})\, du + \log 2$, and the formula simplifies.
+
+\begin{lemma}[Simkin's entropy in reduced form]\label{att:lem:reduced}
+With $\eta(x) = -x \log x$,
+\[
+H_q(\gamma) = -3 - D(\gamma \| \mathcal{U}_\square) + \int_{-1}^{1} \eta(1 - \rho^{+})\, du + \int_{-1}^{1} \eta(1 - \rho^{-})\, du ,
+\]
+so that
+\begin{equation}\label{att:eq:alpha}
+\alpha - 1 = \min_{\gamma} \Bigl\{ 2 + D(\gamma \| \mathcal{U}_\square) - \int \eta(1-\rho^{+}) - \int \eta(1-\rho^{-}) \Bigr\}.
+\end{equation}
+\end{lemma}
+
+Each term has a meaning. The $-3$ is $-1$ for the columns, as for any permutation, and $-1$ for each family of diagonals. $D(\gamma \| \mathcal{U}_\square)$ is the cost, in the sense of Sanov, of bending the shape of the permutation away from uniform. The two $\eta$ terms are the entropy of the pattern of empty diagonals, and they are a gain. For the uniform measure $\rho^{\pm}(u) = 1 - |u|$ and each integral is $\int_{-1}^1 \eta(|u|)\,du = 1/2$, so $H_q = -2$, the value Simkin records \cite[Example~2.13, arXiv version 3]{Simkin}. The optimal queenon buys a little more diagonal entropy at a small cost in shape and reaches $-1.942$. In \eqref{att:eq:alpha} the information content of $N$ queens per queen is two nats, less what the freedom in the diagonal pattern returns.
+
+\section{The tilted family: an exact statement for every $N$}
+
+The natural interpolation between $U$ and $U_{\mathcal{Q}}$ is the exponential family of the tempered likelihood of Section~\ref{vp:sec:latent},
+\[
+P_\beta(\sigma) = \frac{e^{-\beta h(\sigma)}}{N!\, Z_N(\beta)}, \quad Z_N(\beta) = \EE_U\, e^{-\beta h}, \quad \psi_N(\beta) = \frac1N \log Z_N(\beta) ,
+\]
+with $P_0 = U$ and $P_\infty = U_{\mathcal{Q}}$. The function $\psi_N$ is convex and decreasing, $\psi_N(0) = 0$, $\psi_N'(0) = -m_N$ and $\psi_N(\infty) = -H/N$.
+
+\begin{theorem}[maximum entropy form, finite $N$; classical]\label{att:thm:gibbs}
+For every $N$ and every $0 \le c \le m_N$ let
+\[
+I_N(c) = \sup_{\beta \ge 0} \bigl\{ -\beta c - \psi_N(\beta) \bigr\}.
+\]
+Then
+\begin{enumerate}
+\item[(i)] $\PP_U\{h \le cN\} \le e^{-N I_N(c)}$;
+\item[(ii)] $N I_N(c) = \min \{ D(P \| U) : \EE_P h \le cN \}$, and for $c > 0$ the minimum is attained only at the tilted law $P_\beta$ with $\EE_\beta h = cN$;
+\item[(iii)] the bound (i) is an equality at $c = 0$, where $I_N(0) = H/N$, and $I_N(m_N) = 0$;
+\item[(iv)] $H = \displaystyle\int_0^\infty \EE_\beta[h]\, d\beta$ and $D(P_\beta \| U) = \displaystyle\int_0^\beta b\, \Var_b(h)\, db$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) is the Chernoff bound: $\Ind\{h \le cN\} \le e^{\beta(cN - h)}$ for $\beta \ge 0$. For (ii), every law $P$ satisfies the Gibbs identity $D(P\|U) = D(P \| P_\beta) - \beta \EE_P h - N \psi_N(\beta)$. If $\EE_P h \le cN$ this is at least $-\beta c N - N\psi_N(\beta)$ for every $\beta \ge 0$, with equality exactly when $P = P_\beta$ and $\EE_\beta h = cN$; the mean $\EE_\beta h$ decreases continuously from $N m_N$ to $0$, so such a $\beta$ exists. For (iii), $-\psi_N$ increases to $-\psi_N(\infty) = -N^{-1} \log \PP_U\{h = 0\}$, and at $c = m_N$ the supremum is attained at $\beta = 0$. For (iv), $\frac{d}{d\beta} \log Z_N = -\EE_\beta h$, and differentiating $D(P_\beta\|U) = -\beta \EE_\beta h - \log Z_N(\beta)$ gives $\beta\, \Var_\beta(h)$.
+\end{proof}
+
+Part (ii) is classical (Csiszár \cite{Csiszar75}; Dembo and Zeitouni \cite{DemboZeitouni}). It is the information theoretic form of the vertical axis: the rate at level $c$ is the least relative entropy, per queen, of any law on permutations with at most $cN$ attacks on average, and the tempered law achieves it. Part (iv) is thermodynamic integration. It says that $H$, and so Simkin's constant, is the area under the curve of mean attacks against inverse temperature. This is the identity a tempering algorithm integrates numerically, and it is exact.
+
+\begin{corollary}[temperature is the slope of the vertical axis]\label{att:cor:slope}
+Let $\beta_N(c)$ be the inverse temperature at which $\EE_\beta h = cN$. Then $I_N$ is differentiable on $(0, m_N)$ with
+\[
+I_N'(c) = -\beta_N(c), \qquad I_N''(c) = \frac{N}{\Var_{\beta_N(c)}(h)} .
+\]
+Under the hypothesis of Proposition~\ref{att:prop:ge}, the nested sampler of Theorem~\ref{vp:thm:nested} takes on average $K N \int_{c_1}^{c_2} \beta(c)\, dc\, (1 + o(1))$ steps to pass from level $c_2 N$ to level $c_1 N$.
+\end{corollary}
+
+\begin{proof}
+The supremum defining $I_N(c)$ is attained where $\psi_N'(\beta) = -c$, and the first formula is the envelope identity for a Legendre transform; the second follows from $\psi_N'' = N^{-1} \Var_\beta(h)$. For the last statement, the number of nested steps between two prior masses $X_2 > X_1$ is Poisson with mean $K \log (X_2/X_1)$, by the proof of Theorem~\ref{vp:thm:nested}, and $\log(X_2/X_1) = N (I(c_1) - I(c_2))(1 + o(1))$.
+\end{proof}
+
+The corollary joins the two pictures of this book. Tempering moves along the family $P_\beta$ in the parameter $\beta$; nested sampling moves down the vertical axis in the parameter $c$; and the two are Legendre duals, with the inverse temperature equal to the slope of the rate function. Nested sampling spends its steps in proportion to $\beta$, so it lingers at the cold end, which is where the constrained draws are hardest. Near the mean, where $\beta \approx (2/3 - c)\cdot 90/61$, it passes quickly.
+
+\section{From finite $N$ to a large deviation principle}
+
+\begin{lemma}[lower tail at linear scale]\label{att:lem:lowertail}
+For every $\varepsilon > 0$ there are $r(\varepsilon) > 0$ and $N_0(\varepsilon)$ such that $\PP_U\{h \le (\tfrac23 - \varepsilon) N\} \le 2 e^{-r(\varepsilon) N}$ for all $N \ge N_0(\varepsilon)$.
+\end{lemma}
+
+\begin{proof}
+For a diagonal $D$ of either family let $k_D$ be the number of queens on it, so that $h = \sum_D \binom{k_D}{2}$. For an integer $M \ge 3$ let $h_M = \sum_D \min\{\binom{k_D}{2}, \binom{M}{2}\} \le h$. A transposition moves two queens; each leaves two diagonals and enters two, so at most eight of the $k_D$ change, each by at most $2$, and $h_M$ changes by at most $16M$. If $\sigma$ and $\pi$ differ in $k$ positions they are joined by at most $k$ transpositions, so $h_M/(16 M N)$ is $1$-Lipschitz for the normalized Hamming distance on $S_N$, and Maurey's inequality \cite[Section 7]{MilmanSchechtman} gives $\PP_U\{|h_M - \EE h_M| \ge t\} \le 2\exp(-t^2/(64 \cdot 256\, M^2 N))$. Next, $\binom{k}{2} - \min\{\binom{k}{2}, \binom{M}{2}\} \le \binom{k}{2}\Ind\{k > M\} \le \frac{3}{M-1}\binom{k}{3}$, and
+\[
+\EE_U \sum_D \binom{k_D}{3} = \sum_D \frac{\binom{|D|}{3}}{N(N-1)(N-2)} = \frac{N-1}{6},
+\]
+since a triple of squares on one diagonal lies in distinct rows and columns. Hence $\EE h - \EE h_M \le N/(2(M-1))$. Take $M = \lceil 1 + 3/(2\varepsilon) \rceil$, so that $\EE h_M \ge (\tfrac23 - \tfrac{2\varepsilon}{3})N$ once $N \ge 1/\varepsilon$. Then $\{h \le (\tfrac23 - \varepsilon)N\} \subseteq \{h_M \le \EE h_M - \varepsilon N/3\}$, which has probability at most $2\exp(-\varepsilon^2 N/(9 \cdot 64 \cdot 256\, M^2))$.
+\end{proof}
+
+\begin{proposition}\label{att:prop:ge}
+Suppose the limit $\psi(\beta) = \lim_{N} \psi_N(\beta)$ exists for every $\beta \ge 0$ and is differentiable on $(0, \infty)$. Then for every $0 < c < 2/3$
+\[
+\lim_{N \to \infty} \frac1N \log \PP_U\{h \le cN\} = -I(c), \qquad I(c) = \sup_{\beta \ge 0} \{ -\beta c - \psi(\beta) \}.
+\]
+The function $I$ is convex and decreasing on $(0, 2/3]$, with $I(2/3) = 0$ and
+\[
+I(0+) = -\lim_{\beta \to \infty} \psi(\beta) \le \alpha - 1 .
+\]
+\end{proposition}
+
+\begin{proof}
+The upper bound is Theorem~\ref{att:thm:gibbs}(i). For the lower bound we use the theorem of Gärtner and Ellis \cite{DemboZeitouni} for $-h/N$, which gives the matching bound at every $c = -\psi'(\beta)$ with $\beta > 0$, because at such a point the tilted law $P_\beta$ concentrates on $\{|h - cN| \le \delta N\}$ for every $\delta > 0$. It remains to see that these values of $c$ fill $(0, 2/3)$. The limit $\psi$ is convex and decreasing, with $\psi'(0+) = -2/3$: convexity and Lemma~\ref{att:lem:meanh} give $\psi(\beta) \ge -2\beta/3$, and Lemma~\ref{att:lem:lowertail} gives $Z_N(\beta) \le e^{-\beta(2/3 - \varepsilon)N} + 2e^{-r(\varepsilon)N}$, so $\psi(\beta) \le -\beta(\tfrac23 - \varepsilon)$ for $0 \le \beta \le r(\varepsilon)$ and every $\varepsilon > 0$. It is bounded below, since $\psi_N \ge -H/N$ and $H/N \to \alpha - 1$. A convex decreasing function that is bounded below has derivative tending to zero, so $-\psi'$ decreases continuously from $2/3$ to $0$. The last display follows by letting $c \to 0$, and the inequality from $\psi_N \ge -H/N$.
+\end{proof}
+
+So the limit shape problem reduces to two statements about the pressure $\psi$: that it exists, and that it has no corner, which in the language of statistical mechanics says that the tempered $N$ queens model has no first order phase transition in $\beta$. What is known rigorously about $\psi$ is little: by convexity $-\psi_N(\beta) \le \min\{ m_N \beta,\ H/N \}$, so any limit satisfies $-\psi(\beta) \le \min\{2\beta/3,\ \alpha - 1\}$; and $\psi'(0+) = -2/3$ by Lemmas~\ref{att:lem:meanh} and~\ref{att:lem:lowertail}. The endpoint needs one more thing: $I(0+) = \alpha - 1$ holds if and only if the limits in $N$ and $\beta$ can be interchanged, that is, if permutations with $o(N)$ attacks are not exponentially more numerous than solutions.
+
+\begin{problem}[Limit shape]\label{att:conj:ldp}
+This is Conjecture~\ref{conj:ratefn} of Chapter~\ref{ch:entropy} stated through the pressure; that $\limsup N^{-1} \log \PP_U\{h \le cN\} < 0$ for every $c < 2/3$ is proved in Lemma~\ref{att:lem:lowertail}. Prove that $\psi$ exists and is differentiable, and that $\lim_{\beta \to \infty} \psi(\beta) = -(\alpha - 1)$. Find its variational formula: a functional $H_\beta$ on measures $\gamma$ together with occupancy laws for the diagonals, allowing diagonals with two or more queens at a price $\beta$ for each attacking pair, such that $\psi(\beta) - 1 = \max H_\beta$ and $H_\infty = H_q$.
+\end{problem}
+
+We expect the functional to keep the form of Lemma~\ref{att:lem:reduced}, with the entropy $\eta(1 - \rho)$ of the empty and occupied pattern replaced by the entropy of a full occupancy distribution $(p_0, p_1, p_2, \dots)$ on each diagonal, penalised by $\beta \sum_k \binom{k}{2} p_k$. We have not derived it. The entropy method that gives Simkin's upper bound uses the fact that a queen excludes its diagonals outright, and a soft exclusion needs a new counting argument.
+
+\section{Moderate deviations: the variance is $61N/90$}
+
+Near the mean the rate function is quadratic and is fixed by the variance. A Poisson law with mean $2N/3$ would have variance $2N/3$. The truth is slightly larger.
+
+\begin{theorem}[exact variance]\label{att:thm:var}
+For $\sigma$ uniform on $S_N$ and $N \ge 4$,
+\[
+\Var\, h(\sigma) =
+\begin{cases}
+\dfrac{61N^3 - 273N^2 + 314N - 12}{90\,(N-1)(N-3)}, & N \text{ even},\\[10pt]
+\dfrac{61N^3 - 151N^2 + 73N + 15}{90\,N(N-2)}, & N \text{ odd}.
+\end{cases}
+\]
+In particular
+\[
+\frac{\Var\, h}{N} = \frac{61}{90} - \frac{29}{90N} + O(N^{-2}), \qquad \frac{61}{90} = \frac23 + \frac1{90}.
+\]
+\end{theorem}
+
+\begin{proof}[Proof, computer assisted]
+Write $h = \sum_{i<j} A_{ij}$, so that $\EE h^2$ is a sum over ordered pairs of pairs of rows. Two pairs with a common row both attack with probability $T/(N(N-1)(N-2))$, and two disjoint pairs with probability $S/(N(N-1)(N-2)(N-3))$, where $T$ and $S$ count the triples and quadruples of distinct columns with the required differences. Summing over the rows, $\EE h^2$ is a combination, with these denominators, of the numbers of integer points $(i,j,k,a,b,c)$ and $(i,j,k,l,a,b,c,d)$ in $\{1, \dots, N\}$ that satisfy equations of the form $a - b = \pm(j - i)$, together with order and distinctness conditions. By inclusion and exclusion over the strict inequalities and the coincidences of columns, each such number is a signed sum of lattice point counts of dilated polytopes, cut from a cube by a system of equations that, once the coincidences are substituted, has rank at most two and coefficients $0$ and $\pm 1$. A vertex of such a polytope solves a system whose determinant is $\pm 1$ or $\pm 2$, so the vertices are half integers, and by Ehrhart's theorem each count is a quasi polynomial in $N$ of period at most $2$ and degree at most $6$. Hence $N(N-1)(N-2)(N-3)\, \Var\, h$ agrees, on each parity class, with a polynomial of degree at most $6$, which seven values determine.
+
+We computed $\Var\, h$ exactly, in rational arithmetic, for every $N$ from $4$ to $30$ (\texttt{vp\_variance\_exact.py}). Interpolating seven values in each parity class gives the two formulas, of degree $5$ after cancellation, and they reproduce all $27$ computed values. The values for $N = 8$ and $9$, namely $542/105$ and $1097/189$, also agree with the enumeration of all permutations.
+\end{proof}
+
+The proof establishes the formula but hides the reason for the constant. Here is the reason.
+
+\emph{Where $1/90$ comes from.} The diagonal terms of the variance give $\sum p(1-p) = 2N/3 + O(1)$, the Poisson value. For a column $a$ let $n_d(a) \in \{0,1,2\}$ be the number of columns at distance $d$ from $a$. Two pairs that share a row $i$, with other rows $j$ and $k$, both attack with probability $N^{-3} \sum_a n_{|j-i|}(a)\, n_{|k-i|}(a)$ to leading order, where $a$ is the column of the queen in row $i$, while the product of the two marginal probabilities is the product of the averages. Their covariance is therefore $N^{-2}\, \mathrm{Cov}_x\bigl(n_{|j-i|}(x), n_{|k-i|}(x)\bigr)$ with $x$ uniform. Summing over $j$ and $k$ gives the variance in $x$ of $N G(x, y)$, where $y = i/N$ and
+\[
+G(x,y) = x \wedge y + x \wedge (1-y) + (1-x) \wedge y + (1-x) \wedge (1-y)
+\]
+is the total length of the two diagonals through the point $(x,y)$ of the unit square. This contributes $N \int_0^1 \Var_x\, G(x,y)\, dy$. Two pairs on four distinct rows are dependent only because their four columns must be distinct; an inclusion and exclusion count gives covariance $-4 N^{-3}\, \mathrm{Cov}_x(n_{d}(x), n_{d'}(x))$, and the sum over the $N^4/4$ ordered pairs of pairs is $-N\, \Var_x\, g(x)$ with $g(x) = \int_0^1 G(x,y)\,dy$. Since $G$ is symmetric the two contributions add to $N$ times the variance of the interaction part $G(x,y) - g(x) - g(y) + \EE G$. With $\EE G = 4/3$, $\Var\, G = 1/18$ and $\Var\, g = 1/45$ this is $N(1/18 - 2/45) = N/90$.
+
+So $1/90$ is the variance of the part of the diagonal length function that is not explained by row and column separately. Squares near the centre of the board lie on long diagonals and squares near the corners on short ones, and that inhomogeneity is what makes the attack count overdispersed. Simulation agrees with the exact values (Table~\ref{att:tab:cum}), and the ratio of variance to mean tends to $61/60$.
+
+\begin{table}[h]
+\centering
+\footnotesize
+\begin{tabular}{rrrrr}
+\toprule
+$N$ & exact & simulated & var over mean & $\kappa_3 / N$ \\
+\midrule
+20 & 0.6623 & 0.663 & 1.020 & 1.66 \\
+50 & 0.6714 & 0.671 & 1.017 & 1.70 \\
+100 & 0.6746 & 0.671 & 1.012 & 1.70 \\
+200 & 0.6762 & 0.676 & 1.016 & 1.66 \\
+400 & 0.6770 & 0.680 & 1.022 & 1.89 \\
+\midrule
+limit & $61/90 = 0.6778$ & & $61/60 = 1.017$ & \\
+\bottomrule
+\end{tabular}
+\caption{Cumulants of the number of attacks. Columns two and three are $\Var\, h/N$, exact and simulated; $\kappa_3$ is the third cumulant. The fourth column is simulated; the exact values are $1.019, 1.017, 1.017, 1.017, 1.017$. Simulations use $200{,}000$ uniform random permutations ($100{,}000$ at $N = 400$). The standard error of a simulated variance is about $0.002$; the exact column is Theorem~\ref{att:thm:var}.}
+\label{att:tab:cum}
+\end{table}
+
+\begin{theorem}[cumulants and central limit theorem]\label{att:thm:clt}
+For every $r \ge 1$ there is a constant $c_r$ such that the $r$th cumulant of $h$ satisfies $|\kappa_r(h)| \le c_r N$ for all $N$. Consequently
+\[
+\frac{h - 2N/3}{\sqrt{61N/90}} \;\Rightarrow\; N(0,1),
+\]
+with convergence of all moments.
+\end{theorem}
+
+\begin{proof}
+We use Féray's theory of weighted dependency graphs \cite{Feray18}. Let $Y_{i,a} = \Ind\{\sigma(i) = a\}$. Féray shows (his Proposition 8.1) that the family $(Y_{i,a})$ has a weighted dependency graph in which two indicators are joined with weight $1$ if they share a row or a column and with weight $1/N$ otherwise, with $\Psi(B) = N^{-\#B}$, where $\#B$ is the number of distinct elements of $B$: the joint cumulant of any $Y_{\alpha_1}, \dots, Y_{\alpha_r}$ is at most $C_r \Psi(B)$ times the largest weight of a spanning tree on them. Since $\Psi$ is supermultiplicative, his Proposition 5.11, see also his Proposition 8.2, gives the same structure for products of two indicators, with $\Psi$ evaluated on the union of the factors and the weight between two products equal to the largest weight between their factors.
+
+Now $h = \sum_I Y_I$, where $I$ runs over the pairs $\{(i,a),(j,b)\}$ with $i < j$ and $|a - b| = j - i$, and $Y_I = Y_{i,a} Y_{j,b}$. In the notation of \cite{Feray18},
+\[
+R = \sum_I \Psi(\{I\}) = N^{-2} \sum_{i<j} 2\bigl(N - (j-i)\bigr) = \frac{(N-1)(2N-1)}{3N} \le \frac{2N}{3} ,
+\]
+and $T_\ell$ is the largest value, over $I_1, \dots, I_\ell$, of the sum over $J$ of the weight between $J$ and $\{I_1, \dots, I_\ell\}$ times $N^{-e(J)}$, where $e(J) \in \{0,1,2\}$ is the number of elements of $J$ not among those of the $I$s. Split the sum over $J$ into four parts. There are at most $2N^3$ pairs $J$ in all, each with $e(J) \le 2$, and those that share no row and no column with the $I$s have weight $1/N$: total at most $2N^3 \cdot N^{-1} \cdot N^{-2} = 2$. Pairs $J$ that share a row or a column with one of the $2\ell$ elements of the $I$s, but no element: for a given row there are at most $2N^2$ of them, likewise for a column, each with weight $1$ and $e(J) = 2$, total at most $8\ell$. Pairs $J$ that contain exactly one of the $2\ell$ elements: at most $2N$ for each, with $e(J) = 1$, total at most $4\ell$. Pairs $J$ inside the elements of the $I$s: at most $\binom{2\ell}{2}$. Hence $T_\ell \le 2 + 12\ell + 2\ell^2$, independently of $N$.
+
+Féray's Lemma 4.10 bounds the cumulants: $|\kappa_r(h)| \le C_r'\, r!\, R\, T_1 \cdots T_{r-1} \le c_r N$. By Theorem~\ref{att:thm:var} the variance is $(61/90 + o(1))N$, so the $r$th cumulant of the standardized variable is $O(N^{1 - r/2})$ and tends to zero for every $r \ge 3$. Convergence of all cumulants to those of the normal law gives convergence in distribution and of all moments, and $\EE h = (2N-1)/3$ may be replaced by $2N/3$.
+\end{proof}
+
+The statistic $h$ is a doubly indexed permutation statistic, so asymptotic normality also follows from Zhao, Bai, Chao and Liang \cite{ZBCL97} and from \cite[Section 8.3]{Feray18}; the bound $|\kappa_r(h)| = O(N)$ is a direct application of \cite[Proposition 8.2 and Lemma 4.10]{Feray18}.
+
+So the attack count is asymptotically normal, with a variance that is not the Poisson one. The simulated third cumulant in Table~\ref{att:tab:cum} is about $1.7N$, against $2N/3$ for a Poisson law, consistent with the bound $\kappa_3 = O(N)$ and showing again that the law is not Poisson beyond its mean.
+
+\section{Is there a moderate deviation principle?}
+
+Theorem~\ref{att:thm:clt} is the statement at the scale $\sqrt N$. A moderate deviation principle would extend the Gaussian rate to deviations of size $a_N$ with $\sqrt N \ll a_N \ll N$. The answer has two halves, and they differ.
+
+\emph{On the upper side the answer is no.} Many queens on one diagonal produce many attacks at little cost in probability, and the upper tail of $h$ is heavier than Gaussian.
+
+\begin{proposition}[the upper tail is not Gaussian]\label{att:prop:upper}
+For every $N$ and $1 \le k \le N$,
+\[
+\PP_U\Bigl\{ h \ge \tbinom{k}{2} \Bigr\} \ge \frac{(N-k)!}{N!} \ge N^{-k} .
+\]
+Consequently, if $a_N \le N/2$ and $a_N^2 / (N^{3/2} \log N) \to \infty$, then for every $x \in (0,1]$
+\[
+\lim_{N \to \infty} \frac{N}{a_N^2} \log \PP_U\{h \ge \EE h + x\, a_N\} = 0 ,
+\]
+and not $-45x^2/61$. Moreover $N^{-1} \log \EE_U\, e^{\theta h} \to \infty$ for every $\theta > 0$.
+\end{proposition}
+
+\begin{proof}
+The event $\sigma(i) = i$ for $i \le k$ has probability $(N-k)!/N!$ and puts $k$ queens on the main diagonal, hence $\binom{k}{2}$ attacking pairs. For the second claim take $k = \lceil \sqrt{2(\EE h + x a_N)}\, \rceil + 1$. Then $\binom{k}{2} \ge \EE h + x a_N$, and $k \le 2\sqrt N$ for large $N$ because $\EE h + x a_N \le 7N/6$. So the probability is at least $N^{-2\sqrt N}$ and $\frac{N}{a_N^2} \log P \ge -2 N^{3/2} \log N / a_N^2 \to 0$. For the last claim take $k = N$: $\EE_U e^{\theta h} \ge e^{\theta N(N-1)/2}/N!$.
+\end{proof}
+
+So a two sided moderate deviation principle fails for $a_N \gg N^{3/4} \sqrt{\log N}$. The same computation shows why the route through cumulants is closed: bounds of the form $|\kappa_r(h)| \le r!\, C^r N$, uniform in $N$, would make $N^{-1} \log \EE e^{\theta h}$ bounded for small $\theta > 0$, which the proposition forbids. The constants $c_r$ of Theorem~\ref{att:thm:clt} must grow faster than any $r!\, C^r$. The exact cumulants at $N = 10$, from the enumeration of all $3{,}628{,}800$ permutations, show this already: $\kappa_r/(N\, r!)$ for $r = 2, \dots, 8$ is
+\[
+0.32,\ 0.27,\ 0.40,\ 0.78,\ 1.84,\ 4.86,\ 13.80 ,
+\]
+with successive ratios that increase.
+
+\emph{On the lower side, which is the side the vertical axis needs, we expect the answer to be yes,} and it reduces to one property of the tempered model. Let $v_N(\beta) = \Var_\beta(h)/N$ be the variance per queen under the tilted law $P_\beta$.
+
+\begin{proposition}[criterion for the lower tail]\label{att:prop:mdp}
+Suppose
+\[
+\lim_{N\to\infty,\ \delta \downarrow 0}\ \sup_{0 \le \beta \le \delta} |v_N(\beta) - 61/90| = 0 .
+\]
+Then for every sequence with $\sqrt N \ll a_N \ll N$ and every $x > 0$,
+\[
+\lim_{N\to\infty} \frac{N}{a_N^2} \log \PP_U\bigl\{ h \le \EE h - x\, a_N \bigr\} = -\frac{45}{61}\, x^2 .
+\]
+\end{proposition}
+
+\begin{proof}
+Write $v = 61/90$ and recall $\psi_N'' = v_N$, $\psi_N'(0) = -m_N$, so that $N \psi_N(\beta) + \beta\, \EE h = N \int_0^\beta (\beta - b)\, v_N(b)\, db$ and $\EE_\beta h = \EE h - N \int_0^\beta v_N(b)\,db$. Under the hypothesis both integrals are $\tfrac12 v \beta^2 (1 + o(1))$ and $v \beta (1 + o(1))$ as $\beta \to 0$, uniformly in large $N$.
+
+Upper bound. By the Chernoff bound with $\beta = x a_N/(N v) \to 0$,
+\[
+\begin{aligned} \log \PP_U\{h \le \EE h - x a_N\} &\le N\psi_N(\beta) + \beta\, \EE h - \beta x a_N \\ &= -\frac{x^2 a_N^2}{2 v N}\,(1 + o(1)) . \end{aligned}
+\]
+
+Lower bound. Fix $x < x' < x''$ and choose $\beta_N$ with $\EE_{\beta_N} h = \EE h - x' a_N$; then $\beta_N = x' a_N (1 + o(1))/(Nv) \to 0$. Let $A = \{\EE h - x'' a_N \le h \le \EE h - x a_N\}$. Under $P_{\beta_N}$ the mean of $h$ is in the interior of this window, at distance of order $a_N$ from both ends, and the standard deviation is $\sqrt{N v_N(\beta_N)} = O(\sqrt N) \ll a_N$, so $P_{\beta_N}(A) \to 1$ by Chebyshev's inequality. Changing measure,
+\[
+\begin{aligned} \PP_U(A) &= Z_N(\beta_N)\, \EE_{\beta_N}\bigl[e^{\beta_N h}\, \Ind_A\bigr] \\ &\ge \exp\bigl\{ N \psi_N(\beta_N) + \beta_N (\EE h - x'' a_N) \bigr\}\, P_{\beta_N}(A) , \end{aligned}
+\]
+and the exponent is $\frac{a_N^2}{vN} \bigl( \tfrac12 x'^2 - x' x'' \bigr)(1 + o(1))$. Letting $x'' \downarrow x' \downarrow x$ gives the lower bound $-x^2 a_N^2/(2vN)$.
+\end{proof}
+
+The hypothesis says that the tempered model has no abrupt change at infinite temperature: the variance per queen is continuous at $\beta = 0$ uniformly in $N$. It holds if the third cumulant of $h$ under $P_\beta$ is $O(N)$ uniformly for $\beta$ in some interval $[0, \beta_0]$, since $v_N' = -\kappa_3^{(\beta)}/N$. Theorem~\ref{att:thm:clt} gives this at $\beta = 0$ only. The lower tail has none of the heaviness of the upper one, because $e^{-\beta h} \le 1$, and the numerical evidence is clear (Table~\ref{att:tab:tiltvar}): $v_N(\beta)$ is a smooth function of $\beta$ that hardly depends on $N$.
+
+\begin{table}[h]
+\centering
+\footnotesize
+\begin{tabular}{rrrrrr}
+\toprule
+$N$ & $\beta = 0$ & $0.1$ & $0.2$ & $0.3$ & $0.5$ \\
+\midrule
+8 & 0.645 & 0.518 & 0.439 & 0.383 & 0.310 \\
+9 & 0.645 & 0.521 & 0.440 & 0.384 & 0.307 \\
+10 & 0.650 & 0.522 & 0.439 & 0.380 & 0.299 \\
+\bottomrule
+\end{tabular}
+\caption{The tilted variance $v_N(\beta) = \Var_\beta(h)/N$, exact, from the full distribution of $h$. For comparison, the average of $v_N$ over $[0, 0.2]$ estimated from the Metropolis runs of Table~\ref{att:tab:psi} is $0.54$ at $N = 12$ and $0.53$ at $N = 24$, against $0.53$ from the exact values at $N = 10$.}
+\label{att:tab:tiltvar}
+\end{table}
+
+The variance falls quickly with $\beta$, by a fifth between $\beta = 0$ and $0.1$, because the third cumulant is large, about $1.7N$. That is a steep slope, not a discontinuity.
+
+\begin{problem}[Moderate deviations, lower tail]\label{att:prob:mdp}
+Prove the hypothesis of Proposition~\ref{att:prop:mdp}: $\sup_N \sup_{0 \le \beta \le \beta_0} |\kappa_3^{(\beta)}(h)|/N < \infty$ for some $\beta_0 > 0$. A cluster expansion of $\EE_U \prod_{p} (1 - \lambda A_p)$ in $\lambda = 1 - e^{-\beta}$, in which the alternating signs tame the contribution of crowded diagonals, is the natural tool.
+\end{problem}
+
+In summary: the central limit theorem holds; the Gaussian rate provably fails in the upper tail beyond $N^{3/4}\sqrt{\log N}$; and in the lower tail it holds, with constant $45/61$, as soon as the tilted variance is continuous at $\beta = 0$, which the computations support and which we have not proved. Consistently with this, if the large deviation principle holds, then on the lower side, $I(c) = \tfrac{45}{61} (c - \tfrac23)^2 (1 + o(1))$ as $c \uparrow 2/3$.
+
+The comparison with the Poisson heuristic is now precise, and it has two regimes. The Poisson rate function is $I_0(c) = \tfrac23 - c + c\log(3c/2)$, with $I_0(c) \approx \tfrac34 (c - \tfrac23)^2$ near the mean and $I_0(0) = 2/3$. Near the mean the true rate is \emph{smaller} than Poisson, by the factor $60/61$: moderately few attacks are slightly more likely than independence predicts. At the bottom the true rate is $\alpha - 1 = 0.942$ against $0.667$: no attacks at all is far less likely. The curves cross.
+
+\section{Computations}
+
+For $N = 12, 16, 20, 24$ we estimated $\EE_\beta[h]$ on a grid of $\beta$ from $0$ to $6$ with a Metropolis chain on transpositions, integrated it to get $\psi_N$ as in Theorem~\ref{att:thm:gibbs}(iv), and took the Legendre transform (\texttt{vp\_ldp.py}, \texttt{vp\_ldp\_legendre.py}).
+
+\begin{table}[h]
+\centering
+\footnotesize\setlength{\tabcolsep}{5pt}
+\begin{tabular}{rrrrrr}
+\toprule
+ & \multicolumn{2}{c}{$\EE_\beta[h]/N$} & \multicolumn{2}{c}{$-\psi_N(\beta)$} & Poisson \\
+$\beta$ & $N = 12$ & $N = 24$ & $N = 12$ & $N = 24$ & $\tfrac23(1 - e^{-\beta})$ \\
+\midrule
+0 & 0.639 & 0.652 & 0.000 & 0.000 & 0.000 \\
+1 & 0.303 & 0.315 & 0.441 & 0.452 & 0.421 \\
+2 & 0.160 & 0.170 & 0.665 & 0.688 & 0.576 \\
+3 & 0.079 & 0.082 & 0.781 & 0.810 & 0.633 \\
+4 & 0.032 & 0.035 & 0.835 & 0.866 & 0.654 \\
+6 & 0.005 & 0.004 & 0.864 & 0.898 & 0.665 \\
+$\infty$ & 0 & 0 & 0.869 & 0.905 & 0.667 \\
+\bottomrule
+\end{tabular}
+\caption{Mean attacks and pressure of the tempered $N$ queens model. The last row is exact: $-\psi_N(\infty) = H/N$ from the known values of $Q(N)$.}
+\label{att:tab:psi}
+\end{table}
+
+The integral to $\beta = 6$ gives $-\psi_N(6) = 0.864, 0.882, 0.893, 0.898$ for $N = 12, 16, 20, 24$, against the exact $H/N = 0.869, 0.885, 0.897, 0.905$. Thermodynamic integration recovers the count to within one percent in the exponent, which checks Theorem~\ref{att:thm:gibbs}(iv) and the sampler together. The pressure departs from the Poisson curve from $\beta \approx 1$ on.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.85\textwidth]{fig_vp_rate.pdf}
+\caption{The rate function $I_N(c)$ of Theorem~\ref{att:thm:gibbs} from thermodynamic integration, with the Poisson rate and the quadratic of Problem~\ref{att:prob:mdp}. The intercept of $I_N$ at $c = 0$ is $H/N$, which rises to $0.942$.}
+\label{att:fig:rate}
+\end{figure}
+
+\begin{table}[h]
+\centering
+\footnotesize\setlength{\tabcolsep}{5pt}
+\begin{tabular}{rrrrrr}
+\toprule
+$c$ & Poisson $I_0$ & $\tfrac{45}{61}(c - \tfrac23)^2$ & $I_{12}(c)$ & $I_{24}(c)$ & measured, $N = 20$ \\
+\midrule
+0.0 & 0.667 & 0.328 & 0.869 & 0.905 & 0.894 \\
+0.1 & 0.377 & 0.237 & 0.484 & 0.513 & 0.560 \\
+0.2 & 0.226 & 0.161 & 0.272 & 0.293 & 0.344 \\
+0.3 & 0.127 & 0.099 & 0.141 & 0.153 & 0.210 \\
+0.4 & 0.062 & 0.052 & 0.061 & 0.069 & 0.120 \\
+0.5 & 0.023 & 0.020 & 0.018 & 0.022 & 0.066 \\
+0.6 & 0.003 & 0.003 & 0.001 & 0.003 & 0.033 \\
+\bottomrule
+\end{tabular}
+\caption{The rate at level $c$. Columns four and five are the Legendre transforms of the computed pressure. The last column is $-N^{-1} \log \PP\{h \le cN\}$ from the nested sampling run of Figure~\ref{vp:fig:profile}.}
+\label{att:tab:rate}
+\end{table}
+
+Three things can be read from Table~\ref{att:tab:rate} and Figure~\ref{att:fig:rate}. First, $I_N$ depends little on $N$ away from $c = 0$: the curves for $12$ and $24$ differ by at most $0.04$, the largest difference being at the intercept. This is the scaling collapse of Figure~\ref{vp:fig:profile} seen through Theorem~\ref{att:thm:gibbs}, and it is evidence that $\psi$ exists. Second, $I_N$ is smooth, with no sign of a flat piece or a corner, which is what Proposition~\ref{att:prop:ge} needs. Third, the far tail regime is plain: for $c \le 0.3$ the computed rate lies above the Poisson curve at both sizes, by $0.24$ at the intercept for $N = 24$. Near the mean the computed rate, the quadratic and the Poisson curve agree to within $0.003$ and cannot be separated at this resolution; the factor $60/61$ rests on Theorem~\ref{att:thm:var} and Table~\ref{att:tab:cum}, not on this figure.
+
+The last column is larger than the Legendre transform at the same size, $I_{20}$, by $0.04$ to $0.06$ at every level from $c = 0.1$ to $0.5$. That is not a discrepancy. Theorem~\ref{att:thm:gibbs}(i) is an inequality, and for a lattice variable the probability of $\{h \le s\}$ falls below the Chernoff bound by a factor that does not grow exponentially; here the factor is close to $e^{-1}$, and $1/N = 0.05$. The same offset appears in the exact enumerations: at $N = 9$ and $s = 2$ the Chernoff rate is $0.218$ and the true rate $0.320$. The Legendre transform, not the Poisson rate, is the right object to compare.
+

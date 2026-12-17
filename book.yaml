@@ -17,12 +17,12 @@ authors:
 credit_names: "Polson and Sokolov"                 # how a citation names the authors, e.g. "Polson and Sokolov"; empty: built from the family names
 year: 2026
 edition: "1"
-version: "1.0.0"                 # the release tag is v<version>
-date_released: "2026-10-28"              # YYYY-MM-DD, set at release
+version: "1.1.0"                 # the release tag is v<version>
+date_released: "2026-12-17"              # YYYY-MM-DD, set at release
 publisher: "Independently published"                    # "Independently published" (the imprint KDP shows for a free KDP ISBN)
 # no isbn: a free KDP ISBN may be used only on KDP, so it goes on the ISBN line of kdp.md (private) and is not printed in
 # the PDF unless kdp.md says "ISBN on the copyright page: yes" (kdp.py interior); this file is published (references/publishing.md)
-doi: "10.5281/zenodo.23738431" # this edition's DOI; zenodo.py reserve writes it before the final build
+doi: "10.5281/zenodo.25339300" # this edition's DOI; zenodo.py reserve writes it before the final build
 license_text: CC-BY-4.0          # text, figures and PDF
 license_code: MIT
 repository: https://github.com/VadimSokolov/p_equals_rp   # the public repository; its name is the slug
@@ -40,6 +40,8 @@ description: |
   Part I sets out the problem from Hilbert, Turing and Shannon to the randomized classes RP and BPP, the barriers, the exponential time hypothesis, Kolmogorov complexity and pseudorandomness. Part II is the queens: Gauss and Nauck, the rare event reformulation, Simkin's queenon, entropy and rate functions. Part III develops the machinery: product estimators, mixing times, cross entropy, Lorenz curves, vertical likelihood and its Yakowitz type error bounds, nested sampling, sequential Monte Carlo and generative Bayesian computation.
 
   Part IV states the program. The sampling half proves that NP = RP is equivalent to polynomial time sampling and approximate counting of the completions of partial queens boards, and states as conjectures the mixing conditions under which a vertical walk on the energy levels would deliver them. The derandomization half, which gives the book its title, restates promise RP = promise P, which implies P = RP, as the known hitting set problem on the quantile axis and does not claim a proof. The book reports exact computations on the queens: the density of states, the giant component of solutions on conditioned boards, the shattering depth of the bottom level sets, and spectral gaps, all reproducible from the code in its repository, and ends with the open problems and their status.
+
+  Version 1.1.0 adds three chapters. The first discusses a claimed algebraic separation of VP from VNP, an unrefereed formal claim that no human mathematician has checked, and asks what it would say about P = RP: it leaves Boolean randomized computation untouched, and every consequence drawn from it, among them a conditional deterministic identity test, is conditional on the claim. The second is the attack count of a uniform permutation, with its exact variance on each parity class, its asymptotic normality and the large deviation theory that goes with it. The third reads the Monte Carlo program again in that light, with new computations, design principles for a vertical sampler and the open problems that remain.
 source:
   format: latex
   dir: .
@@ -50,7 +52,7 @@ source:
   meta: bookmeta.tex   # generated: \BookDOI, \BookVersion ... for the copyright page (\BookISBN only in the print build); \input it in the preamble
 macros: "p_equals_rp.tex"                       # the file that defines the book's macros, e.g. source/p_equals_rp.tex
 code_dir: code             # empty if the book has no code
-environments: {problem: Open Problem}                 # printed names that \newtheorem does not declare, e.g. {thm: Theorem}
+environments: {problem: Open Problem, table: Table}                 # printed names that \newtheorem does not declare, e.g. {thm: Theorem}
 related_papers:
   - key: polsonsokolov2024
     citation: "Polson and Sokolov (2024), Counting N queens, arXiv:2407.08830"
@@ -111,137 +113,146 @@ chapters:
     title: "Pseudorandomness and Hitting Sets"
     stem: 16_pseudorandomness_and_hitting_sets
   - key: "17"
-    title: "Interactive Proofs, Arithmetization and the PCP Theorem"
-    stem: 17_interactive_proofs_arithmetization_and_the_pcp_theorem
+    title: "VP versus VNP: What a Claimed Algebraic Separation Would Say About P = RP"
+    stem: 17_vp_versus_vnp_what_a_claimed_algebraic_separation_would_say_about_p_equals_rp
   - key: "18"
-    title: "Gauss and the Queens"
-    stem: 18_gauss_and_the_queens
+    title: "Interactive Proofs, Arithmetization and the PCP Theorem"
+    stem: 18_interactive_proofs_arithmetization_and_the_pcp_theorem
   - key: "19"
-    title: "Counting as a Rare Event"
-    stem: 19_counting_as_a_rare_event
+    title: "Gauss and the Queens"
+    stem: 19_gauss_and_the_queens
   - key: "20"
-    title: "Simkin's Theorem and the Queenon"
-    stem: 20_simkins_theorem_and_the_queenon
+    title: "Counting as a Rare Event"
+    stem: 20_counting_as_a_rare_event
   - key: "21"
-    title: "Entropy, Types and the Rate Function of the Queens"
-    stem: 21_entropy_types_and_the_rate_function_of_the_queens
+    title: "Simkin's Theorem and the Queenon"
+    stem: 21_simkins_theorem_and_the_queenon
   - key: "22"
-    title: "Latin Squares and Other Permutation Counts"
-    stem: 22_latin_squares_and_other_permutation_counts
+    title: "Entropy, Types and the Rate Function of the Queens"
+    stem: 22_entropy_types_and_the_rate_function_of_the_queens
   - key: "23"
-    title: "Product Estimators and Annealing"
-    stem: 23_product_estimators_and_annealing
+    title: "The Attack Count: Variance, Normality and Large Deviations"
+    stem: 23_the_attack_count_variance_normality_and_large_deviations
   - key: "24"
-    title: "Markov Chains and Mixing Times"
-    stem: 24_markov_chains_and_mixing_times
+    title: "Latin Squares and Other Permutation Counts"
+    stem: 24_latin_squares_and_other_permutation_counts
   - key: "25"
-    title: "Convergence of MCMC and the Witch's Hat"
-    stem: 25_convergence_of_mcmc_and_the_witchs_hat
+    title: "Product Estimators and Annealing"
+    stem: 25_product_estimators_and_annealing
   - key: "26"
-    title: "Random Walks on the Symmetric Group"
-    stem: 26_random_walks_on_the_symmetric_group
+    title: "Markov Chains and Mixing Times"
+    stem: 26_markov_chains_and_mixing_times
   - key: "27"
-    title: "The Volume Problem and Isoperimetry"
-    stem: 27_the_volume_problem_and_isoperimetry
+    title: "Convergence of MCMC and the Witch's Hat"
+    stem: 27_convergence_of_mcmc_and_the_witchs_hat
   - key: "28"
-    title: "Sampling versus Counting"
-    stem: 28_sampling_versus_counting
+    title: "Random Walks on the Symmetric Group"
+    stem: 28_random_walks_on_the_symmetric_group
   - key: "29"
-    title: "Rare Event Simulation"
-    stem: 29_rare_event_simulation
+    title: "The Volume Problem and Isoperimetry"
+    stem: 29_the_volume_problem_and_isoperimetry
   - key: "30"
-    title: "Rubinstein's Cross Entropy Method for Counting"
-    stem: 30_rubinsteins_cross_entropy_method_for_counting
+    title: "Sampling versus Counting"
+    stem: 30_sampling_versus_counting
   - key: "31"
-    title: "Lorenz Curves, Majorization and Concentration"
-    stem: 31_lorenz_curves_majorization_and_concentration
+    title: "Rare Event Simulation"
+    stem: 31_rare_event_simulation
   - key: "32"
-    title: "Vertical Likelihood Monte Carlo"
-    stem: 32_vertical_likelihood_monte_carlo
+    title: "Rubinstein's Cross Entropy Method for Counting"
+    stem: 32_rubinsteins_cross_entropy_method_for_counting
   - key: "33"
-    title: "The Algorithms of Vertical Likelihood Monte Carlo"
-    stem: 33_the_algorithms_of_vertical_likelihood_monte_carlo
+    title: "Lorenz Curves, Majorization and Concentration"
+    stem: 33_lorenz_curves_majorization_and_concentration
   - key: "34"
-    title: "Rates of Convergence in the Quantile Coordinate"
-    stem: 34_rates_of_convergence_in_the_quantile_coordinate
+    title: "Vertical Likelihood Monte Carlo"
+    stem: 34_vertical_likelihood_monte_carlo
   - key: "35"
-    title: "Weighted Monte Carlo Integration: The Yakowitz Bounds"
-    stem: 35_weighted_monte_carlo_integration_the_yakowitz_bounds
+    title: "The Algorithms of Vertical Likelihood Monte Carlo"
+    stem: 35_the_algorithms_of_vertical_likelihood_monte_carlo
   - key: "36"
-    title: "Beyond Yakowitz: Higher Order and Stratified Vertical Rules"
-    stem: 36_beyond_yakowitz_higher_order_and_stratified_vertical_rules
+    title: "Rates of Convergence in the Quantile Coordinate"
+    stem: 36_rates_of_convergence_in_the_quantile_coordinate
   - key: "37"
-    title: "Exact Yakowitz Theory for Staircases"
-    stem: 37_exact_yakowitz_theory_for_staircases
+    title: "Weighted Monte Carlo Integration: The Yakowitz Bounds"
+    stem: 37_weighted_monte_carlo_integration_the_yakowitz_bounds
   - key: "38"
-    title: "Nested Sampling: The Theory"
-    stem: 38_nested_sampling_the_theory
+    title: "Beyond Yakowitz: Higher Order and Stratified Vertical Rules"
+    stem: 38_beyond_yakowitz_higher_order_and_stratified_vertical_rules
   - key: "39"
-    title: "Sequential Monte Carlo and Feynman Kac Models"
-    stem: 39_sequential_monte_carlo_and_feynman_kac_models
+    title: "Exact Yakowitz Theory for Staircases"
+    stem: 39_exact_yakowitz_theory_for_staircases
   - key: "40"
-    title: "Bayesian Evidence as Counting"
-    stem: 40_bayesian_evidence_as_counting
+    title: "Nested Sampling: The Theory"
+    stem: 40_nested_sampling_the_theory
   - key: "41"
-    title: "Generative Bayesian Computation for Vertical Counting"
-    stem: 41_generative_bayesian_computation_for_vertical_counting
+    title: "Sequential Monte Carlo and Feynman Kac Models"
+    stem: 41_sequential_monte_carlo_and_feynman_kac_models
   - key: "42"
-    title: "Sufficient Statistics for the Queens"
-    stem: 42_sufficient_statistics_for_the_queens
+    title: "Bayesian Evidence as Counting"
+    stem: 42_bayesian_evidence_as_counting
   - key: "43"
-    title: "The Monte Carlo Program for P versus NP"
-    stem: 43_the_monte_carlo_program_for_p_versus_np
+    title: "Generative Bayesian Computation for Vertical Counting"
+    stem: 43_generative_bayesian_computation_for_vertical_counting
   - key: "44"
-    title: "The Quantile Reordering of a Randomized Algorithm"
-    stem: 44_the_quantile_reordering_of_a_randomized_algorithm
+    title: "Sufficient Statistics for the Queens"
+    stem: 44_sufficient_statistics_for_the_queens
   - key: "45"
-    title: "Vertical Likelihood and P = RP"
-    stem: 45_vertical_likelihood_and_p_rp
+    title: "The Monte Carlo Program for P versus NP"
+    stem: 45_the_monte_carlo_program_for_p_versus_np
   - key: "46"
-    title: "Approximate Counting in the Polynomial Hierarchy"
-    stem: 46_approximate_counting_in_the_polynomial_hierarchy
+    title: "The Quantile Reordering of a Randomized Algorithm"
+    stem: 46_the_quantile_reordering_of_a_randomized_algorithm
   - key: "47"
-    title: "Phase Transitions and the Density of States"
-    stem: 47_phase_transitions_and_the_density_of_states
+    title: "Vertical Likelihood and P = RP"
+    stem: 47_vertical_likelihood_and_p_rp
   - key: "48"
-    title: "Numerical Experiments"
-    stem: 48_numerical_experiments
+    title: "Approximate Counting in the Polynomial Hierarchy"
+    stem: 48_approximate_counting_in_the_polynomial_hierarchy
   - key: "49"
-    title: "A Cluster Chain for the Queens"
-    stem: 49_a_cluster_chain_for_the_queens
+    title: "Phase Transitions and the Density of States"
+    stem: 49_phase_transitions_and_the_density_of_states
   - key: "50"
-    title: "Numerical Experiments II: The Bottom Rung"
-    stem: 50_numerical_experiments_ii_the_bottom_rung
+    title: "Numerical Experiments"
+    stem: 50_numerical_experiments
   - key: "51"
-    title: "Numerical Experiments III: Genealogies"
-    stem: 51_numerical_experiments_iii_genealogies
+    title: "A Cluster Chain for the Queens"
+    stem: 51_a_cluster_chain_for_the_queens
   - key: "52"
-    title: "Other Laboratories"
-    stem: 52_other_laboratories
+    title: "Numerical Experiments II: The Bottom Rung"
+    stem: 52_numerical_experiments_ii_the_bottom_rung
   - key: "53"
-    title: "Average Case Hardness and the Overlap Gap Property"
-    stem: 53_average_case_hardness_and_the_overlap_gap_property
+    title: "Numerical Experiments III: Genealogies"
+    stem: 53_numerical_experiments_iii_genealogies
   - key: "54"
-    title: "The Other Hypothesis: The Case for NP = RP"
-    stem: 54_the_other_hypothesis_the_case_for_np_rp
+    title: "Other Laboratories"
+    stem: 54_other_laboratories
   - key: "55"
-    title: "A Worked Example: The Eight Queens by Every Method"
-    stem: 55_a_worked_example_the_eight_queens_by_every_method
+    title: "Average Case Hardness and the Overlap Gap Property"
+    stem: 55_average_case_hardness_and_the_overlap_gap_property
   - key: "56"
-    title: "Towards a Mixing Proof on Unconditioned Boards"
-    stem: 56_towards_a_mixing_proof_on_unconditioned_boards
+    title: "The Other Hypothesis: The Case for NP = RP"
+    stem: 56_the_other_hypothesis_the_case_for_np_rp
   - key: "57"
-    title: "The Completion Problem"
-    stem: 57_the_completion_problem
+    title: "Vertical Likelihood Computations, Design Principles and Open Problems after the Claimed Separation"
+    stem: 57_vertical_likelihood_computations_design_principles_and_open_problems
   - key: "58"
-    title: "Rigorous Theorems on P, NP and RP"
-    stem: 58_rigorous_theorems_on_p_np_and_rp
+    title: "A Worked Example: The Eight Queens by Every Method"
+    stem: 58_a_worked_example_the_eight_queens_by_every_method
   - key: "59"
-    title: "Lean Statements of the Main Results"
-    stem: 59_lean_statements_of_the_main_results
+    title: "Towards a Mixing Proof on Unconditioned Boards"
+    stem: 59_towards_a_mixing_proof_on_unconditioned_boards
   - key: "60"
+    title: "The Completion Problem"
+    stem: 60_the_completion_problem
+  - key: "61"
+    title: "Rigorous Theorems on P, NP and RP"
+    stem: 61_rigorous_theorems_on_p_np_and_rp
+  - key: "62"
+    title: "Lean Statements of the Main Results"
+    stem: 62_lean_statements_of_the_main_results
+  - key: "63"
     title: "Open Problems: Status and Approaches"
-    stem: 60_open_problems_status_and_approaches
+    stem: 63_open_problems_status_and_approaches
   - key: "A"
     title: "Algorithms"
     stem: A_algorithms

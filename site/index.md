@@ -2,7 +2,7 @@
 
 By Nick Polson and [Vadim Sokolov](https://orcid.org/0000-0002-6618-2965).
 
-[![PDF](https://vsokolov.org/books/icon-pdf.svg)](https://github.com/VadimSokolov/p_equals_rp/releases/download/v1.0.0/p_equals_rp.pdf "PDF") [![Source on GitHub](https://vsokolov.org/books/icon-github.svg)](https://github.com/VadimSokolov/p_equals_rp/tree/v1.0.0 "Source on GitHub") [![DOI 10.5281/zenodo.23738431](https://zenodo.org/badge/DOI/10.5281/zenodo.23738431.svg)](https://doi.org/10.5281/zenodo.23738431)
+[![PDF](https://vsokolov.org/books/icon-pdf.svg)](https://github.com/VadimSokolov/p_equals_rp/releases/download/v1.1.0/p_equals_rp.pdf "PDF") [![Source on GitHub](https://vsokolov.org/books/icon-github.svg)](https://github.com/VadimSokolov/p_equals_rp/tree/v1.1.0 "Source on GitHub")
 
 ## Description
 
@@ -12,9 +12,11 @@ Part I sets out the problem from Hilbert, Turing and Shannon to the randomized c
 
 Part IV states the program. The sampling half proves that NP = RP is equivalent to polynomial time sampling and approximate counting of the completions of partial queens boards, and states as conjectures the mixing conditions under which a vertical walk on the energy levels would deliver them. The derandomization half, which gives the book its title, restates promise RP = promise P, which implies P = RP, as the known hitting set problem on the quantile axis and does not claim a proof. The book reports exact computations on the queens: the density of states, the giant component of solutions on conditioned boards, the shattering depth of the bottom level sets, and spectral gaps, all reproducible from the code in its repository, and ends with the open problems and their status.
 
+Version 1.1.0 adds three chapters. The first discusses a claimed algebraic separation of VP from VNP, an unrefereed formal claim that no human mathematician has checked, and asks what it would say about P = RP: it leaves Boolean randomized computation untouched, and every consequence drawn from it, among them a conditional deterministic identity test, is conditional on the claim. The second is the attack count of a uniform permutation, with its exact variance on each parity class, its asymptotic normality and the large deviation theory that goes with it. The third reads the Monte Carlo program again in that light, with new computations, design principles for a vertical sampler and the open problems that remain.
+
 ## How to cite
 
-Polson and Sokolov (2026), *P = RP: A Monte Carlo Program for P versus NP*, edition 1, https://doi.org/10.5281/zenodo.23738431.
+Polson and Sokolov (2026), *P = RP: A Monte Carlo Program for P versus NP*, edition 1, https://doi.org/10.5281/zenodo.25339300.
 
 ```bibtex
 @book{polsonsokolov2026p_equals_rp,
@@ -22,7 +24,7 @@ Polson and Sokolov (2026), *P = RP: A Monte Carlo Program for P versus NP*, edit
   title = {{P = RP: A Monte Carlo Program for P versus NP}},
   year = {2026},
   publisher = {Independently published},
-  doi = {10.5281/zenodo.23738431},
+  doi = {10.5281/zenodo.25339300},
   url = {https://vsokolov.org/books/p_equals_rp/}
 }
 ```
@@ -30,19 +32,20 @@ Polson and Sokolov (2026), *P = RP: A Monte Carlo Program for P versus NP*, edit
 ## Main results
 
 - [Coding theorem for the queens](https://vsokolov.org/books/p_equals_rp/results.html#coding_theorem_for_the_queens) (Theorem 12.1, page 47): NP equals RP exactly when the completions of every queens board can be encoded and decoded in randomized polynomial time at their information content, the logarithm of the completion count up to a logarithmic term.
-- [Product proposals for the queens](https://vsokolov.org/books/p_equals_rp/results.html#product_proposals_for_the_queens) (Theorem 30.1, page 116): No importance sampling proposal with independent coordinates can beat crude Monte Carlo for counting N queens by more than a factor given by the entropy deficit of the solution marginals, which is small for N up to 12.
-- [Trapezoid on random nodes for bounded variation, no logarithm](https://vsokolov.org/books/p_equals_rp/results.html#trapezoid_bounded_variation_no_log) (Theorem 37.4, page 151): For any integrand of bounded variation V the trapezoid on random ordered nodes has bias at most V over 2(n+1) and mean squared error at most V squared over 2(n+1)(n+2), with no logarithm and no dependence on the number of steps.
-- [Learning the posterior mean matrix is equivalent to NP equals RP](https://vsokolov.org/books/p_equals_rp/results.html#learning_problem_equivalent_to_np_rp) (Theorem 42.7, page 181): NP equals RP is equivalent to a randomized polynomial time algorithm, or a uniform polynomial size circuit family, computing the queens posterior mean matrix of every board to relative accuracy one over N squared.
-- [The main equivalence, NP = RP if and only if queens completions can be sampled or counted in polynomial time](https://vsokolov.org/books/p_equals_rp/results.html#main_equivalence_np_rp_queens_sampling) (Theorem 58.1, page 242): NP equals RP exactly when the completions of a partial queens placement can be sampled almost uniformly, the level sets of the queens energy can be sampled, or the number of completions can be approximated, in randomized polynomial time.
-- [Conditional FPRAS for the vertical walk with stratified quadrature](https://vsokolov.org/books/p_equals_rp/results.html#conditional_fpras_vertical_walk) (Theorem 43.1, page 185): Given a level set sampler and a ladder of at most 2K rungs with ratios at least one half, the vertical walk with stratified quadrature approximates the ground state count in time K squared over epsilon squared times the sampler cost, so counting reduces to level set sampling. Status: conditional on a level set sampler producing, in time C(N, delta), a sample within total variation delta of uniform on every sublevel set; the ladder hypothesis, that the ladder has at most 2K rungs and consecutive rung size ratios at least one half; for the optimality remark only, for the optimality remark only, that relative error epsilon in the product requires relative error of order epsilon over the square root of K in each rung ratio, which the book assumes and does not prove.
-- [Expansion of the bottom level set is equivalent to polynomial mixing](https://vsokolov.org/books/p_equals_rp/results.html#expansion_equivalent_to_mixing) (Theorem 56.5, page 237): By Cheeger's inequality, a polynomial lower bound on the conductance of the giant component gives polynomial mixing of the lazy swap chain, and polynomial mixing conversely gives the conductance bound.
+- [Product proposals for the queens](https://vsokolov.org/books/p_equals_rp/results.html#product_proposals_for_the_queens) (Theorem 32.1, page 137): No importance sampling proposal with independent coordinates can beat crude Monte Carlo for counting N queens by more than a factor given by the entropy deficit of the solution marginals, which is small for N up to 12.
+- [Trapezoid on random nodes for bounded variation, no logarithm](https://vsokolov.org/books/p_equals_rp/results.html#trapezoid_bounded_variation_no_log) (Theorem 39.4, page 172): For any integrand of bounded variation V the trapezoid on random ordered nodes has bias at most V over 2(n+1) and mean squared error at most V squared over 2(n+1)(n+2), with no logarithm and no dependence on the number of steps.
+- [Learning the posterior mean matrix is equivalent to NP equals RP](https://vsokolov.org/books/p_equals_rp/results.html#learning_problem_equivalent_to_np_rp) (Theorem 44.7, page 203): NP equals RP is equivalent to a randomized polynomial time algorithm, or a uniform polynomial size circuit family, computing the queens posterior mean matrix of every board to relative accuracy one over N squared.
+- [The main equivalence, NP = RP if and only if queens completions can be sampled or counted in polynomial time](https://vsokolov.org/books/p_equals_rp/results.html#main_equivalence_np_rp_queens_sampling) (Theorem 61.1, page 285): NP equals RP exactly when the completions of a partial queens placement can be sampled almost uniformly, the level sets of the queens energy can be sampled, or the number of completions can be approximated, in randomized polynomial time.
+- [Conditional FPRAS for the vertical walk with stratified quadrature](https://vsokolov.org/books/p_equals_rp/results.html#conditional_fpras_vertical_walk) (Theorem 45.1, page 207): Given a level set sampler and a ladder of at most 2K rungs with ratios at least one half, the vertical walk with stratified quadrature approximates the ground state count in time K squared over epsilon squared times the sampler cost, so counting reduces to level set sampling. Status: conditional on a level set sampler producing, in time C(N, delta), a sample within total variation delta of uniform on every sublevel set; the ladder hypothesis, that the ladder has at most 2K rungs and consecutive rung size ratios at least one half; for the optimality remark only, for the optimality remark only, that relative error epsilon in the product requires relative error of order epsilon over the square root of K in each rung ratio, which the book assumes and does not prove.
+- [Expansion of the bottom level set is equivalent to polynomial mixing](https://vsokolov.org/books/p_equals_rp/results.html#expansion_equivalent_to_mixing) (Theorem 59.5, page 280): By Cheeger's inequality, a polynomial lower bound on the conductance of the giant component gives polynomial mixing of the lazy swap chain, and polynomial mixing conversely gives the conductance bound.
+- [Exact variance of the attack count](https://vsokolov.org/books/p_equals_rp/results.html#exact_variance_attack_count) (Theorem 23.8, page 98): The variance of the number of attacking pairs of a uniform permutation is an explicit rational function of N on each parity class, with limit 61N/90.
 
-All 47 results of the book (31 proved, 7 conditional, 9 open) are on the page [Results by chapter](https://vsokolov.org/books/p_equals_rp/results.html), each with its statement, status and number.
+All 66 results of the book (38 proved, 1 computed, 13 conditional, 14 open) are on the page [Results by chapter](https://vsokolov.org/books/p_equals_rp/results.html), each with its statement, status and number.
 
 ***
 
 <small>License: Text, figures and PDF: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Code: [MIT](https://opensource.org/license/mit).</small>
 
-<small>This page is generated from the book's repository ([main](https://github.com/VadimSokolov/p_equals_rp/tree/main)). The numbers and pages are those of the PDF, [version 1.0.0](https://github.com/VadimSokolov/p_equals_rp/releases/tag/v1.0.0).</small>
+<small>This page is generated from the book's repository ([main](https://github.com/VadimSokolov/p_equals_rp/tree/main)). The numbers and pages are those of the PDF, [version 1.1.0](https://github.com/VadimSokolov/p_equals_rp/releases/tag/v1.1.0).</small>
 
 <!-- Generated by bookrepo.py from book.yaml and results.yaml. Edit those files, not this one. -->

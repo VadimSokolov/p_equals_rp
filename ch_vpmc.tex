@@ -1,0 +1,495 @@
+\chapter[Computations, Principles and Open Problems]{Vertical Likelihood Computations, Design Principles and Open Problems after the Claimed Separation}
+\label{ch:vpmc}
+
+This chapter collects the Monte Carlo material around the claimed separation of Chapter~\ref{ch:vpvnp}, which is unrefereed and unchecked by a human mathematician; nothing here depends on it except where the text says so. In this chapter $h = S$ and $\sigma = x$ in the notation of the book.
+
+Valiant proved the permanent $\sharpP$ complete; the permanent is also a mixed volume. Dyer, Frieze and Kannan showed that volume, which no deterministic oracle algorithm can approximate, yields to random walks. Diaconis and his coauthors built the theory of how fast such walks mix on permutations and tables. The probabilistic method of Alon and Spencer supplies the general tools for removing randomness, and we show where each of them stops for $N$ queens. Skilling's nested sampling, carried to discrete models with Murray, MacKay and Ghahramani, turns a count into a one dimensional integral over prior mass, which is our vertical likelihood. Rubinstein's cross entropy method fits a parametric sampler to the same levels. Latent variables, from Swendsen and Wang to slice sampling, make the constrained draws possible. We observe that Valiant's definition of $\VNP$ is itself a latent variable model, so the claimed theorem, if correct, says that marginalizing latent bits algebraically is expensive. Data augmentation never marginalizes.
+
+We implement every method of the vertical likelihood paper of Polson and Scott and apply them to $N$ queens up to $N = 20$. We compute by exhaustive enumeration, for $N \le 9$, the connected components and spectral gaps of the level sets under transpositions; the two lowest levels are disconnected, which refutes the naive form of the mixing conjecture and shows why population methods are needed. The chapter ends with design principles, open problems, and a conditional approximation scheme whose proof is in Chapter~\ref{ch:theorems}.
+
+\section{Valiant, the Permanent and Volume}\label{vp:sec:volume}
+
+\subsection{Valiant's two theorems}
+
+In 1979 Valiant proved two theorems about the permanent. The Boolean one \cite{Valiant}: computing the permanent of a $0/1$ matrix is complete for $\#\Pc$, the class of functions that count accepting paths. The algebraic one \cite{Val79}: the permanent polynomial is complete for $\VNP$ under projections. Claimed Theorem~\ref{vp:thm:main} is about the second. Monte Carlo is about the first.
+
+\subsection{VNP is a latent variable model}
+
+Look again at the definition \eqref{vp:eq:vnp}. A family is in $\VNP$ when it is the marginal, over a vector $e$ of latent bits, of a family that is cheap to evaluate jointly. For the permanent, which is $\VNP$ complete, the latent bits encode a permutation; for $\HC_m$ a cycle; for a partition function a spin configuration. Read this way:
+\begin{quote}
+\emph{If Claimed Theorem~\ref{vp:thm:main} is correct, then for the $\VNP$ complete families, marginalizing latent bits by a formal algebraic computation is superpolynomially expensive, even though the joint is cheap.}
+\end{quote}
+This is the complexity statement behind the working rule of Bayesian computation since Tanner and Wong: do not integrate the latent variables out, sample them. Data augmentation, the Gibbs sampler, slice sampling and nested sampling all work with the cheap joint $g(x,e)$ and never form the marginal as an expression. Exact numerical marginalization was already known to be $\sharpP$ hard by Valiant's Boolean theorem; the claimed theorem adds the same message for formal computation and says nothing against it for sampling.
+
+\subsection{The permanent as a volume}
+
+\begin{lemma}\label{vp:lem:mixedvol}
+Let $A = (a_{ij})$ be an $m \times m$ matrix with nonnegative entries and let $K_i = \prod_{j=1}^m [0, a_{ij}]$ be the box whose side lengths are row $i$. Then
+\begin{equation}\label{vp:eq:mixedvol}
+\per(A) = m!\, V(K_1, \dots, K_m),
+\end{equation}
+where $V$ is the mixed volume.
+\end{lemma}
+
+\begin{proof}
+A Minkowski combination of boxes is a box, so
+\[
+\vol(\lambda_1 K_1 + \dots + \lambda_m K_m) = \prod_{j=1}^m \Bigl(\sum_{i=1}^m \lambda_i a_{ij}\Bigr), \qquad \lambda_i \ge 0 .
+\]
+The coefficient of $\lambda_1 \cdots \lambda_m$ on the right is $\sum_\sigma \prod_j a_{\sigma(j) j} = \per(A)$. By the definition of mixed volume the same coefficient on the left is $m!\, V(K_1, \dots, K_m)$.
+\end{proof}
+
+So ``computing the permanent'' and ``computing a volume'' are one problem seen twice \cite{DGH98}. The same holds elsewhere in counting: the number of linear extensions of a partial order is the volume of its order polytope, and the number of contingency tables with given margins is, to first order, the volume of a transportation polytope, which is how Diaconis and Efron \cite{DE85} first met the problem.
+
+\subsection{Dyer, Frieze and Kannan}
+
+For volume the story is the cleanest example of the power of randomness that we have. Dyer and Frieze \cite{DF88} showed that the exact volume of a polytope is $\#\Pc$ hard. Elekes \cite{Elekes} and then Bárány and Füredi \cite{BaranyFuredi} showed more. For a convex body in $\mathbb{R}^n$ given by a membership oracle, every deterministic algorithm that makes polynomially many queries and returns bounds $A \le \vol(K) \le B$ has $B/A \ge (cn/\log n)^{n}$ on some body. Then Dyer, Frieze and Kannan \cite{DFK} gave a randomized polynomial time algorithm that approximates the volume to relative error $\varepsilon$. Their algorithm has the two ingredients on which this book is built.
+\begin{enumerate}
+\item \emph{A telescoping product.} \sloppy Choose bodies $K_0 \subseteq K_1 \subseteq \dots \subseteq K_T = K$ with $\vol(K_t) \le 2 \vol(K_{t-1})$ and $K_0$ a ball. Then $\vol(K) = \vol(K_0) \prod_t \vol(K_t)/\vol(K_{t-1})$, and each ratio is the probability that a uniform point of $K_t$ lies in $K_{t-1}$.
+\item \emph{A rapidly mixing random walk} to draw the uniform points, with mixing bounded through conductance and an isoperimetric inequality.
+\end{enumerate}
+The first ingredient is exactly the product estimator of vertical likelihood and nested sampling (Section~\ref{vp:sec:nested}): a count written as a product of conditional probabilities along nested level sets. The original bound was $O^*(n^{23})$ oracle calls. Applegate and Kannan \cite{ApplegateKannan} recast the problem as integration of a log concave function and sampled with a Metropolis walk; Lovász and Simonovits reached $n^7$, Kannan, Lovász and Simonovits \cite{KLS} $n^5$, and Lovász and Vempala \cite{LovaszVempala} $n^4$ by simulated annealing. Frieze, Kannan and Polson \cite{FKP} proved polynomial time sampling for general log concave densities, improved by Frieze and Kannan with log Sobolev inequalities \cite{FK99}; the technical report of Applegate, Kannan and Polson \cite{AKP} treated sampling from joint distributions in the same framework. Log concavity is the continuous condition under which the second ingredient is a theorem.
+
+\begin{remark}[What the oracle lower bound means for P = RP]\label{vp:rem:oracle}
+The theorem of Bárány and Füredi is an unconditional separation of randomized from deterministic computation, and we must face it. It holds in the oracle model: the algorithm may only ask whether points lie in $K$. It does not say that volume of an explicitly given polytope, where the algorithm can read the inequalities, lacks a deterministic approximation scheme; that question is open and is what $\Pc = \RP$ concerns. The lesson is methodological. A derandomization cannot treat the likelihood as a black box. It must read the description of the constraint set. For $N$ queens the description is fully explicit, which is one reason we chose it.
+\end{remark}
+
+\subsection{Diaconis and the mixing of chains on permutations}\label{vp:sec:diaconis}
+
+The second ingredient, mixing, owes its sharpest results to Persi Diaconis and his coauthors, and much of it concerns the very state spaces we use.
+
+\emph{Permutations.} Diaconis and Shahshahani \cite{DiaconisShahshahani} showed that random transpositions mix on $S_N$ in $\tfrac12 N \log N$ steps, with a cutoff. Our $N$ queens samplers move by transpositions, so this is the mixing time of the unconstrained chain at level $\kappa = 0$, the top of the vertical axis.
+
+\emph{Geometric bounds.} Diaconis and Stroock \cite{DS91} bounded the spectral gap of a reversible chain by Poincaré and Cheeger inequalities built from canonical paths. Jerrum and Sinclair's analysis of the permanent chain is of this type, as is the conductance argument in \cite{DFK}.
+
+\emph{Restricted positions.} Diaconis, Graham and Holmes \cite{DGH01} studied permutations with restricted positions, where the number of admissible permutations is the permanent of a $0/1$ matrix, and the statistical problems that need it. The $N$ queens set $\mathcal{Q}_N$ is a set of permutations with restricted positions in which the restriction is pairwise instead of positional.
+
+\emph{Tables.} Diaconis and Efron \cite{DE85} posed the counting and uniform sampling of contingency tables; Diaconis and Sturmfels \cite{DSt98} built Markov bases for conditional sampling by commutative algebra; Chen, Diaconis, Holmes and Liu \cite{CDHL05} gave sequential importance sampling for tables, following Knuth's estimator \cite{Knuth} for the size of a backtrack tree. Sequential importance sampling is the other classical way to count $\mathcal{Q}_N$: place queens row by row and multiply the numbers of free squares.
+
+Diaconis's survey \cite{Dia09} states the view we adopt: the Metropolis chain is an algorithm, and a theorem about its rate of convergence is a complexity result. What the theory does not yet give is a polynomial mixing bound for the transposition chain on $N$ queens level sets. That gap is the fifth principle of Section~\ref{vp:sec:design}.
+
+\subsection{Alon and Spencer: the probabilistic method and its limits here}\label{vp:sec:alonspencer}
+
+The probabilistic method of Erdős, in the form given to it by Alon and Spencer \cite{AS16}, proves that an object exists by showing that a random one has the property with positive probability. When that probability is at least one half the proof is an $\RP$ algorithm, and the chapter on derandomization of their book asks the question of this one: when can the randomness be removed? Four of their tools bear on $N$ queens, and each stops short in an instructive way.
+
+\emph{Conditional expectations and small sample spaces.} These are the two constructive derandomizations in \cite{AS16}. The first fixes the random choices one at a time, keeping a conditional expectation from falling; it needs that expectation, or a pessimistic estimator of it, to be computable. For $N$ queens placed row by row the relevant quantity is the number of completions of a partial placement, which is the count we are trying to estimate; Knuth's estimator is the randomized shadow of this method. The second replaces independent draws by pairwise or $k$ wise independent ones from a sample space of polynomial size, which can then be searched exhaustively. It applies to any estimator whose analysis uses only second moments, as Theorem~\ref{vp:thm:nested} does through Wald's identities. The obstacle is that each of our draws is the output of a long Markov chain run and consumes polynomially many bits, so a pairwise independent family of such draws is exponentially large. The discrepancy problem of Section~\ref{vp:sec:design} is this obstacle.
+
+\emph{The Poisson paradigm.} When rare events are nearly independent, the number that occur is nearly Poisson, and Janson's inequalities make this precise on product spaces: the probability that none occurs lies between $\prod_i (1 - p_i)$, by the correlation inequality of Harris, and $e^{-\mu + \Delta/2}$. For the attacks of a random permutation $\mu = (2N-1)/3$ by Lemma~\ref{att:lem:meanh}, so the paradigm predicts $\PP\{h = 0\} \approx e^{-2N/3}$. Simkin's theorem gives $e^{-0.94 N}$. The true probability is below the Harris bound. The uniform law on permutations is not a product measure, the attack events are not increasing in any product order, and the paradigm fails by an exponential factor at the bottom of the tail. Chapter~\ref{ch:attacks} gives the full picture: near the mean the Poisson law is nearly right, with the variance larger by the factor $61/60$, and the failure sets in below about $0.4N$ attacks.
+
+\emph{The local lemma.} The Lovász local lemma shows that all of a family of bad events can be avoided when each has probability $p$, depends on at most $d$ others, and $e p (d+1) \le 1$. Erdős and Spencer \cite{ES91} extended it to random permutations, in the lopsided form, to find Latin transversals, and the bad events there are exactly of our kind: $\sigma(i) = j$ and $\sigma(i') = j'$ for a forbidden pair of squares. Moser and Tardos \cite{MT10} made the lemma algorithmic. For $N$ queens $p = 1/(N(N-1))$, and a bad pair conflicts with every bad pair that shares one of its two rows or two columns. A square is attacked along its diagonals by about $4N/3$ others on average, so on average $d \approx 16 N^2/3$, and at the most constrained pair $e p (d+1) \approx 16$. The condition fails by a constant factor, at every $N$. $N$ queens sits just outside the regime in which the local lemma, and the algorithms built on it, apply: the constraints are of the right type and the right order of magnitude, but too dense by a constant.
+
+\emph{Entropy.} Alon and Spencer present Brégman's bound $\per(A) \le \prod_i (r_i!)^{1/r_i}$ for a $0/1$ matrix with row sums $r_i$, and Radhakrishnan's proof of it by entropy \cite{Rad97}. The same argument, counting the choices left to each row when the rows are revealed in random order, was extended by Linial and Luria to designs and is the upper bound in Simkin's theorem \cite{Simkin}. In our terms the entropy method is what proves $H \ge (\alpha - 1 - o(1)) N$: it is a lower bound on the length of the vertical axis.
+
+The pattern is consistent. Each general tool of the probabilistic method works when the constraints are sparse or the measure is a product, and $N$ queens is dense and lives on permutations. What remains is what this book uses: a Markov chain on the constrained set, a population, and the vertical axis.
+
+\subsection{Two kinds of counting}
+
+If correct, Claimed Theorem~\ref{vp:thm:main} separates two tasks that look alike.
+\begin{enumerate}
+\item \emph{Exact algebraic counting.} Compute the polynomial $\PERM_m(x)$, or $\HC_m(x)$, as a formal object. This is claimed in \cite{Claude26} to need $2^{c(\log m)^{4/3}}$ operations.
+\item \emph{Randomized evaluation on the cube.} Estimate $\per(A)$ for a given nonnegative $A$. Jerrum, Sinclair and Vigoda \cite{JSV} gave an FPRAS. By \eqref{vp:eq:mixedvol} this is a volume computation in the style of Dyer, Frieze and Kannan. It uses all three freedoms of Remark~\ref{vp:rem:freedoms} and lies outside the scope of the theorem.
+\end{enumerate}
+
+\section{Nested Sampling and Vertical Likelihood}\label{vp:sec:nested}
+
+\subsection{Skilling's identity}
+
+Skilling \cite{Skilling} wrote the evidence $Z = \int L(\theta)\,\pi(d\theta)$ as a one dimensional integral. Let $X(\lambda) = \pi\{\theta : L(\theta) > \lambda\}$ be the prior mass above level $\lambda$, and $\Lambda$ its inverse. Then
+\[
+Z = \int_0^\infty X(\lambda)\, d\lambda = \int_0^1 \Lambda(X)\, dX .
+\]
+Nested sampling keeps $n$ live points drawn from the prior. At each step it removes the point of lowest likelihood $L_k$ and replaces it by a draw from the prior restricted to $\{L > L_k\}$. The enclosed mass shrinks by a factor $t_k \sim \mathrm{Beta}(n,1)$, so $\log X_k$ is a sum of independent terms with mean $-1/n$ and variance $1/n^2$, and $Z \approx \sum_k L_k (X_{k-1} - X_k)$. If $H = \int \log (dP/d\pi)\, dP$ is the information in the posterior $P$, the bulk of the mass is reached after about $nH$ steps and
+\[
+\mathrm{sd}(\log \hat Z) \approx \sqrt{H/n}.
+\]
+Chopin and Robert \cite{ChopinRobert} proved a central limit theorem with this rate and studied the cost in dimension. Polson and Scott \cite{PolsonScott} place nested sampling, slice sampling, tempering, the harmonic mean estimator and the energy level samplers of statistical physics in one family indexed by a weight function on the vertical axis. Section~\ref{vp:sec:vlmc} states that framework and reports our implementation of every method in it. Split sampling \cite{BCP} is the rare event version.
+
+\subsection{Murray and discrete models}
+
+Skilling's analysis assumes a continuous likelihood with no ties. Counting problems are discrete and consist of nothing but ties. Murray, MacKay, Ghahramani and Skilling \cite{MMGS05} carried nested sampling to the Potts model, an undirected graphical model, where it computes the normalizing constant without a temperature schedule and passes through first order phase transitions that defeat annealing. Two of their devices matter to us. Ties are broken by an auxiliary uniform variable, which restores a strict ordering. And the sampler works in the random cluster representation, on bonds and not on spins, with moves that start from a Swendsen and Wang coloring; it is a latent variable method (Section~\ref{vp:sec:latent}). Murray's later work is in the same spirit: the exchange algorithm for doubly intractable distributions \cite{MGM06}, where auxiliary data cancel an unknown normalizing constant, and elliptical slice sampling \cite{MAM10}.
+
+\subsection{The information content of $N$ queens is linear}
+
+Take $\pi$ uniform on $S_N$ and $L$ the indicator of $\mathcal{Q}_N$. Then $Z = Q(N)/N!$ and $H = \log (N!/Q(N))$. Simkin \cite{Simkin} proved $Q(N) = ((1 + o(1)) N e^{-\alpha})^N$ with $\alpha \approx 1.942$. With Stirling's formula,
+\begin{equation}\label{vp:eq:H}
+H = \log \frac{N!}{Q(N)} = (\alpha - 1 + o(1))\, N \approx 0.94\, N \ \text{nats}.
+\end{equation}
+The compression from all permutations to solutions is only linear in $N$. A fraction $e^{-0.94 N}$ of permutations are solutions, which is exponentially small, so naive Monte Carlo fails; but with $K$ live points the vertical axis needs only about $0.94\,KN$ steps.
+
+We write $h(\sigma)$ for the number of pairs of queens that attack along a diagonal, so that $\mathcal{Q}_N = \{h = 0\}$.
+
+By Lemma~\ref{att:lem:meanh}, proved in Chapter~\ref{ch:attacks}, $\EE\, h(\sigma) = (2N-1)/3$ for $\sigma$ uniform on $S_N$.
+
+A typical permutation therefore has about $2N/3$ attacks, and the vertical axis runs from there down to zero.
+
+Theorem~\ref{vp:thm:nested}, in Chapter~\ref{ch:nested}, gives the exact theory of nested sampling with exact level set draws for this problem: with $K$ live points the estimate of $\log Q(N)$ is unbiased with variance $H/K + 1/K^2$.
+
+The theorem isolates the difficulty exactly. The vertical part of the computation has no bias and a variance known in closed form, for every $N$ and $K$. Given the oracle, counting $N$ queens is in randomized polynomial time with a small explicit exponent. Everything hard is inside the oracle: drawing a uniform permutation subject to a bound on the number of attacks. That is a constrained sampling problem on $S_N$ of the kind Section~\ref{vp:sec:diaconis} describes, and it is where latent variables and populations come in.
+
+\subsection{Rates and the Yakowitz bound}
+
+Once $\Lambda$ is known at ordered nodes, the integral $\int_0^1 \Lambda(X)\,dX$ is a one dimensional quadrature, and needs no randomness at all. For a smooth $\Lambda$ the Yakowitz rate of Chapter~\ref{ch:yakowitz} applies: the trapezoidal rule on $n$ ordered nodes has mean square error of order $n^{-4}$, hence root mean square error of order $n^{-2}$, against the crude Monte Carlo rate $n^{-1/2}$. For $N$ queens $\Lambda$ is a monotone step function, and quadrature would be exact if its jump locations, the prior masses $\PP\{h \le s\}$, were known; but they are exactly what is being estimated. The deterministic quadrature removes the positional error of the integral only once the nodes are fixed. The locations of the nodes, which carry all of the information about $Q(N)$, remain random, and no part of the count is derandomized.
+
+\section[Vertical Likelihood Monte Carlo]{Vertical Likelihood Monte Carlo: Methods and Implementation}\label{vp:sec:vlmc}
+
+\subsection{The framework}
+
+Let $Z(u) = \PP\{L(X) > u\}$ be the upper cumulant of the likelihood ordinate under the prior $p$. For a weight function $w \ge 0$ with $W(u) = \int_0^u w(s)\,ds$, Polson and Scott \cite{PolsonScott} define the joint law
+\[
+\pi_w(x,u) \propto w(u)\, \Ind\{0 < u < L(x)\}\, p(x),
+\]
+with marginals $\pi_w(x) \propto p(x)\, W(L(x))$ and $\pi_w(u) \propto w(u) Z(u)$, and conditionals
+\[
+\pi_w(x \mid u) = \frac{p(x)\Ind\{L(x) \ge u\}}{Z(u)}, \quad \pi_w(u \mid x) = \frac{w(u) \Ind\{u \le L(x)\}}{W(L(x))}.
+\]
+The marginal $\pi_w(x)$ is an importance function for $Z = \int L\,dP$ with weights $q \propto 1/W(L(x))$, and under it the ordinate $Y = L(X)$ has density $-W(y) Z'(y)/Z_w$. Choosing $w$ is choosing how the sampler spends its time along the vertical axis. Table~\ref{vp:tab:weights} lists the choices.
+
+\begin{table}[h]
+\centering
+\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{ll}
+\toprule
+Method & Weight \\
+\midrule
+Slice, harmonic mean, vertical density & $w(u) = 1$, $W(u) = u$ \\
+Tempering, power posterior & $W(u) = u^a$, $0 < a < 1$ \\
+Bridge and path sampling & $w = c\,\delta_0 + (1-c) w^*$ \\
+Nested sampling & $W(u) \propto 1/Z(u)$ on a grid $e^{-i/K}$ \\
+Default vertical likelihood weight & $W(u) = 1/\max\{\eta, Z(u)\}$ \\
+\midrule
+Canonical (Boltzmann) & $w(s) = e^{-s}$ \\
+Multicanonical; Wang and Landau & $w(s) = 1/N(s)$ \\
+$1/k$ ensemble & $w(s) = 1/\sum_{t \le s} N(t)$ \\
+\bottomrule
+\end{tabular}
+\caption{The vertical likelihood family \cite{PolsonScott}. The lower block is the discrete form, where $h$ is an energy, $N(s)$ the density of states, and $\PP\{h(X) = s\} \propto w(s) N(s)$.}
+\label{vp:tab:weights}
+\end{table}
+
+Two facts from the paper matter for complexity. Under the default weight, $u \mid x$ is drawn exactly: take $T$ uniform on $(0, 1/\max\{\eta, Z(L(x))\})$, set $u = 0$ if $T \le 1$ and $u = Z^{-1}(1/T)$ otherwise. And with $W = 1/Z$ the ordinate chain moves up or down with probability one half at every step, whatever the prior and likelihood. In the coordinate $\log Z$ the sampler is then a symmetric random walk on an interval of length $H' = \log(1/\eta)$, and it needs of order $H'^2$ steps to cross it. For $N$ queens $H' \approx H \approx 0.94 N$ by \eqref{vp:eq:H}, so the crossing time is of order $N^2$ level moves. This is the same $N^2$ as in Theorem~\ref{vp:thm:nested}, reached by a different route. The $1/k$ ensemble is the discrete form of the same weight.
+
+\subsection{Implementation}
+
+We implemented every row of Table~\ref{vp:tab:weights} in Python; the code is in the book's \texttt{code/} folder (\texttt{vp\_vlmc.py}, \texttt{vp\_queens.py}, \texttt{vp\_ce.py}, \texttt{vp\_mixing\_exact.py} and the run scripts \texttt{vp\_run\_all.py}, \texttt{vp\_run\_more.py} and \texttt{vp\_run\_check.py}). A single weighted slice sampler takes the weight as an argument and returns the self normalized estimate $\hat Z = \sum_i q_i L(x_i) / \sum_i q_i$. Nested sampling, the Chib estimator, Wang and Landau, multicanonical and $1/k$ ensemble samplers are separate routines. In both continuous examples of \cite{PolsonScott} the slice $\{L > u\}$ and the cumulant $Z(u)$ are available in closed form, so we draw from the constrained prior exactly and no inner Markov chain is needed. The results below therefore isolate the vertical part of each method.
+
+\emph{Example 1: normal likelihood, exponential prior.} $a \sim N(x, 5^2)$, $x$ exponential with mean $100$. We took $a = 10$, for which $\log Z = -4.730$ exactly. With $10{,}000$ draws and $100$ replications the relative root mean square errors were: prior sampling $0.025$; default weight $0.033$, $0.051$, $0.056$ for $\eta = 10^{-1}, 10^{-2}, 10^{-4}$; bridge mixture $0.025$; nested sampling with $20$ live points $0.33$; tempering with $a = 1/2$ and the harmonic mean above $2$. Here the prior already covers the likelihood and reweighting cannot help; the example shows the cost of a poor weight (the last two) more than the benefit of a good one.
+
+\emph{Example 2: multivariate $t$ likelihood, normal prior, $d = 50$.} $L(x) = (1 + x^\top x/\nu)^{-(\nu + d)/2}$ with $\nu = 2$ and a standard normal prior. The exact value is $Z = s^a U(a,b,s) = 1.945 \times 10^{-29}$ with $a = 26$, $b = 2$, $s = 1$. Table~\ref{vp:tab:t50} compares our runs with the values reported in \cite{PolsonScott}.
+
+\begin{table}[h]
+\centering
+\scriptsize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lllll}
+\toprule
+ & \multicolumn{2}{c}{Ours ($50$ replications)} & \multicolumn{2}{c}{Reported in \cite{PolsonScott}} \\
+Method & mean & RMSE & mean & RMSE \\
+\midrule
+Harmonic mean & $1.2 \times 10^{-25}$ & $3.2 \times 10^{-25}$ & $1.3 \times 10^{-13}$ & $6.9 \times 10^{-13}$ \\
+Chib at $x^* = 0$ & $1.1 \times 10^{-27}$ & $1.6 \times 10^{-27}$ & $1.4 \times 10^{-27}$ & $1.5 \times 10^{-27}$ \\
+Nested, $K = 50$, $n = 10^4$ & $2.4 \times 10^{-29}$ & $1.8 \times 10^{-29}$ & $2.5 \times 10^{-29}$ & $1.9 \times 10^{-29}$ \\
+Weighted slice, $\eta = 0.01$ & $1.8 \times 10^{-29}$ & $1.1 \times 10^{-28}$ & $1.6 \times 10^{-29}$ & $1.0 \times 10^{-29}$ \\
+Weighted slice, $\eta = 10^{-8}$ & $1.2 \times 10^{-29}$ & $9.6 \times 10^{-30}$ & & \\
+Weighted slice, $\eta = 10^{-12}$ & $2.0 \times 10^{-29}$ & $6.8 \times 10^{-30}$ & & \\
+Weighted slice, $\eta = 10^{-16}$ & $2.3 \times 10^{-29}$ & $1.3 \times 10^{-29}$ & & \\
+Tempering, $a = 1/2$ & $1.5 \times 10^{-29}$ & $1.8 \times 10^{-29}$ & & \\
+\bottomrule
+\end{tabular}
+\caption{The $50$ dimensional example; true value $1.945 \times 10^{-29}$. Each run uses $10{,}000$ draws.}
+\label{vp:tab:t50}
+\end{table}
+
+Three remarks. First, nested sampling and the Chib estimator reproduce the published figures closely, and the harmonic mean fails in both, as it must. Second, the half and half property is confirmed: over $20{,}000$ steps with $W = 1/Z$ the ordinate moved up a fraction $0.4987$ of the time. Third, the weighted slice sampler is the most accurate method once $\eta$ is matched to the problem, but not at the stated value $\eta = 0.01$. The posterior here sits at radius $x^\top x \approx 7$, where the prior mass is about $10^{-13}$. With $\eta = 0.01$ the importance function is the prior for all practical purposes, and the estimate, though right in the mean, has a heavy right tail. With $\eta = 10^{-12}$ the root mean square error is $6.8 \times 10^{-30}$, a factor $2.7$ below nested sampling at the same cost, and it stays below nested sampling for $\eta$ from $10^{-8}$ to $10^{-20}$. The rule we draw is
+\[
+\log (1/\eta) \approx H ,
+\]
+the information between prior and posterior: truncate where the posterior lives. A smaller $\eta$ lengthens the random walk in $\log Z$ for no gain; a larger one never reaches the mass. The published table reports the gain at $\eta = 0.01$, so the paper's $\eta$ must be parameterized differently from ours; this is worth a line of clarification in any reprint.
+
+\emph{$N$ queens.} For the discrete block we took $h(\sigma)$ to be the number of diagonally attacking pairs on $S_N$, with transposition moves, so that $Q(N) = N(0)$ and $\sum_s N(s) = N!$. Wang and Landau estimates the density of states; the multicanonical and $1/k$ ensemble runs then use fixed weights built from it and $400{,}000$ steps.
+
+\begin{table}[h]
+\centering
+\footnotesize\setlength{\tabcolsep}{5pt}
+\begin{tabular}{rrrrrr}
+\toprule
+$N$ & $Q(N)$ & $H$ & Wang Landau & multicanonical & $1/k$ ensemble \\
+\midrule
+8 & 92 & 6.08 & 99 & 86 & 91.8 \\
+10 & 724 & 8.52 & 632 & 632 & 708 \\
+12 & 14200 & 10.43 & 12498 & 17750 & 14052 \\
+\bottomrule
+\end{tabular}
+\caption{Estimates of the $N$ queens count by the energy level methods of \cite{PolsonScott}; single runs. $H = \log(N!/Q(N))$ in nats.}
+\label{vp:tab:queens}
+\end{table}
+
+The $1/k$ ensemble is within $2.5$ percent in all three cases and is clearly the best of the fixed weight samplers, as the half and half argument predicts: it is the weight that makes the walk along the vertical axis symmetric.
+
+\subsection{Nested sampling for $N$ queens up to $N = 20$}
+
+Nested sampling needs no preliminary estimate of the density of states, so it scales further. We used $K = 500$ live points, the tie breaking label of Theorem~\ref{vp:thm:nested}, and $60$ constrained transposition moves per replacement. The run stops at the first discarded point that is a solution, with label $m$; then $\log \hat Q = \log N! - (k+1)/K - \log m$, where $k$ is the number of steps taken. Tables~\ref{vp:tab:nestedq} and~\ref{vp:tab:mix} and Figure~\ref{vp:fig:profile} come from \texttt{vp\_run\_mix.py}, which calls the sampler \texttt{nested\_queens} of \texttt{vp\_queens.py} as shipped, from independent seeds. An earlier draft of these tables, from six and eight runs, came from a version of the sampler other than the shipped one, and it has been replaced.
+
+\begin{table}[h]
+\centering
+\footnotesize\setlength{\tabcolsep}{5pt}
+\begin{tabular}{rrrrrrr}
+\toprule
+$N$ & $Q(N)$ & $H/N$ & steps & $\hat Q / Q$ & sd of $\log \hat Q$ & $\sqrt{H/K}$ \\
+\midrule
+8 & 92 & 0.760 & 3032 & 1.03 & 0.12 & 0.11 \\
+10 & 724 & 0.852 & 4266 & 1.00 & 0.17 & 0.13 \\
+12 & 14200 & 0.869 & 5222 & 1.01 & 0.22 & 0.14 \\
+14 & 365596 & 0.884 & 6203 & 0.99 & 0.17 & 0.16 \\
+16 & 14772512 & 0.885 & 7091 & 1.01 & 0.22 & 0.17 \\
+18 & 666090624 & 0.893 & 8039 & 1.02 & 0.20 & 0.18 \\
+20 & 39029188884 & 0.897 & 8979 & 1.01 & 0.21 & 0.19 \\
+\bottomrule
+\end{tabular}
+\caption{Nested sampling estimates of $Q(N)$: forty runs for each $N$, sixty at $N = 16$. The steps and $\hat Q/Q$ are means over the runs, $\hat Q/Q$ being the mean estimate over the exact count. The last column is Skilling's predicted standard deviation.}
+\label{vp:tab:nestedq}
+\end{table}
+
+Table~\ref{vp:tab:nestedq} agrees with Theorem~\ref{vp:thm:nested}. The number of steps is $K H$ to within a third of a percent. The ratio $H/N$ climbs slowly toward Simkin's $\alpha - 1 \approx 0.94$. The mean of $\hat Q / Q$ is within three percent of one at every size, and within one and a half standard errors, the standard error of a mean of forty runs being about $0.02$ to $0.035$; at $N = 20$, where $Q \approx 3.9 \times 10^{10}$, it is $1.01$. The spread is somewhat larger than $\sqrt{H/K}$, by $5$ to $50$ percent with no clear trend in $N$, and the excess does not disappear at $N = 16$ and $20$ when the inner chain is lengthened from sixty to two hundred moves: forty runs at two hundred moves give $0.21$ and $0.20$, against $0.17$ and $0.19$. The theorem's variance holds only for exact draws; a copied survivor that is not fully forgotten correlates successive draws, and here that adds a modest amount of variance. Forty runs determine a standard deviation only to about ten percent, so the size of the excess, not its sign, is uncertain.
+
+That last point is the mixing problem in miniature, and it can be measured. Table~\ref{vp:tab:mix} varies the number of constrained moves at $N = 16$.
+
+\begin{table}[h]
+\centering
+\footnotesize
+\begin{tabular}{rrrr}
+\toprule
+moves per replacement & mean error in $\log \hat Q$ & standard error of the mean & sd of $\log \hat Q$ \\
+\midrule
+2 & $-0.20$ & 0.10 & 0.75 \\
+5 & $-0.08$ & 0.07 & 0.50 \\
+20 & 0.00 & 0.04 & 0.28 \\
+60 & $-0.02$ & 0.03 & 0.22 \\
+200 & $-0.03$ & 0.02 & 0.16 \\
+\bottomrule
+\end{tabular}
+\caption{Effect of the inner chain length on nested sampling at $N = 16$, $K = 500$; sixty runs each. The predicted standard deviation with exact draws is $0.17$.}
+\label{vp:tab:mix}
+\end{table}
+
+The spread falls steadily with the number of moves, from $0.75$ with two moves to $0.22$ with sixty and $0.16$ with two hundred, which is the predicted $0.17$; a second batch of forty runs at two hundred moves gave $0.21$. The mean errors are within about two standard errors of zero at every setting, the largest being $-0.20$ with standard error $0.10$ at two moves. The number of moves needed to reach Skilling's variance, as a function of $N$, is an empirical proxy for the mixing time of the level set chain, and it is the quantity a proof would have to bound by a polynomial.
+
+\subsection{A scaling law for the vertical profile}
+
+A nested run also returns the whole profile $s \mapsto \log \PP\{h(\sigma) \le s\}$ under the uniform law on $S_N$. Figure~\ref{vp:fig:profile} plots it with both axes divided by $N$.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.85\textwidth]{fig_vp_profile.pdf}
+\caption{The vertical profile of $N$ queens from single nested sampling runs. After scaling by $N$ the three curves nearly coincide. The intercept at $s = 0$ is $-H/N$.}
+\label{vp:fig:profile}
+\end{figure}
+
+The estimate of $\log \PP\{h \le s\}$ is $-(k_s + \tfrac12)/K$, where $k_s$ is the number of steps taken when the threshold first falls below $s + 1$. At $N = 8$, where the profile can be computed by enumerating all $40320$ permutations, the average of six runs agrees with the exact values to within $0.04$ at every level.
+
+The curves nearly coincide. This suggests a large deviation law for the number of attacking pairs of a uniform random permutation,
+\begin{equation}\label{vp:eq:ldp}
+\lim_{N \to \infty} \frac1N \log \PP\{h(\sigma) \le cN\} = -I(c), \qquad 0 \le c \le 2/3 ,
+\end{equation}
+with $I$ convex and decreasing, $I(2/3) = 0$ by Lemma~\ref{att:lem:meanh} and $I(0) = \alpha - 1$ by Simkin's theorem. If \eqref{vp:eq:ldp} holds with $I$ smooth, the vertical axis of $N$ queens has a deterministic limit shape, the quadrature nodes can be placed in advance, and the only randomness left in the count is in the constrained draws. Chapter~\ref{ch:attacks} is devoted to this law.
+
+\subsection{Rubinstein's cross entropy method}
+
+Rubinstein's cross entropy method \cite{Rub99, dBKMR05} was designed for exactly this setting, rare events and combinatorial optimization, and it has a clean vertical reading. To estimate $\ell = \PP_u\{S(X) \ge \gamma\}$ under a nominal density $f(\cdot\,; u)$, one samples from a member $f(\cdot\,; v)$ of the same parametric family and reweights. The zero variance importance density is $g^*(x) \propto \Ind\{S(x) \ge \gamma\} f(x; u)$. Cross entropy chooses $v$ to minimize the Kullback and Leibler divergence from $g^*$ to $f(\cdot\,; v)$, that is,
+\[
+v^* = \arg\max_v \; \EE_u \bigl[ \Ind\{S(X) \ge \gamma\} \log f(X; v) \bigr].
+\]
+Since the event is rare, this is solved through a sequence of levels. With $X_1, \dots, X_n$ drawn from $f(\cdot\,; v_{t-1})$, the level $\gamma_t$ is the sample $(1-\rho)$ quantile of $S(X_i)$ and
+\[
+v_t = \arg\max_v \sum_{i} \Ind\{S(X_i) \ge \gamma_t\}\, \frac{f(X_i; u)}{f(X_i; v_{t-1})}\, \log f(X_i; v) .
+\]
+For optimization the likelihood ratio is dropped and the levels rise until the sampler degenerates at an optimum.
+
+In the notation of Section~\ref{vp:sec:vlmc}, the levels $\gamma_t$ are a grid on the vertical axis at prior masses near $\rho^t$, the same geometric grid as nested sampling with $e^{-1/K}$ replaced by $\rho$. The two methods differ only in the constrained draw. Nested and slice sampling approach $\pi(x \mid u)$, the prior restricted to the level set, by a Markov chain. Cross entropy fits a parametric density to it and corrects by importance weights. Cross entropy is vertical likelihood with a learned sampler for the slice. Rubinstein's later splitting method and Gibbs cloner \cite{Rubinstein2009, BotevKroese} gave up the parametric family and returned to Markov moves with cloning of survivors, which is nested sampling with batches; he applied it to counting problems such as satisfiability.
+
+For permutations the usual family, taken from the travelling salesman problem, is a stochastic matrix $P$: rows are filled in order, row $i$ choosing column $j$ with probability proportional to $P_{ij}$ among the columns still allowed. If the allowed columns are those not attacked by earlier queens and $P$ is uniform, the importance estimate of $Q(N)$ is Knuth's \cite{Knuth}: the product of the numbers of free squares, or zero at a dead end. Cross entropy learns $P$ from the weighted square frequencies of the solutions found. We ran three versions (\texttt{vp\_ce.py}).
+
+\begin{table}[h]
+\centering
+\footnotesize\setlength{\tabcolsep}{5pt}
+\begin{tabular}{rrrrrrr}
+\toprule
+ & \multicolumn{3}{c}{Knuth, uniform $P$} & \multicolumn{2}{c}{CE, gentle} & CE, greedy \\
+$N$ & $\hat Q/Q$ & cv & success & $\hat Q/Q$ & cv & $\hat Q/Q$ \\
+\midrule
+8 & 1.05 & 3.0 & 0.132 & 0.98 & 2.7 & 1.22 \\
+12 & 1.07 & 5.5 & 0.052 & 1.10 & 6.0 & 1.27 \\
+16 & 1.09 & 7.9 & 0.033 & 0.96 & 8.5 & 0.32 \\
+20 & 1.01 & 11.9 & 0.019 & 1.20 & 13.2 & 0.0007 \\
+\bottomrule
+\end{tabular}
+\caption{Sequential importance sampling for $Q(N)$ with uniform and with cross entropy weights. The coefficient of variation (cv) is for a single draw; success is the fraction of draws that complete a placement. Gentle: two rounds, smoothing $0.3$, $8000$ draws. Greedy: three rounds, smoothing $0.7$, $2000$ pilot draws. The Knuth and greedy columns come from \texttt{vp\_run\_check.py}, which was replayed on Hopper from the shipped code and reproduced them exactly; the gentle columns come from \texttt{vp\_ce\_gentle.json}, whose settings are those above. Each entry is a single run, and \texttt{vp\_run\_check\_hopper.py} repeats every setting from $24$ independent seeds: the standard deviation of $\hat Q/Q$ across runs is $0.03$ at $N = 8$ rising to $0.11$ at $N = 20$ for Knuth and $0.04$ to $0.13$ for the gentle update, while the greedy $\hat Q/Q$ at $N = 20$ ranged from $5 \times 10^{-5}$ to $3$.}
+\label{vp:tab:ce}
+\end{table}
+
+Three findings. First, Knuth's estimator is accurate at these sizes: the coefficient of variation of one draw grows from $3$ to $12$, roughly linearly in $N$, so ten thousand draws give about twelve percent accuracy at $N = 20$ and three percent at $N = 8$. Second, the gentle cross entropy update gives no gain over uniform weights. The learned matrix stays within a factor of two of uniform, barely so at $N = 20$, where over $24$ runs the largest entry averaged $1.81/N$ and passed $2/N$ in the upper tail: the solutions of $N$ queens occupy the squares almost evenly, and what distinguishes them is the joint pattern, which a product form family cannot express. Third, the greedy update fails: the weighted frequencies are dominated by a few heavy draws, $P$ collapses onto them, and the estimate at $N = 20$ is low by three orders of magnitude. This is the known degeneracy of the likelihood ratio in cross entropy counting. The collapse is systematic but its size is not: in $24$ runs from independent seeds the greedy ratio at $N = 20$ had median $0.007$, with $23$ of the $24$ below $0.5$ and $16$ below $0.01$, so the particular factor of a thousand in the table is one draw from a very wide distribution. Used for optimization with $500$ draws a round, the method found a solution within $25$ rounds in $14$ of $20$ runs for $N \le 20$ and collapsed without one in the other six.
+
+The lesson for this book is about the family, not the method. A parametric sampler for the slice must carry the constraint structure. A product form does not; a Markov chain does, at the price of mixing; a generative map trained on level set draws, which is the proposal of generative Bayesian computation, is the natural third option.
+
+\section{Latent Variable Methods for Solving}\label{vp:sec:latent}
+
+\subsection{The slice identity}
+
+Let $\pi_\kappa(\sigma) \propto e^{-\kappa h(\sigma)}$ on $S_N$. Introduce $u$ with joint density
+\[
+p(\sigma, u) \propto \Ind\{0 < u < e^{-\kappa h(\sigma)}\}.
+\]
+The marginal of $\sigma$ is $\pi_\kappa$, and the two conditionals are uniform: $u$ on an interval, and $\sigma$ on the level set $\{h(\sigma) < -\kappa^{-1} \log u\}$. This is the slice sampler \cite{Nea03}. The second conditional is precisely the oracle of Theorem~\ref{vp:thm:nested}. Slice sampling and nested sampling share one hard step, the uniform draw from a level set. They differ only in how they schedule $u$.
+
+\subsection{One latent variable per constraint}
+
+The energy is additive, $h = \sum_{c} h_c$, with one term for each pair of rows $c = \{i,j\}$ and $h_c(\sigma) = \Ind\{|\sigma(i) - \sigma(j)| = |i-j|\}$. Following Edwards and Sokal \cite{EdwardsSokal}, introduce one slice variable per term:
+\[
+p(\sigma, u) \propto \prod_c \Ind\{0 < u_c < e^{-\kappa h_c(\sigma)}\}.
+\]
+Given $\sigma$, each $u_c$ is uniform. Given $u$, write $B = \{c : u_c > e^{-\kappa}\}$; then $\sigma$ is uniform on the permutations that satisfy every constraint in $B$, and the other constraints are switched off. Each constraint is on independently with probability $1 - e^{-\kappa}$ when it is currently satisfied, and off when it is violated. As $\kappa \to \infty$ all satisfied constraints freeze, and the stationary law concentrates on $\mathcal{Q}_N$. This is the Swendsen and Wang construction; Higdon \cite{Higdon} developed it as a general auxiliary variable method with partial decoupling, and Birge and Polson \cite{BP12} used exactly this augmented uniform slice region to optimize multimodal functions. Our Monte Carlo treatment of mixed integer programs \cite{PS25} is the same device applied to linear constraints.
+
+The latent variables turn a soft problem at inverse temperature $\kappa$ into a random family of hard subproblems, each asking for a uniform permutation subject to a subset $B$ of the pairwise constraints. For sparse $B$ this is easy. The question for complexity is how the difficulty grows with $|B|$.
+
+\subsection{Solving by sampling}
+
+To solve is to sample at $\kappa = \infty$. Pincus \cite{Pin68} observed that the minimizer of $h$ is the limit of the Boltzmann means as $\kappa \to \infty$; simulated annealing follows a schedule in $\kappa$. Jacquier, Johannes and Polson \cite{JJP07} replaced the schedule by replication: run the chain on $J$ conditionally independent copies of the latent variables, so that the marginal of the parameter is $\pi^J$ and concentrates on the optimum at rate $J$ without any cooling. For a decision problem in $\NP$ this gives the form of an $\RP$ algorithm: the sampler either outputs a configuration with $h = 0$, which is verified deterministically, or it outputs nothing. There are no false positives. The only question is the probability of success in polynomial time, which is a mixing question.
+
+\subsection{Latent variables that create log concavity}
+
+The theorems of Frieze, Kannan and Polson require log concavity. Latent variables can supply it. A Cauchy or Student likelihood is not log concave, but it is a scale mixture of normals, and conditional on the latent scale the model is Gaussian; Polson \cite{Polson96} used this embedding in his study of the convergence of Markov chain Monte Carlo. The Pólya Gamma augmentation \cite{PSW13} does the same for the logistic likelihood, and Choi and Hobert \cite{CH13} proved that the resulting Gibbs sampler is uniformly ergodic. The duality between mixtures and envelopes \cite{PS16} shows that each such augmentation has an optimization twin: the latent variable in the sampler is the dual variable in a majorization algorithm.
+
+For discrete problems there is no log concavity, and the analogous structural condition is what we lack. The known substitutes are specific: the Jerrum and Sinclair canonical paths for matchings, the random cluster representation for ferromagnetic models, Markov bases for tables. Each is a statement that a certain latent variable chain mixes rapidly. $N$ queens has none yet.
+
+\subsection{An analogy with the contracting case}
+
+There is a structural echo with the claimed proof. Its contracting case cuts every weighted nondeterministic computation into short pieces whose sums a fast program lists, by rerouting laws that come from a Poincaré inequality on a group. A cluster algorithm also cuts a sum over configurations into pieces, the clusters, that are summed independently, and its speed is governed by a Poincaré inequality. The difference is that the paper's decomposition is an exact identity over a ring, while ours holds in distribution. Whether the rerouting laws have a probabilistic analogue that controls variance and not value is a question we pose below.
+
+\section{What a Monte Carlo Route to P = RP Would Need}\label{vp:sec:design}
+
+We collect what the claimed theorem and the Monte Carlo tradition together say about the shape that any counting route to $\Pc = \RP$ would have to take.
+
+\begin{principle}[Use the cube]
+The argument must use a property of Boolean inputs that is not a polynomial identity over extensions: a comparison, a rejection step, a level set, or a probability. An argument that would also produce a small arithmetic circuit for $\PERM_m$ or $\HC_m$ would contradict Claimed Theorem~\ref{vp:thm:main}.
+\end{principle}
+
+\begin{principle}[Sample the latent variables, never sum them]
+By Section~\ref{vp:sec:volume}, $\VNP$ is the class of marginals of cheap joints, and for its complete members the marginal is claimed to be expensive as an expression. Work with the joint.
+\end{principle}
+
+\begin{principle}[Approximate, then decide]
+Exact counting of $\VNP$ complete sums is claimed to be ruled out algebraically, and in the Boolean world is $\#\Pc$ hard. The target must be relative approximation, with the decision problem recovered from a gap, as in an $\RP$ machine whose acceptance probability is either zero or at least one half.
+\end{principle}
+
+\begin{principle}[Open the box]
+By Remark~\ref{vp:rem:oracle}, deterministic algorithms that see the constraint set only through membership queries provably fail for volume. Any derandomization must read the explicit description of the constraints.
+\end{principle}
+
+\begin{principle}[Sampling is the bottleneck, and it needs a population]
+Theorem~\ref{vp:thm:nested} shows that the vertical reduction is cheap and exactly understood: about $KH$ level set draws. An approximation scheme puts the count in randomized polynomial time only if those draws are polynomial, which is the mixing statement of Problem~\ref{vp:prob:mixing}. The lowest level sets are disconnected (Section~\ref{vp:sec:progress}), so the sampler must carry a population and clone, as nested sampling and splitting do. And nothing is derandomized unless the draws can then be replaced by a deterministic sequence with a discrepancy bound. Mixing and discrepancy are two separate missing statements, and a claim of $\Pc = \RP$ needs both.
+\end{principle}
+
+\begin{principle}[Hardness is not enough, and say which quantifiers]
+Table~\ref{vp:tab:rates} shows that lower bounds for the permanent yield at best quasipolynomial identity tests through generators. Claimed Theorem~\ref{vp:thm:main} is stated for all large $m$ with an ineffective threshold, and a derandomization built on it inherits both properties. Any claim in this book should say whether it holds for all input lengths or infinitely many, and whether its constants are computable.
+\end{principle}
+
+\section{The GRH Connection}
+
+Bürgisser \cite{Bur00b} showed that if $\NP \not\subseteq \Ppoly$, then $\VP \neq \VNP$ over $\mathbb{C}$, provided the Riemann hypothesis holds for Dedekind zeta functions. Claimed Theorem~\ref{vp:thm:main}, if correct, gives the conclusion without either hypothesis. The implication runs only from Boolean to algebraic, so the claimed theorem says nothing about the premise. What changes is the role of GRH. It was a tool for transferring Boolean hardness into the algebraic world, and that transfer would no longer be needed for the conclusion. GRH remains relevant for the reason in the first row of Table~\ref{vp:tab:rp}: it derandomizes number theoretic searches, such as finding a small quadratic nonresidue, which are themselves problems of $\RP$ type.
+
+GRH for Dirichlet $L$ functions would remove the randomness from primality style searches; the claimed algebraic separation would remove the arithmetic barrier of Kabanets and Impagliazzo and, by Proposition~\ref{vp:prop:pit}, give a subexponential identity test. Neither touches the Boolean barrier of \cite{IKW02}, and neither supplies the mixing and discrepancy bounds of Section~\ref{vp:sec:design}.
+
+\section{Verification}
+
+According to its repository, the proof was found and written by an AI model and formalized in Lean 4 against Mathlib, with a second check by an independently written kernel, nanoda. The development has 324 Lean files and about 73{,}000 lines (commit \texttt{918c8e2}, 23 November 2026). No human has read the whole proof. The paper itself says that four statements about machines and programs in the contracting case can be verified only in the Lean development, so every main result rests on Lean at those points. The repository states that the theorems in \texttt{Solution.lean} are checked by the Lean kernel, and by nanoda through Comparator, from the three standard axioms; we have not rerun the check. A kernel check cannot guarantee that \texttt{Statement.lean} says what the paper says. That file imports only Mathlib and is about one hundred lines long. It defines circuits as lists of polynomials, the permanent and $\HC_m$ as sums over \texttt{Equiv.Perm}, and $\VP$, $\VNP$ and $\overline{\VP}$ directly. A reader can check it in an afternoon, and we recommend doing so before citing the result. The residual risk lies in the specification, not in the proof steps. The one numbered statement not formalized is the consequence for determinantal complexity, which, if correct, would answer a conjecture of Mulmuley and Sohoni.
+
+Our Proposition~\ref{vp:prop:pit} has no such certificate, and the numerical results of Sections~\ref{vp:sec:vlmc} and~\ref{vp:sec:progress} are evidence, not proof. Theorems~\ref{vp:thm:nested} and~\ref{att:thm:gibbs} and Lemmas~\ref{vp:lem:mixedvol}, \ref{att:lem:meanh} and~\ref{att:lem:reduced} are short enough to check by hand. Theorem~\ref{att:thm:clt} rests on three results quoted from Féray's paper (his Propositions 8.1 and 5.11 and Lemma 4.10), checked against the published text, EJP 23 (2018), paper 93, and Theorem~\ref{vp:thm:fpras} is a standard product estimator argument. Theorem~\ref{att:thm:var} is computer assisted: the reduction to finitely many values is an Ehrhart argument \cite{Ehrhart62} that we state briefly and that deserves to be written out, and the values are exact rational computations. Formalizing the first would need the Nisan and Wigderson design and Kaltofen's factor theorem in Mathlib, and would be a natural next target.
+
+\section{Progress on the Open Problems}\label{vp:sec:progress}
+
+Four of the questions raised above can be taken further now.
+
+\subsection{The vertical half}
+
+Theorem~\ref{vp:thm:nested} restates, for the queens, the exact theory of Chapter~\ref{ch:nested}: given exact level set draws, the log estimate is unbiased with variance $H/K + 1/K^2$. Everything that remains is in the level set sampler.
+
+\subsection{The level sets under transpositions: exact results for $N \le 9$}
+
+For $N \le 9$ the whole of $S_N$ can be enumerated. We built the graph on $\{h \le s\}$ whose edges are transpositions, counted its connected components, and where it is connected computed the spectral gap of the Metropolis chain that proposes one of the $\binom{N}{2}$ transpositions uniformly and rejects a move that leaves the level set (\texttt{vp\_mixing\_exact.py}).
+
+\begin{table}[h]
+\centering
+\footnotesize\setlength{\tabcolsep}{5pt}
+\begin{tabular}{rrrrr}
+\toprule
+ & \multicolumn{4}{c}{spectral gap} \\
+$N$ & $h \le 1$ & $h \le 2$ & $h \le 3$ & all of $S_N$ \\
+\midrule
+6 & 0 & 0.0889 & 0.1531 & 0.4000 \\
+7 & 0 & 0.0437 & 0.1239 & 0.3333 \\
+8 & 0.0033 & 0.0339 & 0.0884 & 0.2857 \\
+9 & 0 & 0.0278 &  & 0.2500 \\
+\bottomrule
+\end{tabular}
+\caption{Spectral gaps of the level sets of $N$ queens under transpositions; a gap of $0$ means disconnected. The gap for $h \le 3$ at $N = 9$ was not computed, and the last entry for $N = 9$ is the formula $2/(N-1)$. The sizes and component counts agree with Table~\ref{tab:levelsets}; the gap at $N = 8$, $h \le 1$, is the reciprocal of the relaxation time $301$ in Table~\ref{tab:gap} (per proposed swap; the lazy chain has half this gap). For $N = 9$ to $12$, Table~\ref{tab:gap} gives the gap of the giant component of $\{h \le 1\}$.}
+\label{vp:tab:exactmix}
+\end{table}
+
+\emph{The top level is as Diaconis and Shahshahani say.} On all of $S_N$ the computed gap equals $2/(N-1)$ to ten digits for $N \le 8$, the known value for the walk by distinct transpositions.
+
+\emph{The bottom two levels are disconnected.} The solutions are almost all isolated: $304$ components for $352$ solutions at $N = 9$. The set $\{h \le 1\}$ is disconnected for $N = 6, 7, 9$, and at $N = 8$ it is connected with a gap of only $0.0033$. So the mixing question in its naive form, whether the transposition chain mixes rapidly on $\{h \le s\}$ for every $s$, has a negative answer: at $s = 0$ and $s = 1$ the chain is not even irreducible.
+
+\emph{From level two up the sets are connected, and the gap looks polynomial.} $\{h \le 2\}$ is connected for $N = 6, 7, 8, 9$, with gaps $0.089, 0.044, 0.034, 0.028$. Multiplied by $N^2$ these are $3.2, 2.1, 2.2, 2.3$. At level three the products are $5.5, 6.1, 5.7$ for $N = 6, 7, 8$. Four sizes cannot establish a rate, but the data are consistent with a gap of order $N^{-2}$ at each fixed level $s \ge 2$, against $N^{-1}$ on the whole group.
+
+\begin{problem}[Mixing, revised]\label{vp:prob:mixing}
+Prove hypothesis (A) of Theorem~\ref{vp:thm:fpras} below with $s_0 = 2$: for every $N \ge 6$ and $s \ge 2$ the set $\{h \le s\}$ is connected under transpositions, and the spectral gap of the restricted chain is at least $c / N^{a}$ for constants $c, a > 0$ independent of $s$.
+\end{problem}
+
+Two consequences for algorithms follow. First, a single chain cannot be used at the bottom of the vertical axis. Nested sampling survives because it carries a population: a discarded point is replaced by a copy of a survivor, and copying moves mass between components that no local move connects. This is the cloning step of Rubinstein's splitting method, and Table~\ref{vp:tab:exactmix} shows it is necessary, not a convenience. Second, the bottom two levels can be avoided altogether, and this turns the programme into a precise conditional theorem.
+
+Theorem~\ref{vp:thm:fpras}, in Chapter~\ref{ch:theorems}, turns the data of Table~\ref{vp:tab:exactmix} into a conditional approximation scheme for $Q(N)$ with explicit dependence on $N$; it refines the conditional scheme of that chapter and rests on two hypotheses, a mixing bound (A) and a ratio bound (B), which are Problem~\ref{vp:prob:mixing} and the problem of Ratios below.
+
+\subsection{The limit shape}
+
+Chapter~\ref{ch:attacks} takes this question as far as we can. For every $N$ the rate at level $c$ is bounded by, and at the endpoints equals, the least relative entropy of a law with at most $cN$ attacks on average (Theorem~\ref{att:thm:gibbs}). The large deviation principle follows if the pressure of the tempered model exists and is differentiable (Proposition~\ref{att:prop:ge}). The variance is known exactly and is $61N/90$ to leading order (Theorem~\ref{att:thm:var}), so the law of the attack count is Poisson neither near its mean, where it is overdispersed by $61/60$, nor in the far tail, where the rate is $0.94$ against $0.67$. The attack count is asymptotically normal (Theorem~\ref{att:thm:clt}). What remains is Problem~\ref{att:conj:ldp}, the existence and the variational formula of the pressure, and Problem~\ref{att:prob:mdp}.
+
+\subsection{A complete problem for promise RP}
+
+We asked for a complete problem for $\RP$. For the promise version one is standard: given a Boolean circuit $C$ that accepts either no input or at least half of its inputs, decide which. Every promise problem with a one sided error randomized algorithm reduces to it, by fixing the input and treating the random bits as the input of the circuit. So the promise form of $\Pc = \RP$ is equivalent to a deterministic polynomial time algorithm for this one problem.
+
+By the parsimonious Cook Levin reduction to a $3$CNF $\phi$ with auxiliary variables, the number of accepting inputs is $\sum_{e \in \{0,1\}^r} g(e)$ with $g = \prod_{\text{clauses}} (1 - \prod_{\ell}(1-\ell))$ of polynomial size and degree, a value of a polynomial in $\VNP$ in the sense of \eqref{vp:eq:vnp}. A direct arithmetization of $C$ can have exponential degree. So the complete problem is not an identity test. It is the question whether a latent variable marginal is zero, given that it is either zero or large. This is the precise sense in which $\Pc = \RP$ is a statement about approximate counting, and it places the problem on the Boolean side of the line that Claimed Theorem~\ref{vp:thm:main} draws: the claimed theorem would forbid computing such marginals as polynomials, and says nothing about telling zero from large on the cube.
+
+\section{Further Open Problems}
+
+\begin{problem}\label{vp:prob:pit}
+Check Proposition~\ref{vp:prop:pit} in full, including Remark~\ref{vp:rem:caveats}. Can the double exponential form be improved by using the polynomials $f_{k,\ell}$ or $\Phi$ directly as the hard functions in the design? They are the objects the lower bound is really about, and they have far fewer variables per unit of hardness than the permanent.
+\end{problem}
+
+\begin{problem}\label{vp:prob:queens}
+Is the $N$ queens generating polynomial $\mathcal{Q}_N(x) = \sum_{\sigma \in \mathcal{Q}_N} \prod_i x_{i,\sigma(i)}$ complete for $\VNP$ under projections? It lies in $\VNP$ by Valiant's criterion. If it is complete and the claimed theorem is correct, computing it formally needs quasipolynomially many operations, and $N$ queens would be a concrete case in which exact algebraic counting is provably expensive while the cost of randomized approximate counting remains open (Problem~\ref{vp:prob:mixing}).
+\end{problem}
+
+\begin{problem}[Discrepancy]
+Given Problem~\ref{vp:prob:mixing}, find a deterministic sequence of permutations, computable in polynomial time, whose empirical level set frequencies match the uniform ones to relative error $1/\mathrm{poly}(N)$. By Remark~\ref{vp:rem:oracle} the construction must use the explicit form of the diagonal constraints.
+\end{problem}
+
+\begin{problem}
+Decide which of the two hypotheses of the paper holds over $\mathbb{R}$. If it is the contracting one, the exponent in Table~\ref{vp:tab:rates} improves from $4/3$ to nearly $2$.
+\end{problem}
+
+\begin{problem}
+Find a variance analogue of the rerouting laws: an inequality for prices that, through a duality, yields a bound on the second moment of a vertical likelihood estimator, not on its value.
+\end{problem}
+
+\begin{problem}
+Does the promise problem of Section~\ref{vp:sec:progress}, telling an unsatisfiable circuit from one that accepts half its inputs, reduce deterministically to low degree $\PIT$? If so, and if the claimed theorem is correct, Proposition~\ref{vp:prop:pit} would give a subexponential derandomization of all of promise $\RP$.
+\end{problem}
+
+\begin{problem}[Ratios]
+Prove hypothesis (B) of Theorem~\ref{vp:thm:fpras}: the ratios $\PP\{h \le s-1\}/\PP\{h \le s\}$ for $s \ge 3$ and $\PP\{h = 0\}/\PP\{h \le 2\}$ are bounded below by an inverse polynomial in $N$.
+\end{problem}
+
+Problems~\ref{att:conj:ldp}, \ref{att:prob:mdp} and~\ref{vp:prob:mixing}, stated in the text, belong to this list. With the central limit theorem proved (Theorem~\ref{att:thm:clt}) and the moderate deviation principle reduced to a third cumulant bound (Proposition~\ref{att:prop:mdp}), Problem~\ref{att:prob:mdp} is the one we regard as most tractable.
+
+\section*{Notes}
+
+The paper and its Lean code are at \url{https://github.com/anthropics/formal-math/tree/main/vp-vnp}. Its introduction notes that lower bounds for the permanent bear on the derandomization of identity testing, and says the authors have not worked out what their bound gives there. Section~\ref{vp:sec:pit} is our answer. The flat and contracting cases, the spectral points and the clause sum reductions are named here as in the paper so that a reader can follow the Lean names (\texttt{thm\_alt}, \texttt{thm\_flat\_rate}, \texttt{thm\_noacc}, \texttt{lem\_fkl\_perm}, \texttt{cor\_clauses}). The explicit constant $1600^{-2}$ is from the paper's Theorem E.11. The identity \eqref{vp:eq:mixedvol} is classical. The estimate \eqref{vp:eq:H} combines Simkin's theorem with Stirling's formula. The reading of $\VNP$ as a latent variable model, Proposition~\ref{vp:prop:pit}, the computations of Section~\ref{vp:sec:vlmc} and the enumerations of Section~\ref{vp:sec:progress} are ours. The code and its outputs are in the book's \texttt{code/} folder (\texttt{vp\_*.py}).
+

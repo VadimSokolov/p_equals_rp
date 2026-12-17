@@ -1,7 +1,7 @@
 # Appendix F. List of Results and Conjectures
 
 <!-- cite:begin -->
-From *P = RP: A Monte Carlo Program for P versus NP* by Nick Polson and Vadim Sokolov (2026), appendix F. Cite as Polson and Sokolov (2026), *P = RP: A Monte Carlo Program for P versus NP*, edition 1, https://doi.org/10.5281/zenodo.23738431. Book page: https://vsokolov.org/books/p_equals_rp/. Source: https://github.com/VadimSokolov/p_equals_rp.
+From *P = RP: A Monte Carlo Program for P versus NP* by Nick Polson and Vadim Sokolov (2026), appendix F. Cite as Polson and Sokolov (2026), *P = RP: A Monte Carlo Program for P versus NP*, edition 1, https://doi.org/10.5281/zenodo.25339300. Book page: https://vsokolov.org/books/p_equals_rp/. Source: https://github.com/VadimSokolov/p_equals_rp.
 <!-- cite:end -->
 
 A one line index, with chapter references, of what the book proves, computes, cites and conjectures. Proved: the Lorenz identity, the quantile form of RP and its hitting set restatement (not a proof of P = RP), the main equivalence and the other theorems. Computed: density of states, giant component to N = 13 and N = 17, connectivity of the second level set, shattering under random conditioning, spectral gaps, depth growth, finite size correction. Cited: the theorems of others used. Conjectured: mixing and expansion on unconditioned boards, torpidity on hard boards, shattering depth, the rate function, no polynomial correction, a completion threshold.

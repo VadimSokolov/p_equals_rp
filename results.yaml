@@ -55,7 +55,7 @@
 - id: product_proposals_for_the_queens
   name: Product proposals for the queens
   label: thm:product
-  chapter: "30"
+  chapter: "32"
   origin: book
   status: proved
   highlight: true
@@ -65,7 +65,7 @@
 - id: staircase_error_representation
   name: Trapezoid error as an integral against the jump measure
   label: thm:errrep
-  chapter: "37"
+  chapter: "39"
   origin: book
   status: proved
   highlight: false
@@ -75,7 +75,7 @@
 - id: spacing_containing_a_point
   name: Moments of the spacing containing a fixed point
   label: lem:spacing
-  chapter: "37"
+  chapter: "39"
   origin: book
   status: proved
   highlight: false
@@ -85,7 +85,7 @@
 - id: trapezoid_single_step_exact
   name: Exact bias and mean squared error of the trapezoid on one step
   label: thm:onestep
-  chapter: "37"
+  chapter: "39"
   origin: book
   status: proved
   highlight: false
@@ -95,7 +95,7 @@
 - id: trapezoid_bounded_variation_no_log
   name: Trapezoid on random nodes for bounded variation, no logarithm
   label: thm:bv
-  chapter: "37"
+  chapter: "39"
   origin: book
   status: proved
   highlight: true
@@ -105,7 +105,7 @@
 - id: trapezoid_staircase_asymptotic_constant
   name: Asymptotic constant of the trapezoid for separated steps
   label: prop:asym
-  chapter: "37"
+  chapter: "39"
   origin: book
   status: proved
   highlight: false
@@ -115,7 +115,7 @@
 - id: stratified_rule_free_of_jump_count
   name: Stratified midpoint rule variance bound free of the number of steps
   label: thm:stratbv
-  chapter: "37"
+  chapter: "39"
   origin: book
   status: proved
   highlight: false
@@ -125,7 +125,7 @@
 - id: closure_minimal_sufficient_completion
   name: Minimal sufficiency of the closure of a board
   label: thm:closure
-  chapter: "42"
+  chapter: "44"
   origin: book
   status: proved
   highlight: false
@@ -135,7 +135,7 @@
 - id: posterior_mean_sufficient_self_reducible
   name: Posterior mean sufficiency for completion problems
   label: thm:pmean
-  chapter: "42"
+  chapter: "44"
   origin: book
   status: proved
   highlight: false
@@ -145,7 +145,7 @@
 - id: hardness_of_sufficient_statistics_queens
   name: Hardness of the closure and the posterior mean matrix
   label: thm:cost
-  chapter: "42"
+  chapter: "44"
   origin: book
   status: proved
   highlight: false
@@ -155,7 +155,7 @@
 - id: learned_generator_summary_dichotomy
   name: Learned generators conditioning on a summary statistic
   label: thm:gbcsuff
-  chapter: "42"
+  chapter: "44"
   origin: book
   status: proved
   highlight: false
@@ -165,7 +165,7 @@
 - id: planted_sampling_board_law
   name: Planted sampling gives the posterior mean but weights boards by completions
   label: thm:planted
-  chapter: "42"
+  chapter: "44"
   origin: book
   status: proved
   highlight: false
@@ -175,7 +175,7 @@
 - id: learning_problem_equivalent_to_np_rp
   name: Learning the posterior mean matrix is equivalent to NP equals RP
   label: thm:jwequiv
-  chapter: "42"
+  chapter: "44"
   origin: book
   status: proved
   highlight: true
@@ -185,7 +185,7 @@
 - id: main_equivalence_np_rp_queens_sampling
   name: The main equivalence, NP = RP if and only if queens completions can be sampled or counted in polynomial time
   label: thm:mainequiv
-  chapter: "58"
+  chapter: "61"
   origin: book
   status: proved
   highlight: true
@@ -195,7 +195,7 @@
 - id: derandomization_equivalence_prrp_prp
   name: Median form of the hitting set characterisation of prRP = prP
   label: thm:derandequiv
-  chapter: "58"
+  chapter: "61"
   origin: book
   status: conditional
   conditions:
@@ -207,7 +207,7 @@
 - id: limits_of_monte_carlo_for_queens
   name: Limits of Monte Carlo for the queens completion problem
   label: thm:limitsmc
-  chapter: "58"
+  chapter: "61"
   origin: book
   status: proved
   highlight: false
@@ -217,7 +217,7 @@
 - id: conditional_fpras_explicit_rates
   name: Conditional FPRAS with explicit rates for the stratified vertical walk
   label: thm:condfpras_rates
-  chapter: "58"
+  chapter: "61"
   origin: book
   status: proved
   highlight: false
@@ -227,7 +227,7 @@
 - id: conditional_fpras_vertical_walk
   name: Conditional FPRAS for the vertical walk with stratified quadrature
   label: thm:condfpras
-  chapter: "43"
+  chapter: "45"
   origin: book
   status: conditional
   conditions:
@@ -241,7 +241,7 @@
 - id: fpras_unconditioned_queens_count_sketch
   name: FPRAS for the unconditioned queens count under mixing hypotheses (sketch)
   label: prop:fpras_unconditioned
-  chapter: "43"
+  chapter: "45"
   origin: book
   status: conditional
   conditions:
@@ -257,7 +257,7 @@
 - id: rung_skipping
   name: Rung skipping, the walk that starts at a connected level set
   label: thm:rungskip
-  chapter: "60"
+  chapter: "63"
   origin: book
   status: conditional
   conditions:
@@ -271,7 +271,7 @@
 - id: shattering_depth_conjecture
   name: Shattering depth on hard boards
   label: conj:shatterdepth
-  chapter: "60"
+  chapter: "63"
   origin: book
   status: open
   highlight: false
@@ -281,7 +281,7 @@
 - id: depth_growth_conjecture
   name: Depth growth on random boards
   label: conj:depthgrowth
-  chapter: "60"
+  chapter: "63"
   origin: book
   status: open
   highlight: false
@@ -301,7 +301,7 @@
 - id: attack_rate_function_conjecture
   name: Existence and form of the rate function of the attack count
   label: conj:ratefn
-  chapter: "21"
+  chapter: "22"
   origin: book
   status: open
   highlight: false
@@ -311,7 +311,7 @@
 - id: reflected_walk_mixing_conjecture
   name: Mixing of the reflected Laplace walk of log ordinates
   label: conj:reflectedmix
-  chapter: "33"
+  chapter: "35"
   origin: book
   status: open
   highlight: false
@@ -321,7 +321,7 @@
 - id: vertical_likelihood_polynomial_time_conjecture
   name: Vertical likelihood Monte Carlo is polynomial given polynomial level set draws
   label: conj:vlpoly
-  chapter: "33"
+  chapter: "35"
   origin: book
   status: open
   highlight: false
@@ -331,7 +331,7 @@
 - id: rp_decided_by_quantile_median
   name: An RP language is decided by the median of the quantile function of its algorithm
   label: prop:median
-  chapter: "44"
+  chapter: "46"
   origin: book
   status: proved
   highlight: false
@@ -341,7 +341,7 @@
 - id: p_equals_rp_iff_medians
   name: P = RP if and only if medians of RP type Boolean functions are computable in P
   label: thm:medians
-  chapter: "44"
+  chapter: "46"
   origin: book
   status: proved
   highlight: false
@@ -351,7 +351,7 @@
 - id: conditional_fpras_integer_ladder
   name: Conditional FPRAS with an integer ladder from a polynomial level set sampler
   label: thm:vertical_condfpras
-  chapter: "45"
+  chapter: "47"
   origin: book
   status: conditional
   conditions:
@@ -364,7 +364,7 @@
 - id: queens_energy_sampler_implies_np_rp
   name: A polynomial level set sampler for the queens energy gives NP = RP
   label: cor:queens_nprp
-  chapter: "45"
+  chapter: "47"
   origin: book
   status: conditional
   conditions:
@@ -377,7 +377,7 @@
 - id: queens_conjecture_vertical_form
   name: Vertical form of the queens conjecture
   label: conj:queens_vertical
-  chapter: "45"
+  chapter: "47"
   origin: book
   status: open
   highlight: false
@@ -387,7 +387,7 @@
 - id: riemann_sums_monotone_log_rate
   name: Riemann sums on random grids for monotone integrands
   label: thm:riemannmono
-  chapter: "34"
+  chapter: "36"
   origin: book
   status: proved
   highlight: false
@@ -397,7 +397,7 @@
 - id: trapezoid_lipschitz_and_bv_bounds
   name: Trapezoid rule on random nodes for Lipschitz and bounded variation integrands
   label: thm:lipbv
-  chapter: "35"
+  chapter: "37"
   origin: book
   status: proved
   highlight: false
@@ -407,7 +407,7 @@
 - id: staircase_bracketing_bound
   name: Bracketing Riemann sums and trapezoid for a staircase with K jumps
   label: thm:staircasebracket
-  chapter: "35"
+  chapter: "37"
   origin: book
   status: proved
   highlight: false
@@ -417,7 +417,7 @@
 - id: interpolatory_rules_high_order
   name: Degree k interpolatory rules on random grids
   label: thm:interp
-  chapter: "36"
+  chapter: "38"
   origin: book
   status: proved
   highlight: false
@@ -427,7 +427,7 @@
 - id: stratified_vertical_rule
   name: Stratified quadrature in the quantile coordinate
   label: thm:stratified
-  chapter: "36"
+  chapter: "38"
   origin: book
   status: proved
   highlight: false
@@ -437,7 +437,7 @@
 - id: nested_sampling_exact_mean_variance
   name: Exact mean and variance of the nested sampling estimate under the product Beta law
   label: thm:nestedmoments
-  chapter: "36"
+  chapter: "38"
   origin: book
   status: proved
   highlight: false
@@ -447,7 +447,7 @@
 - id: amortised_ladder_generator_error
   name: Amortised ladder with a fitted level set generator
   label: thm:amortised
-  chapter: "41"
+  chapter: "43"
   origin: book
   status: proved
   highlight: false
@@ -457,7 +457,7 @@
 - id: block_chain_reversible_irreducible
   name: The block chain is reversible and irreducible when the level set is connected
   label: prop:blockvalid
-  chapter: "49"
+  chapter: "51"
   origin: book
   status: proved
   highlight: false
@@ -467,7 +467,7 @@
 - id: block_chain_mixing_conjecture
   name: Mixing of the block chain on unconditioned and reduction boards
   label: conj:blockmix
-  chapter: "49"
+  chapter: "51"
   origin: book
   status: open
   highlight: false
@@ -477,7 +477,7 @@
 - id: swap_chain_mixing_conjecture
   name: Polynomial mixing of the swap chain on the bottom level set of the queens
   label: conj:mixing
-  chapter: "56"
+  chapter: "59"
   origin: book
   status: open
   highlight: false
@@ -487,7 +487,7 @@
 - id: swap_chain_basic_facts
   name: Reversibility, irreducibility and aperiodicity of the swap chain on the giant component
   label: lem:chainfacts
-  chapter: "56"
+  chapter: "59"
   origin: book
   status: proved
   highlight: false
@@ -497,7 +497,7 @@
 - id: swap_from_solution_at_most_four
   name: A swap of a solution creates at most four attacks
   label: lem:four
-  chapter: "56"
+  chapter: "59"
   origin: book
   status: proved
   highlight: false
@@ -507,7 +507,7 @@
 - id: expansion_of_the_bottom_level_set
   name: Expansion of the bottom level set
   label: conj:expansion
-  chapter: "56"
+  chapter: "59"
   origin: book
   status: open
   highlight: false
@@ -517,10 +517,206 @@
 - id: expansion_equivalent_to_mixing
   name: Expansion of the bottom level set is equivalent to polynomial mixing
   label: thm:reduction
-  chapter: "56"
+  chapter: "59"
   origin: book
   status: proved
   highlight: true
   summary: By Cheeger's inequality, a polynomial lower bound on the conductance of the giant component gives polynomial mixing of the lazy swap chain, and polynomial mixing conversely gives the conductance bound.
   statement: >-
     Let $G_N$ be the connected component of $\{ x \in S_N : S(x) \le 1 \}$, under swaps of two rows, that contains the most solutions of the $N$ queens problem, where $S(x)$ is the number of attacking pairs, and let $\Phi_N$ be the conductance of the swap chain on $G_N$, the minimum over $A \subseteq G_N$ with $|A| \le |G_N|/2$ of the number of swap edges leaving $A$ divided by $\binom{N}{2} |A|$. If $\Phi_N \ge N^{-c'}$ for all $N \ge 8$, then the lazy version of the swap chain has mixing time $\tau(\epsilon) \le \frac{4}{\Phi_N^2} \big( N \log N + \log(1/\epsilon) \big) \le 4 N^{2c'} \big( N \log N + \log(1/\epsilon) \big)$, where $\tau(\epsilon)$ is the time to reach total variation distance $\epsilon$ from the uniform distribution on $G_N$. Conversely, if the swap chain on $G_N$ has mixing time at most $N^c$ for all $N \ge 8$, then $\Phi_N \ge N^{-(c+1)}$, so the expansion bound holds with $c' = c + 1$.
+- id: pit_from_claimed_permanent_bound
+  name: Deterministic identity test from the claimed permanent bound
+  label: vp:prop:pit
+  chapter: "17"
+  origin: book
+  status: conditional
+  conditions: "The claimed theorem of Claude (Anthropic), 2026, which is unrefereed and unchecked by a human mathematician; the bit size restriction of the remark on what needs checking."
+  highlight: false
+  summary: If the claimed superpolynomial bound for the permanent holds, identity testing for circuits of polynomial formal degree is deterministic and runs in time 2^{2^{O((log n)^{3/4})}}.
+  statement: >-
+    Assume that every arithmetic circuit for the permanent of an $m \times m$ matrix has more than $2^{c(\log m)^{4/3}}$ gates for $m \ge m_0$. Fix $b \ge 1$. Then there is a deterministic algorithm that decides whether an arithmetic circuit over $\mathbb{Z}$ of size $n$ and formal degree at most $n^b$ computes the zero polynomial in time $2^{2^{O((\log n)^{3/4})}}$, for all $n \ge n_0(b)$.
+- id: ki_barrier_discharged_if_claim
+  name: The arithmetic barrier of Kabanets and Impagliazzo if the claim holds
+  label: vp:cor:barrier
+  chapter: "17"
+  origin: book
+  status: conditional
+  conditions: "The claimed theorem of Claude (Anthropic), 2026, unrefereed."
+  highlight: false
+  summary: If the claimed lower bound for the permanent holds, the arithmetic disjunct in the Kabanets and Impagliazzo implication from P = RP is already true.
+  statement: >-
+    Assume the claimed lower bound for the permanent. Then the implication that $\mathrm{P} = \mathrm{RP}$ implies a circuit lower bound, of Kabanets and Impagliazzo, is discharged: its arithmetic conclusion would already hold.
+- id: permanent_bound_exponent_sets_pit_speed
+  name: The exponent of the permanent bound sets the speed of identity testing
+  label: vp:tab:rates
+  chapter: "17"
+  origin: book
+  status: conditional
+  conditions: "The lower bound for the permanent in each row of the table."
+  highlight: false
+  summary: For each exponent in a lower bound for the permanent, the generator argument gives a deterministic identity test whose time is read off from a table.
+  statement: >-
+    If the permanent requires circuits of size $2^{(\log m)^{\gamma}}$, the argument of the identity testing proposition gives deterministic identity testing for low degree circuits in time $2^{2^{O((\log n)^{1/\gamma})}}$.
+- id: nested_sampling_exact_draws_queens
+  name: Nested sampling for the queens with exact level set draws
+  label: vp:thm:nested
+  chapter: "40"
+  origin: book
+  status: proved
+  highlight: false
+  summary: With exact level set draws and a tie breaking label, the nested sampling estimate of log Q(N) is unbiased with variance H/K + 1/K^2 and takes KH steps on average.
+  statement: >-
+    Order pairs of a permutation and an independent uniform label by the key $h + u$, with $h$ the number of attacking pairs. With an oracle for exact draws below any key and $K$ live points, the estimate $\log \hat Q = \log N! - (k+1)/K - \log m$ satisfies $\mathbb{E}\log\hat Q = \log Q(N)$, $\mathrm{Var}\log\hat Q = H/K + 1/K^2$ and $\mathbb{E}k = KH$, where $H = \log(N!/Q(N))$.
+- id: lower_tail_linear_scale
+  name: Exponential lower tail of the attack count at linear scale
+  label: att:lem:lowertail
+  chapter: "23"
+  origin: book
+  status: proved
+  highlight: false
+  summary: The number of attacks of a uniform permutation is below (2/3 minus epsilon)N with probability exponentially small in N, for every epsilon.
+  statement: >-
+    For every $\varepsilon > 0$ there are $r(\varepsilon) > 0$ and $N_0(\varepsilon)$ such that $P\{h \le (2/3 - \varepsilon)N\} \le 2e^{-r(\varepsilon)N}$ for all $N \ge N_0(\varepsilon)$, where $h$ is the number of attacking pairs of a uniform random permutation of $N$.
+- id: reduced_simkin_entropy
+  name: Simkin entropy in reduced form
+  label: att:lem:reduced
+  chapter: "23"
+  origin: book
+  status: proved
+  highlight: false
+  summary: Simkin entropy of a queenon rewritten with the entropy of empty diagonals, giving a minimum formula for alpha minus one.
+  statement: >-
+    With $\eta(x) = -x\log x$, $H_q(\gamma) = -3 - D(\gamma \| U) + \int_{-1}^1 \eta(1-\rho^+) + \int_{-1}^1 \eta(1-\rho^-)$, so that $\alpha - 1 = \min_\gamma \{2 + D(\gamma\|U) - \int \eta(1-\rho^+) - \int \eta(1-\rho^-)\}$.
+- id: temperature_is_slope_of_rate
+  name: Inverse temperature is the slope of the finite N rate function
+  label: att:cor:slope
+  chapter: "23"
+  origin: book
+  status: proved
+  highlight: false
+  summary: At finite N the Chernoff rate function has derivative minus the inverse temperature at which the mean attack count is cN.
+  statement: >-
+    Let $\beta_N(c)$ be the inverse temperature at which $\mathbb{E}_\beta h = cN$. Then $I_N'(c) = -\beta_N(c)$ and $I_N''(c) = N/\mathrm{Var}_{\beta_N(c)}(h)$ on $(0, m_N)$.
+- id: ldp_from_pressure
+  name: Large deviation principle from the pressure
+  label: att:prop:ge
+  chapter: "23"
+  origin: book
+  status: conditional
+  conditions: "The pressure exists and is differentiable on (0, infinity)."
+  highlight: false
+  summary: If the pressure of the tempered queens model exists and is differentiable on the positive half line, the attack count satisfies a large deviation principle on (0, 2/3).
+  statement: >-
+    Suppose $\psi(\beta) = \lim_N N^{-1}\log \mathbb{E}\,e^{-\beta h}$ exists for every $\beta \ge 0$ and is differentiable on $(0,\infty)$. Then for $0 < c < 2/3$, $N^{-1}\log P\{h \le cN\} \to -I(c)$ with $I(c) = \sup_{\beta\ge0}\{-\beta c - \psi(\beta)\}$.
+- id: exact_variance_attack_count
+  name: Exact variance of the attack count
+  label: att:thm:var
+  chapter: "23"
+  origin: book
+  status: proved
+  highlight: true
+  summary: The variance of the number of attacking pairs of a uniform permutation is an explicit rational function of N on each parity class, with limit 61N/90.
+  statement: >-
+    For $N \ge 4$, $\mathrm{Var}\,h = (61N^3 - 273N^2 + 314N - 12)/(90(N-1)(N-3))$ for $N$ even and $(61N^3 - 151N^2 + 73N + 15)/(90N(N-2))$ for $N$ odd; in particular $\mathrm{Var}\,h/N = 61/90 - 29/(90N) + O(N^{-2})$. The proof is computer assisted: exact values for $N = 4,\dots,30$ and an Ehrhart argument.
+- id: attack_count_clt
+  name: Cumulant bounds and central limit theorem for the attack count
+  label: att:thm:clt
+  chapter: "23"
+  origin: book
+  status: proved
+  highlight: false
+  summary: Every cumulant of the attack count is of order N, and the standardized count is asymptotically normal with all moments; the proof uses weighted dependency graphs of Feray.
+  statement: >-
+    For every $r \ge 1$ there is $c_r$ with $|\kappa_r(h)| \le c_r N$ for all $N$, and $(h - 2N/3)/\sqrt{61N/90}$ converges in distribution to a standard normal law with convergence of all moments.
+- id: upper_tail_not_gaussian
+  name: The upper tail of the attack count is not Gaussian
+  label: att:prop:upper
+  chapter: "23"
+  origin: book
+  status: proved
+  highlight: false
+  summary: Queens on one diagonal make the upper tail of the attack count heavier than Gaussian beyond N to the three quarters, and the moment generating function grows faster than exp(N).
+  statement: >-
+    For $1 \le k \le N$, $P\{h \ge \binom k2\} \ge (N-k)!/N!$. Consequently if $a_N \le N/2$ and $a_N^2/(N^{3/2}\log N) \to \infty$ then $(N/a_N^2)\log P\{h \ge \mathbb{E}h + x a_N\} \to 0$, and $N^{-1}\log\mathbb{E}e^{\theta h} \to \infty$ for every $\theta > 0$.
+- id: lower_tail_mdp_criterion
+  name: A criterion for the lower tail moderate deviation principle
+  label: att:prop:mdp
+  chapter: "23"
+  origin: book
+  status: conditional
+  conditions: "Uniform continuity of the tilted variance per queen at beta = 0, which is the open problem on moderate deviations."
+  highlight: false
+  summary: If the tilted variance per queen is continuous at zero temperature uniformly in N, the lower tail of the attack count has the Gaussian moderate deviation rate with constant 45/61.
+  statement: >-
+    Suppose $\lim_{N\to\infty,\delta\downarrow0}\sup_{0\le\beta\le\delta}|v_N(\beta) - 61/90| = 0$. Then for $\sqrt N \ll a_N \ll N$ and $x > 0$, $(N/a_N^2)\log P\{h \le \mathbb{E}h - x a_N\} \to -45x^2/61$.
+- id: queens_conditional_fpras_n_dependence
+  name: Conditional approximation scheme for the queens with explicit dependence on N
+  label: vp:thm:fpras
+  chapter: "61"
+  origin: book
+  status: conditional
+  conditions: "Hypothesis (A), the spectral gap bound for the level set chains, and hypothesis (B), the lower bound on the ratios; neither is proved."
+  highlight: false
+  summary: If the level set chains have spectral gap at least g_N and the ratios are at least rho_N, then Q(N) has a randomized approximation scheme costing N^3 log N over rho_N g_N epsilon squared chain steps.
+  statement: >-
+    Assume that for $s_0 \le s \le s_1$ the lazy transposition chain on $\{h \le s\}$ is irreducible with spectral gap at least $g_N$, and that $r_s \ge \rho_N$ and $r_* \ge \rho_N$. Then for $0 < \varepsilon \le 1$ there is a randomized algorithm returning $\hat Q$ with $(1-\varepsilon)Q(N) \le \hat Q \le (1+\varepsilon)Q(N)$ with probability at least $3/4$ using $O(N^3\log N/(\rho_N g_N\varepsilon^2)(1 + \log(1/(\rho_N\varepsilon))/(N\log N)))$ chain steps.
+- id: level_set_gaps_n6_9
+  name: Spectral gaps of the queens level sets for N from 6 to 9
+  label: vp:tab:exactmix
+  chapter: "57"
+  origin: book
+  status: computed
+  highlight: false
+  summary: Exact spectral gaps of the transposition chain on the level sets of the attack count for N from 6 to 9; the two lowest levels are disconnected except at N = 8, level one.
+  statement: >-
+    For $6 \le N \le 9$ the gaps of the lazy transposition chain on $\{h \le s\}$ are as in the table; the sets $\{h \le 1\}$ are disconnected for $N = 6, 7, 9$ and connected with gap $0.0033$ at $N = 8$.
+- id: attack_count_limit_shape_problem
+  name: Limit shape of the attack count
+  label: att:conj:ldp
+  chapter: "23"
+  origin: book
+  status: open
+  highlight: false
+  summary: Prove that the pressure of the tempered queens model exists, is differentiable, and has the limit minus alpha plus one at infinity, and find its variational formula.
+  statement: >-
+    Prove that $\psi$ exists and is differentiable and that $\lim_{\beta\to\infty}\psi(\beta) = -(\alpha-1)$; find a variational formula $\psi(\beta) - 1 = \max H_\beta$ with $H_\infty = H_q$.
+- id: lower_tail_mdp_problem
+  name: Third cumulant bound for the tilted attack count
+  label: att:prob:mdp
+  chapter: "23"
+  origin: book
+  status: open
+  highlight: false
+  summary: Prove that the third cumulant of the attack count under the tilted law is of order N uniformly for small inverse temperatures.
+  statement: >-
+    Prove $\sup_N\sup_{0\le\beta\le\beta_0}|\kappa_3^{(\beta)}(h)|/N < \infty$ for some $\beta_0 > 0$.
+- id: queens_mixing_problem_revised
+  name: Mixing of the transposition chain on the queens level sets from level two
+  label: vp:prob:mixing
+  chapter: "57"
+  origin: book
+  status: open
+  highlight: false
+  summary: Prove that for every N at least 6 and s at least 2 the level set is connected under transpositions with spectral gap at least c over N to the a.
+  statement: >-
+    For every $N \ge 6$ and $s \ge 2$ the set $\{h \le s\}$ is connected under transpositions and the spectral gap of the restricted chain is at least $c/N^a$ for constants $c, a > 0$ independent of $s$.
+- id: pit_from_hard_polynomials_problem
+  name: Improving the identity test by using the hard polynomials directly
+  label: vp:prob:pit
+  chapter: "57"
+  origin: book
+  status: open
+  highlight: false
+  summary: Check the identity testing proposition in full and ask whether the double exponential form improves with the polynomials of the proof used directly as hard functions.
+  statement: >-
+    Check the identity testing proposition in full, and decide whether the double exponential time can be improved by using the polynomials $f_{k,\ell}$ or $\Phi$ of the proof of the claimed theorem as the hard functions in the design.
+- id: queens_polynomial_completeness
+  name: Is the queens generating polynomial VNP complete
+  label: vp:prob:queens
+  chapter: "57"
+  origin: book
+  status: open
+  highlight: false
+  summary: Decide whether the generating polynomial of the N queens solutions is complete for VNP under projections.
+  statement: >-
+    Is $\mathcal{Q}_N(x) = \sum_{\sigma\in\mathcal{Q}_N}\prod_i x_{i,\sigma(i)}$ complete for $\mathrm{VNP}$ under projections? It lies in $\mathrm{VNP}$ by Valiant's criterion.

@@ -71,3 +71,32 @@ Diffusive nested sampling, due to Brewer, Pártay and Csányi~\cite{Brewer}, rep
 \section{Consistency on the staircase}
 
 For a staircase $\Lambda$ with $K$ steps and the queens in mind, the nested sampling estimate of the ground state width is the final term $X_{k^*} \cdot 1$ where $k^*$ is the step at which the last non solution is discarded, so that $\hat\rho = e^{-k^*/n}$ and $\log \hat\rho = -k^*/n$. The values $-\log t_j$ are independent $\mathrm{Exp}(n)$, so the points $-\log Z(y_j)$ form a Poisson process of rate $n$, and $k^*$ is its number of points in $[0, \log(1/\rho))$, so $k^* \sim \mathrm{Poisson}(n \log(1/\rho))$. Hence $\EE \log \hat\rho = -\EE k^*/n = \log \rho$ exactly, and $\Var \log\hat\rho = \log(1/\rho)/n$, so the estimate is unbiased in the log and its relative error is $\sqrt{\log(1/\rho)/n}$, exactly as the theorem says. The staircase structure plays no role in the positional error, which is the same for every $\Lambda$ with the same $\rho$. It plays a role only in the conditioned draws, which must traverse $K$ distinct level sets on the way down, each with its own mixing time\index{mixing time}. This separation, positional error independent of $\Lambda$ and sampling error dependent on it, is the cleanest expression of the thesis: the walk does not care what the staircase looks like, only how hard each stair is to stand on.
+
+\section{The queens with exact level set draws}
+
+For the queens write $h$ for the number of pairs of queens that attack along a diagonal (the energy $S$ of the book), so that $Q(N) = \#\{h = 0\}$, and let $H = \log(N!/Q(N))$. The following theorem restates the Poisson process description above for the queens, with a tie breaking label for the discrete energy and the exact variance; it is stated here because the other chapters on the queens use it.
+
+\begin{theorem}[nested sampling with exact level set draws]\label{vp:thm:nested}
+Give each permutation an independent uniform label $u \in (0,1)$ and order the pairs $(\sigma, u)$ by the key $h(\sigma) + u$. Suppose an oracle returns, for any threshold $\theta$, a draw from the uniform law on $\{(\sigma,u) : h(\sigma) + u < \theta\}$. Run nested sampling with $K$ live points: at each step discard the live point with the largest key and replace it by an oracle draw below that key. Stop at the first discarded point whose key $m$ is less than one, after $k$ replacements, and set
+\[
+\log \hat Q = \log N! - \frac{k+1}{K} - \log m .
+\]
+Then, with $H = \log (N!/Q(N))$,
+\[
+\EE \log \hat Q = \log Q(N), \qquad \Var \log \hat Q = \frac{H}{K} + \frac{1}{K^2}, \qquad \EE\, k = K H .
+\]
+In particular, for $N \ge 4$ and $0 < \varepsilon \le 1$, $K \ge 5H/\varepsilon^2$ gives $|\log \hat Q - \log Q(N)| \le \varepsilon$ with probability at least $3/4$, at an expected cost of $K(H+1) = O(N^2/\varepsilon^2)$ oracle calls.
+\end{theorem}
+
+\begin{proof}
+Let $X_j$ be the prior mass of the set of pairs whose key is below that of the $j$th discarded point. Because the oracle is exact, the live points are at every step independent and uniform on the current set, so $X_j / X_{j-1}$ is the largest of $K$ independent uniforms. Thus $E_j = \log(X_{j-1}/X_j)$ are independent exponential variables of rate $K$, and $T_j = -\log X_j = E_1 + \dots + E_j$ are the points of a Poisson process of rate $K$.
+
+The pairs with key below one are the solutions with their labels, a set of mass $X^* = e^{-H}$. The stopping index $J = k + 1$ is the first $j$ with $T_j > H$, so $k$ is the number of Poisson points in $(0, H]$ and $\EE\, k = KH$. Inside the solution set the mass below key $m$ is $m X^*$, so $X_J = m X^*$ and
+\[
+\log \hat Q - \log Q(N) = T_J - \frac{J}{K} = \sum_{j=1}^{J} \Bigl(E_j - \frac1K\Bigr).
+\]
+$J$ is a stopping time for the sequence $(E_j)$ with $\EE J = KH + 1 < \infty$. Wald's first identity gives mean zero. Wald's second identity gives variance $\Var(E_1)\, \EE J = (KH+1)/K^2$. The last claim is Chebyshev's inequality with \eqref{vp:eq:H}.
+\end{proof}
+
+The Poisson process description of nested sampling with exact draws, and the unbiasedness of the log estimate, are known: see Chapter~\ref{ch:nested}, Huber and Schott's tootsie pop algorithm \cite{HuberSchott, Huber}, Walter \cite{Walter17} and Guyader, Hengartner and Matzner-L\o ber \cite{GHM11}. The theorem records the tie breaking label for a discrete energy and the exact variance $H/K + 1/K^2$. Here $K$ is the number of live points, the $n$ of the rest of this chapter.
+

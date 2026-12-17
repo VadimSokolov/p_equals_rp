@@ -1,15 +1,15 @@
 {
  "edition": "1",
  "pdf": {
-  "bytes": 1640316,
+  "bytes": 1918828,
   "file": "pdf/p_equals_rp.pdf",
-  "pages": 337,
+  "pages": 389,
   "parts": [
    {
     "first_page": "i",
     "key": "",
-    "last_page": "xxii",
-    "pages": 22,
+    "last_page": "xxiv",
+    "pages": 24,
     "title": "Front matter"
    },
    {
@@ -127,390 +127,411 @@
    {
     "first_page": "67",
     "key": "17",
-    "last_page": "69",
-    "pages": 3,
-    "title": "Chapter 17. Interactive Proofs, Arithmetization and the PCP Theorem"
+    "last_page": "75",
+    "pages": 9,
+    "title": "Chapter 17. VP versus VNP and P = RP"
    },
    {
-    "first_page": "71",
+    "first_page": "76",
     "key": "18",
-    "last_page": "74",
-    "pages": 4,
-    "title": "Chapter 18. Gauss and the Queens"
+    "last_page": "78",
+    "pages": 3,
+    "title": "Chapter 18. Interactive Proofs, Arithmetization and the PCP Theorem"
    },
    {
-    "first_page": "75",
+    "first_page": "80",
     "key": "19",
-    "last_page": "77",
-    "pages": 3,
-    "title": "Chapter 19. Counting as a Rare Event"
+    "last_page": "83",
+    "pages": 4,
+    "title": "Chapter 19. Gauss and the Queens"
    },
    {
-    "first_page": "78",
+    "first_page": "84",
     "key": "20",
-    "last_page": "80",
+    "last_page": "86",
     "pages": 3,
-    "title": "Chapter 20. Simkin's Theorem and the Queenon"
+    "title": "Chapter 20. Counting as a Rare Event"
    },
    {
-    "first_page": "81",
+    "first_page": "87",
     "key": "21",
-    "last_page": "84",
-    "pages": 4,
-    "title": "Chapter 21. Entropy, Types and the Rate Function of the Queens"
+    "last_page": "89",
+    "pages": 3,
+    "title": "Chapter 21. Simkin's Theorem and the Queenon"
    },
    {
-    "first_page": "85",
+    "first_page": "90",
     "key": "22",
-    "last_page": "87",
-    "pages": 3,
-    "title": "Chapter 22. Latin Squares and Other Permutation Counts"
+    "last_page": "93",
+    "pages": 4,
+    "title": "Chapter 22. Entropy, Types and the Rate Function of the Queens"
    },
    {
-    "first_page": "89",
+    "first_page": "94",
     "key": "23",
-    "last_page": "91",
-    "pages": 3,
-    "title": "Chapter 23. Product Estimators and Annealing"
+    "last_page": "105",
+    "pages": 12,
+    "title": "Chapter 23. The Attack Count: Variance, Normality and Large Deviations"
    },
    {
-    "first_page": "92",
+    "first_page": "106",
     "key": "24",
-    "last_page": "97",
-    "pages": 6,
-    "title": "Chapter 24. Markov Chains and Mixing Times"
+    "last_page": "108",
+    "pages": 3,
+    "title": "Chapter 24. Latin Squares and Other Permutation Counts"
    },
    {
-    "first_page": "98",
+    "first_page": "110",
     "key": "25",
-    "last_page": "101",
-    "pages": 4,
-    "title": "Chapter 25. Convergence of MCMC and the Witch's Hat"
+    "last_page": "112",
+    "pages": 3,
+    "title": "Chapter 25. Product Estimators and Annealing"
    },
    {
-    "first_page": "102",
+    "first_page": "113",
     "key": "26",
-    "last_page": "104",
-    "pages": 3,
-    "title": "Chapter 26. Random Walks on the Symmetric Group"
+    "last_page": "118",
+    "pages": 6,
+    "title": "Chapter 26. Markov Chains and Mixing Times"
    },
    {
-    "first_page": "105",
+    "first_page": "119",
     "key": "27",
-    "last_page": "107",
-    "pages": 3,
-    "title": "Chapter 27. The Volume Problem and Isoperimetry"
-   },
-   {
-    "first_page": "108",
-    "key": "28",
-    "last_page": "110",
-    "pages": 3,
-    "title": "Chapter 28. Sampling versus Counting"
-   },
-   {
-    "first_page": "111",
-    "key": "29",
-    "last_page": "114",
+    "last_page": "122",
     "pages": 4,
-    "title": "Chapter 29. Rare Event Simulation"
+    "title": "Chapter 27. Convergence of MCMC and the Witch's Hat"
    },
    {
-    "first_page": "115",
-    "key": "30",
-    "last_page": "120",
-    "pages": 6,
-    "title": "Chapter 30. Rubinstein's Cross Entropy Method for Counting"
-   },
-   {
-    "first_page": "121",
-    "key": "31",
-    "last_page": "123",
+    "first_page": "123",
+    "key": "28",
+    "last_page": "125",
     "pages": 3,
-    "title": "Chapter 31. Lorenz Curves, Majorization and Concentration"
+    "title": "Chapter 28. Random Walks on the Symmetric Group"
    },
    {
-    "first_page": "124",
-    "key": "32",
-    "last_page": "129",
-    "pages": 6,
-    "title": "Chapter 32. Vertical Likelihood Monte Carlo"
+    "first_page": "126",
+    "key": "29",
+    "last_page": "128",
+    "pages": 3,
+    "title": "Chapter 29. The Volume Problem and Isoperimetry"
    },
    {
-    "first_page": "130",
-    "key": "33",
+    "first_page": "129",
+    "key": "30",
+    "last_page": "131",
+    "pages": 3,
+    "title": "Chapter 30. Sampling versus Counting"
+   },
+   {
+    "first_page": "132",
+    "key": "31",
     "last_page": "135",
-    "pages": 6,
-    "title": "Chapter 33. The Algorithms of Vertical Likelihood Monte Carlo"
+    "pages": 4,
+    "title": "Chapter 31. Rare Event Simulation"
    },
    {
     "first_page": "136",
-    "key": "34",
-    "last_page": "139",
-    "pages": 4,
-    "title": "Chapter 34. Rates of Convergence in the Quantile Coordinate"
-   },
-   {
-    "first_page": "140",
-    "key": "35",
-    "last_page": "143",
-    "pages": 4,
-    "title": "Chapter 35. Weighted Monte Carlo Integration: The Yakowitz Bounds"
-   },
-   {
-    "first_page": "144",
-    "key": "36",
-    "last_page": "148",
-    "pages": 5,
-    "title": "Chapter 36. Beyond Yakowitz: Higher Order and Stratified Vertical Rules"
-   },
-   {
-    "first_page": "149",
-    "key": "37",
-    "last_page": "155",
-    "pages": 7,
-    "title": "Chapter 37. Exact Yakowitz Theory for Staircases"
-   },
-   {
-    "first_page": "156",
-    "key": "38",
-    "last_page": "159",
-    "pages": 4,
-    "title": "Chapter 38. Nested Sampling: The Theory"
-   },
-   {
-    "first_page": "160",
-    "key": "39",
-    "last_page": "163",
-    "pages": 4,
-    "title": "Chapter 39. Sequential Monte Carlo and Feynman Kac Models"
-   },
-   {
-    "first_page": "164",
-    "key": "40",
-    "last_page": "167",
-    "pages": 4,
-    "title": "Chapter 40. Bayesian Evidence as Counting"
-   },
-   {
-    "first_page": "168",
-    "key": "41",
-    "last_page": "173",
+    "key": "32",
+    "last_page": "141",
     "pages": 6,
-    "title": "Chapter 41. Generative Bayesian Computation for Vertical Counting"
+    "title": "Chapter 32. Rubinstein's Cross Entropy Method for Counting"
    },
    {
-    "first_page": "174",
-    "key": "42",
-    "last_page": "182",
-    "pages": 9,
-    "title": "Chapter 42. Sufficient Statistics for the Queens"
-   },
-   {
-    "first_page": "184",
-    "key": "43",
-    "last_page": "188",
-    "pages": 5,
-    "title": "Chapter 43. The Monte Carlo Program for P versus NP"
-   },
-   {
-    "first_page": "189",
-    "key": "44",
-    "last_page": "192",
-    "pages": 4,
-    "title": "Chapter 44. The Quantile Reordering of a Randomized Algorithm"
-   },
-   {
-    "first_page": "193",
-    "key": "45",
-    "last_page": "196",
-    "pages": 4,
-    "title": "Chapter 45. Vertical Likelihood and P = RP"
-   },
-   {
-    "first_page": "197",
-    "key": "46",
-    "last_page": "200",
-    "pages": 4,
-    "title": "Chapter 46. Approximate Counting in the Polynomial Hierarchy"
-   },
-   {
-    "first_page": "201",
-    "key": "47",
-    "last_page": "202",
-    "pages": 2,
-    "title": "Chapter 47. Phase Transitions and the Density of States"
-   },
-   {
-    "first_page": "203",
-    "key": "48",
-    "last_page": "207",
-    "pages": 5,
-    "title": "Chapter 48. Numerical Experiments"
-   },
-   {
-    "first_page": "208",
-    "key": "49",
-    "last_page": "211",
-    "pages": 4,
-    "title": "Chapter 49. A Cluster Chain for the Queens"
-   },
-   {
-    "first_page": "212",
-    "key": "50",
-    "last_page": "215",
-    "pages": 4,
-    "title": "Chapter 50. Numerical Experiments II: The Bottom Rung"
-   },
-   {
-    "first_page": "216",
-    "key": "51",
-    "last_page": "219",
-    "pages": 4,
-    "title": "Chapter 51. Numerical Experiments III: Genealogies"
-   },
-   {
-    "first_page": "220",
-    "key": "52",
-    "last_page": "223",
-    "pages": 4,
-    "title": "Chapter 52. Other Laboratories"
-   },
-   {
-    "first_page": "224",
-    "key": "53",
-    "last_page": "227",
-    "pages": 4,
-    "title": "Chapter 53. Average Case Hardness and the Overlap Gap Property"
-   },
-   {
-    "first_page": "228",
-    "key": "54",
-    "last_page": "231",
-    "pages": 4,
-    "title": "Chapter 54. The Other Hypothesis: The Case for NP = RP"
-   },
-   {
-    "first_page": "232",
-    "key": "55",
-    "last_page": "234",
+    "first_page": "142",
+    "key": "33",
+    "last_page": "144",
     "pages": 3,
-    "title": "Chapter 55. A Worked Example: The Eight Queens by Every Method"
+    "title": "Chapter 33. Lorenz Curves, Majorization and Concentration"
    },
    {
-    "first_page": "235",
-    "key": "56",
-    "last_page": "239",
+    "first_page": "145",
+    "key": "34",
+    "last_page": "150",
+    "pages": 6,
+    "title": "Chapter 34. Vertical Likelihood Monte Carlo"
+   },
+   {
+    "first_page": "151",
+    "key": "35",
+    "last_page": "156",
+    "pages": 6,
+    "title": "Chapter 35. The Algorithms of Vertical Likelihood Monte Carlo"
+   },
+   {
+    "first_page": "157",
+    "key": "36",
+    "last_page": "160",
+    "pages": 4,
+    "title": "Chapter 36. Rates of Convergence in the Quantile Coordinate"
+   },
+   {
+    "first_page": "161",
+    "key": "37",
+    "last_page": "164",
+    "pages": 4,
+    "title": "Chapter 37. Weighted Monte Carlo Integration: The Yakowitz Bounds"
+   },
+   {
+    "first_page": "165",
+    "key": "38",
+    "last_page": "169",
     "pages": 5,
-    "title": "Chapter 56. Towards a Mixing Proof on Unconditioned Boards"
+    "title": "Chapter 38. Beyond Yakowitz: Higher Order and Stratified Vertical Rules"
    },
    {
-    "first_page": "240",
-    "key": "57",
-    "last_page": "241",
+    "first_page": "170",
+    "key": "39",
+    "last_page": "176",
+    "pages": 7,
+    "title": "Chapter 39. Exact Yakowitz Theory for Staircases"
+   },
+   {
+    "first_page": "177",
+    "key": "40",
+    "last_page": "181",
+    "pages": 5,
+    "title": "Chapter 40. Nested Sampling: The Theory"
+   },
+   {
+    "first_page": "182",
+    "key": "41",
+    "last_page": "185",
+    "pages": 4,
+    "title": "Chapter 41. Sequential Monte Carlo and Feynman Kac Models"
+   },
+   {
+    "first_page": "186",
+    "key": "42",
+    "last_page": "189",
+    "pages": 4,
+    "title": "Chapter 42. Bayesian Evidence as Counting"
+   },
+   {
+    "first_page": "190",
+    "key": "43",
+    "last_page": "195",
+    "pages": 6,
+    "title": "Chapter 43. Generative Bayesian Computation for Vertical Counting"
+   },
+   {
+    "first_page": "196",
+    "key": "44",
+    "last_page": "204",
+    "pages": 9,
+    "title": "Chapter 44. Sufficient Statistics for the Queens"
+   },
+   {
+    "first_page": "206",
+    "key": "45",
+    "last_page": "210",
+    "pages": 5,
+    "title": "Chapter 45. The Monte Carlo Program for P versus NP"
+   },
+   {
+    "first_page": "211",
+    "key": "46",
+    "last_page": "214",
+    "pages": 4,
+    "title": "Chapter 46. The Quantile Reordering of a Randomized Algorithm"
+   },
+   {
+    "first_page": "215",
+    "key": "47",
+    "last_page": "218",
+    "pages": 4,
+    "title": "Chapter 47. Vertical Likelihood and P = RP"
+   },
+   {
+    "first_page": "219",
+    "key": "48",
+    "last_page": "222",
+    "pages": 4,
+    "title": "Chapter 48. Approximate Counting in the Polynomial Hierarchy"
+   },
+   {
+    "first_page": "223",
+    "key": "49",
+    "last_page": "224",
     "pages": 2,
-    "title": "Chapter 57. The Completion Problem"
+    "title": "Chapter 49. Phase Transitions and the Density of States"
+   },
+   {
+    "first_page": "225",
+    "key": "50",
+    "last_page": "229",
+    "pages": 5,
+    "title": "Chapter 50. Numerical Experiments"
+   },
+   {
+    "first_page": "230",
+    "key": "51",
+    "last_page": "233",
+    "pages": 4,
+    "title": "Chapter 51. A Cluster Chain for the Queens"
+   },
+   {
+    "first_page": "234",
+    "key": "52",
+    "last_page": "237",
+    "pages": 4,
+    "title": "Chapter 52. Numerical Experiments II: The Bottom Rung"
+   },
+   {
+    "first_page": "238",
+    "key": "53",
+    "last_page": "241",
+    "pages": 4,
+    "title": "Chapter 53. Numerical Experiments III: Genealogies"
    },
    {
     "first_page": "242",
-    "key": "58",
-    "last_page": "247",
-    "pages": 6,
-    "title": "Chapter 58. Rigorous Theorems on P, NP and RP"
+    "key": "54",
+    "last_page": "245",
+    "pages": 4,
+    "title": "Chapter 54. Other Laboratories"
    },
    {
-    "first_page": "248",
-    "key": "59",
+    "first_page": "246",
+    "key": "55",
+    "last_page": "249",
+    "pages": 4,
+    "title": "Chapter 55. Average Case Hardness and the Overlap Gap Property"
+   },
+   {
+    "first_page": "250",
+    "key": "56",
     "last_page": "253",
-    "pages": 6,
-    "title": "Chapter 59. Lean Statements of the Main Results"
+    "pages": 4,
+    "title": "Chapter 56. The Other Hypothesis: The Case for NP = RP"
    },
    {
     "first_page": "254",
-    "key": "60",
-    "last_page": "271",
-    "pages": 18,
-    "title": "Chapter 60. Open Problems: Status and Approaches"
+    "key": "57",
+    "last_page": "274",
+    "pages": 21,
+    "title": "Chapter 57. Computations, Principles and Open Problems"
    },
    {
-    "first_page": "272",
+    "first_page": "275",
+    "key": "58",
+    "last_page": "277",
+    "pages": 3,
+    "title": "Chapter 58. A Worked Example: The Eight Queens by Every Method"
+   },
+   {
+    "first_page": "278",
+    "key": "59",
+    "last_page": "282",
+    "pages": 5,
+    "title": "Chapter 59. Towards a Mixing Proof on Unconditioned Boards"
+   },
+   {
+    "first_page": "283",
+    "key": "60",
+    "last_page": "284",
+    "pages": 2,
+    "title": "Chapter 60. The Completion Problem"
+   },
+   {
+    "first_page": "285",
+    "key": "61",
+    "last_page": "292",
+    "pages": 8,
+    "title": "Chapter 61. Rigorous Theorems on P, NP and RP"
+   },
+   {
+    "first_page": "293",
+    "key": "62",
+    "last_page": "298",
+    "pages": 6,
+    "title": "Chapter 62. Lean Statements of the Main Results"
+   },
+   {
+    "first_page": "299",
+    "key": "63",
+    "last_page": "316",
+    "pages": 18,
+    "title": "Chapter 63. Open Problems: Status and Approaches"
+   },
+   {
+    "first_page": "317",
     "key": "",
-    "last_page": "273",
+    "last_page": "318",
     "pages": 2,
     "title": "Epilogue"
    },
    {
-    "first_page": "274",
+    "first_page": "319",
     "key": "A",
-    "last_page": "275",
+    "last_page": "320",
     "pages": 2,
     "title": "Appendix A. Algorithms"
    },
    {
-    "first_page": "276",
+    "first_page": "321",
     "key": "B",
-    "last_page": "276",
+    "last_page": "321",
     "pages": 1,
     "title": "Appendix B. Exact Counts"
    },
    {
-    "first_page": "277",
+    "first_page": "322",
     "key": "C",
-    "last_page": "278",
+    "last_page": "323",
     "pages": 2,
     "title": "Appendix C. Glossary of Complexity Classes"
    },
    {
-    "first_page": "279",
+    "first_page": "324",
     "key": "D",
-    "last_page": "281",
+    "last_page": "326",
     "pages": 3,
     "title": "Appendix D. Code"
    },
    {
-    "first_page": "282",
+    "first_page": "327",
     "key": "E",
-    "last_page": "284",
+    "last_page": "329",
     "pages": 3,
     "title": "Appendix E. Exercises"
    },
    {
-    "first_page": "285",
+    "first_page": "330",
     "key": "F",
-    "last_page": "290",
-    "pages": 6,
+    "last_page": "337",
+    "pages": 8,
     "title": "Appendix F. List of Results and Conjectures"
    },
    {
-    "first_page": "291",
+    "first_page": "338",
     "key": "G",
-    "last_page": "294",
+    "last_page": "341",
     "pages": 4,
     "title": "Appendix G. Chronology"
    },
    {
-    "first_page": "295",
+    "first_page": "342",
     "key": "",
-    "last_page": "295",
+    "last_page": "342",
     "pages": 1,
     "title": "About the Authors"
    },
    {
-    "first_page": "296",
+    "first_page": "343",
     "key": "",
-    "last_page": "312",
-    "pages": 17,
+    "last_page": "362",
+    "pages": 20,
     "title": "Bibliography"
    },
    {
-    "first_page": "313",
+    "first_page": "363",
     "key": "",
-    "last_page": "315",
+    "last_page": "365",
     "pages": 3,
     "title": "Index"
    }
   ],
-  "sha256": "3ab567568c6adebe98ce2e2f0307ba831c4626f8b3f211337d8fc1ba3c80dea9"
+  "sha256": "900f8acd115de925951e8362774d432e36ffb1da4e8d2f99c2c23b17ad2de230"
  },
  "results": {
   "amortised_ladder_generator_error": {
@@ -518,20 +539,42 @@
    "file": "ch_gbc.tex",
    "fingerprint": "bec7d33c1b10",
    "label": "thm:amortised",
-   "number": "41.3",
-   "page": "170",
-   "printed": "Theorem 41.3",
+   "number": "43.3",
+   "page": "192",
+   "printed": "Theorem 43.3",
    "verified_fingerprint": "bec7d33c1b10",
    "verified_on": "2026-10-28"
+  },
+  "attack_count_clt": {
+   "environment": "theorem",
+   "file": "ch_attack.tex",
+   "fingerprint": "ad4ea19dff60",
+   "label": "att:thm:clt",
+   "number": "23.9",
+   "page": "99",
+   "printed": "Theorem 23.9",
+   "verified_fingerprint": "ad4ea19dff60",
+   "verified_on": "2026-12-17"
+  },
+  "attack_count_limit_shape_problem": {
+   "environment": "problem",
+   "file": "ch_attack.tex",
+   "fingerprint": "7b28fd4158e4",
+   "label": "att:conj:ldp",
+   "number": "23.7",
+   "page": "98",
+   "printed": "Open Problem 23.7",
+   "verified_fingerprint": "7b28fd4158e4",
+   "verified_on": "2026-12-17"
   },
   "attack_rate_function_conjecture": {
    "environment": "conjecture",
    "file": "ch_entropy.tex",
    "fingerprint": "5cc4f64e4942",
    "label": "conj:ratefn",
-   "number": "21.1",
-   "page": "82",
-   "printed": "Conjecture 21.1",
+   "number": "22.1",
+   "page": "91",
+   "printed": "Conjecture 22.1",
    "verified_fingerprint": "5cc4f64e4942",
    "verified_on": "2026-10-28"
   },
@@ -540,9 +583,9 @@
    "file": "ch_swendsen.tex",
    "fingerprint": "19adb9e7d84b",
    "label": "conj:blockmix",
-   "number": "49.2",
-   "page": "210",
-   "printed": "Conjecture 49.2",
+   "number": "51.2",
+   "page": "232",
+   "printed": "Conjecture 51.2",
    "verified_fingerprint": "19adb9e7d84b",
    "verified_on": "2026-10-28"
   },
@@ -551,9 +594,9 @@
    "file": "ch_swendsen.tex",
    "fingerprint": "6ca1a13353bb",
    "label": "prop:blockvalid",
-   "number": "49.1",
-   "page": "209",
-   "printed": "Proposition 49.1",
+   "number": "51.1",
+   "page": "231",
+   "printed": "Proposition 51.1",
    "verified_fingerprint": "6ca1a13353bb",
    "verified_on": "2026-10-28"
   },
@@ -562,9 +605,9 @@
    "file": "ch_sufficient.tex",
    "fingerprint": "ff9010019e44",
    "label": "thm:closure",
-   "number": "42.2",
-   "page": "175",
-   "printed": "Theorem 42.2",
+   "number": "44.2",
+   "page": "197",
+   "printed": "Theorem 44.2",
    "verified_fingerprint": "ff9010019e44",
    "verified_on": "2026-10-28"
   },
@@ -584,9 +627,9 @@
    "file": "ch_theorems.tex",
    "fingerprint": "715744099f70",
    "label": "thm:condfpras_rates",
-   "number": "58.6",
-   "page": "245",
-   "printed": "Theorem 58.6",
+   "number": "61.6",
+   "page": "288",
+   "printed": "Theorem 61.6",
    "verified_fingerprint": "715744099f70",
    "verified_on": "2026-10-28"
   },
@@ -595,9 +638,9 @@
    "file": "p_equals_rp.tex",
    "fingerprint": "ba668f096341",
    "label": "thm:vertical_condfpras",
-   "number": "45.1",
-   "page": "193",
-   "printed": "Theorem 45.1",
+   "number": "47.1",
+   "page": "215",
+   "printed": "Theorem 47.1",
    "verified_fingerprint": "ba668f096341",
    "verified_on": "2026-10-28"
   },
@@ -606,9 +649,9 @@
    "file": "ch_program.tex",
    "fingerprint": "4bdac7c31673",
    "label": "thm:condfpras",
-   "number": "43.1",
-   "page": "185",
-   "printed": "Theorem 43.1",
+   "number": "45.1",
+   "page": "207",
+   "printed": "Theorem 45.1",
    "verified_fingerprint": "4bdac7c31673",
    "verified_on": "2026-10-28"
   },
@@ -617,9 +660,9 @@
    "file": "ch_open4.tex",
    "fingerprint": "253f4a781f3e",
    "label": "conj:depthgrowth",
-   "number": "60.25",
-   "page": "269",
-   "printed": "Conjecture 60.25",
+   "number": "63.25",
+   "page": "314",
+   "printed": "Conjecture 63.25",
    "verified_fingerprint": "253f4a781f3e",
    "verified_on": "2026-10-28"
   },
@@ -628,9 +671,9 @@
    "file": "ch_theorems.tex",
    "fingerprint": "351ce48478bc",
    "label": "thm:derandequiv",
-   "number": "58.2",
-   "page": "244",
-   "printed": "Theorem 58.2",
+   "number": "61.2",
+   "page": "287",
+   "printed": "Theorem 61.2",
    "verified_fingerprint": "351ce48478bc",
    "verified_on": "2026-10-28"
   },
@@ -645,14 +688,25 @@
    "verified_fingerprint": "f298794ba90c",
    "verified_on": "2026-10-28"
   },
+  "exact_variance_attack_count": {
+   "environment": "theorem",
+   "file": "ch_attack.tex",
+   "fingerprint": "f1a0f2dc125d",
+   "label": "att:thm:var",
+   "number": "23.8",
+   "page": "98",
+   "printed": "Theorem 23.8",
+   "verified_fingerprint": "f1a0f2dc125d",
+   "verified_on": "2026-12-17"
+  },
   "expansion_equivalent_to_mixing": {
    "environment": "theorem",
    "file": "ch_mixingproof.tex",
    "fingerprint": "fb7c71144109",
    "label": "thm:reduction",
-   "number": "56.5",
-   "page": "237",
-   "printed": "Theorem 56.5",
+   "number": "59.5",
+   "page": "280",
+   "printed": "Theorem 59.5",
    "verified_fingerprint": "fb7c71144109",
    "verified_on": "2026-10-28"
   },
@@ -661,9 +715,9 @@
    "file": "ch_mixingproof.tex",
    "fingerprint": "252e6cd4e5a1",
    "label": "conj:expansion",
-   "number": "56.4",
-   "page": "237",
-   "printed": "Conjecture 56.4",
+   "number": "59.4",
+   "page": "280",
+   "printed": "Conjecture 59.4",
    "verified_fingerprint": "252e6cd4e5a1",
    "verified_on": "2026-10-28"
   },
@@ -672,9 +726,9 @@
    "file": "ch_program.tex",
    "fingerprint": "91279b93d2bf",
    "label": "prop:fpras_unconditioned",
-   "number": "43.2",
-   "page": "187",
-   "printed": "Proposition 43.2",
+   "number": "45.2",
+   "page": "209",
+   "printed": "Proposition 45.2",
    "verified_fingerprint": "91279b93d2bf",
    "verified_on": "2026-10-28"
   },
@@ -683,9 +737,9 @@
    "file": "ch_sufficient.tex",
    "fingerprint": "8e906d79d09f",
    "label": "thm:cost",
-   "number": "42.4",
-   "page": "176",
-   "printed": "Theorem 42.4",
+   "number": "44.4",
+   "page": "198",
+   "printed": "Theorem 44.4",
    "verified_fingerprint": "8e906d79d09f",
    "verified_on": "2026-10-28"
   },
@@ -694,20 +748,42 @@
    "file": "ch_beyond.tex",
    "fingerprint": "cbc1d2b14710",
    "label": "thm:interp",
-   "number": "36.1",
-   "page": "144",
-   "printed": "Theorem 36.1",
+   "number": "38.1",
+   "page": "165",
+   "printed": "Theorem 38.1",
    "verified_fingerprint": "cbc1d2b14710",
    "verified_on": "2026-10-28"
+  },
+  "ki_barrier_discharged_if_claim": {
+   "environment": "corollary",
+   "file": "ch_vpvnp.tex",
+   "fingerprint": "59607d9d2391",
+   "label": "vp:cor:barrier",
+   "number": "17.7",
+   "page": "73",
+   "printed": "Corollary 17.7",
+   "verified_fingerprint": "59607d9d2391",
+   "verified_on": "2026-12-17"
+  },
+  "ldp_from_pressure": {
+   "environment": "proposition",
+   "file": "ch_attack.tex",
+   "fingerprint": "af69feadf3a9",
+   "label": "att:prop:ge",
+   "number": "23.6",
+   "page": "97",
+   "printed": "Proposition 23.6",
+   "verified_fingerprint": "af69feadf3a9",
+   "verified_on": "2026-12-17"
   },
   "learned_generator_summary_dichotomy": {
    "environment": "theorem",
    "file": "ch_sufficient.tex",
    "fingerprint": "b23fa8bdbb59",
    "label": "thm:gbcsuff",
-   "number": "42.5",
-   "page": "178",
-   "printed": "Theorem 42.5",
+   "number": "44.5",
+   "page": "200",
+   "printed": "Theorem 44.5",
    "verified_fingerprint": "b23fa8bdbb59",
    "verified_on": "2026-10-28"
   },
@@ -716,42 +792,97 @@
    "file": "ch_sufficient.tex",
    "fingerprint": "ce6a8d5d7c6d",
    "label": "thm:jwequiv",
-   "number": "42.7",
-   "page": "181",
-   "printed": "Theorem 42.7",
+   "number": "44.7",
+   "page": "203",
+   "printed": "Theorem 44.7",
    "verified_fingerprint": "ce6a8d5d7c6d",
    "verified_on": "2026-10-28"
+  },
+  "level_set_gaps_n6_9": {
+   "environment": "table",
+   "file": "ch_vpmc.tex",
+   "fingerprint": "c19fd7a22c48",
+   "label": "vp:tab:exactmix",
+   "number": "57.7",
+   "page": "271",
+   "printed": "Table 57.7",
+   "verified_fingerprint": "c19fd7a22c48",
+   "verified_on": "2026-12-17"
   },
   "limits_of_monte_carlo_for_queens": {
    "environment": "theorem",
    "file": "ch_theorems.tex",
    "fingerprint": "6c6c0764d1d5",
    "label": "thm:limitsmc",
-   "number": "58.5",
-   "page": "245",
-   "printed": "Theorem 58.5",
+   "number": "61.5",
+   "page": "288",
+   "printed": "Theorem 61.5",
    "verified_fingerprint": "6c6c0764d1d5",
    "verified_on": "2026-10-28"
+  },
+  "lower_tail_linear_scale": {
+   "environment": "lemma",
+   "file": "ch_attack.tex",
+   "fingerprint": "b6d73ad370bc",
+   "label": "att:lem:lowertail",
+   "number": "23.5",
+   "page": "97",
+   "printed": "Lemma 23.5",
+   "verified_fingerprint": "b6d73ad370bc",
+   "verified_on": "2026-12-17"
+  },
+  "lower_tail_mdp_criterion": {
+   "environment": "proposition",
+   "file": "ch_attack.tex",
+   "fingerprint": "5f64f8a685e0",
+   "label": "att:prop:mdp",
+   "number": "23.11",
+   "page": "102",
+   "printed": "Proposition 23.11",
+   "verified_fingerprint": "5f64f8a685e0",
+   "verified_on": "2026-12-17"
+  },
+  "lower_tail_mdp_problem": {
+   "environment": "problem",
+   "file": "ch_attack.tex",
+   "fingerprint": "7038b3d7fade",
+   "label": "att:prob:mdp",
+   "number": "23.12",
+   "page": "103",
+   "printed": "Open Problem 23.12",
+   "verified_fingerprint": "7038b3d7fade",
+   "verified_on": "2026-12-17"
   },
   "main_equivalence_np_rp_queens_sampling": {
    "environment": "theorem",
    "file": "ch_theorems.tex",
    "fingerprint": "327f4b5e7c94",
    "label": "thm:mainequiv",
-   "number": "58.1",
-   "page": "242",
-   "printed": "Theorem 58.1",
+   "number": "61.1",
+   "page": "285",
+   "printed": "Theorem 61.1",
    "verified_fingerprint": "327f4b5e7c94",
    "verified_on": "2026-10-28"
+  },
+  "nested_sampling_exact_draws_queens": {
+   "environment": "theorem",
+   "file": "ch_nested.tex",
+   "fingerprint": "920cfd181f85",
+   "label": "vp:thm:nested",
+   "number": "40.3",
+   "page": "180",
+   "printed": "Theorem 40.3",
+   "verified_fingerprint": "920cfd181f85",
+   "verified_on": "2026-12-17"
   },
   "nested_sampling_exact_mean_variance": {
    "environment": "theorem",
    "file": "ch_beyond.tex",
    "fingerprint": "1b3b7c9f038e",
    "label": "thm:nestedmoments",
-   "number": "36.3",
-   "page": "146",
-   "printed": "Theorem 36.3",
+   "number": "38.3",
+   "page": "167",
+   "printed": "Theorem 38.3",
    "verified_fingerprint": "1b3b7c9f038e",
    "verified_on": "2026-10-28"
   },
@@ -760,20 +891,53 @@
    "file": "p_equals_rp.tex",
    "fingerprint": "d9c229bbe8cf",
    "label": "thm:medians",
-   "number": "44.2",
-   "page": "190",
-   "printed": "Theorem 44.2",
+   "number": "46.2",
+   "page": "212",
+   "printed": "Theorem 46.2",
    "verified_fingerprint": "d9c229bbe8cf",
    "verified_on": "2026-10-28"
+  },
+  "permanent_bound_exponent_sets_pit_speed": {
+   "environment": "table",
+   "file": "ch_vpvnp.tex",
+   "fingerprint": "5231fc59558b",
+   "label": "vp:tab:rates",
+   "number": "17.2",
+   "page": "75",
+   "printed": "Table 17.2",
+   "verified_fingerprint": "5231fc59558b",
+   "verified_on": "2026-12-17"
+  },
+  "pit_from_claimed_permanent_bound": {
+   "environment": "proposition",
+   "file": "ch_vpvnp.tex",
+   "fingerprint": "4d16b9b2c930",
+   "label": "vp:prop:pit",
+   "number": "17.8",
+   "page": "73",
+   "printed": "Proposition 17.8",
+   "verified_fingerprint": "4d16b9b2c930",
+   "verified_on": "2026-12-17"
+  },
+  "pit_from_hard_polynomials_problem": {
+   "environment": "problem",
+   "file": "ch_vpmc.tex",
+   "fingerprint": "bd5c5ec7a1f0",
+   "label": "vp:prob:pit",
+   "number": "57.10",
+   "page": "273",
+   "printed": "Open Problem 57.10",
+   "verified_fingerprint": "bd5c5ec7a1f0",
+   "verified_on": "2026-12-17"
   },
   "planted_sampling_board_law": {
    "environment": "theorem",
    "file": "ch_sufficient.tex",
    "fingerprint": "5d9d8d832967",
    "label": "thm:planted",
-   "number": "42.6",
-   "page": "180",
-   "printed": "Theorem 42.6",
+   "number": "44.6",
+   "page": "202",
+   "printed": "Theorem 44.6",
    "verified_fingerprint": "5d9d8d832967",
    "verified_on": "2026-10-28"
   },
@@ -782,9 +946,9 @@
    "file": "ch_sufficient.tex",
    "fingerprint": "feb77178ec3c",
    "label": "thm:pmean",
-   "number": "42.3",
-   "page": "176",
-   "printed": "Theorem 42.3",
+   "number": "44.3",
+   "page": "198",
+   "printed": "Theorem 44.3",
    "verified_fingerprint": "feb77178ec3c",
    "verified_on": "2026-10-28"
   },
@@ -793,20 +957,31 @@
    "file": "ch_crossentropy.tex",
    "fingerprint": "388db1592472",
    "label": "thm:product",
-   "number": "30.1",
-   "page": "116",
-   "printed": "Theorem 30.1",
+   "number": "32.1",
+   "page": "137",
+   "printed": "Theorem 32.1",
    "verified_fingerprint": "388db1592472",
    "verified_on": "2026-10-28"
+  },
+  "queens_conditional_fpras_n_dependence": {
+   "environment": "theorem",
+   "file": "ch_theorems.tex",
+   "fingerprint": "2df73c6b438d",
+   "label": "vp:thm:fpras",
+   "number": "61.7",
+   "page": "290",
+   "printed": "Theorem 61.7",
+   "verified_fingerprint": "2df73c6b438d",
+   "verified_on": "2026-12-17"
   },
   "queens_conjecture_vertical_form": {
    "environment": "conjecture",
    "file": "p_equals_rp.tex",
    "fingerprint": "0a9df8db241b",
    "label": "conj:queens_vertical",
-   "number": "45.7",
-   "page": "195",
-   "printed": "Conjecture 45.7",
+   "number": "47.7",
+   "page": "217",
+   "printed": "Conjecture 47.7",
    "verified_fingerprint": "0a9df8db241b",
    "verified_on": "2026-10-28"
   },
@@ -815,20 +990,53 @@
    "file": "p_equals_rp.tex",
    "fingerprint": "f70a6c0a3b34",
    "label": "cor:queens_nprp",
-   "number": "45.2",
-   "page": "193",
-   "printed": "Corollary 45.2",
+   "number": "47.2",
+   "page": "215",
+   "printed": "Corollary 47.2",
    "verified_fingerprint": "f70a6c0a3b34",
    "verified_on": "2026-10-28"
+  },
+  "queens_mixing_problem_revised": {
+   "environment": "problem",
+   "file": "ch_vpmc.tex",
+   "fingerprint": "e75cdd88e28b",
+   "label": "vp:prob:mixing",
+   "number": "57.9",
+   "page": "271",
+   "printed": "Open Problem 57.9",
+   "verified_fingerprint": "e75cdd88e28b",
+   "verified_on": "2026-12-17"
+  },
+  "queens_polynomial_completeness": {
+   "environment": "problem",
+   "file": "ch_vpmc.tex",
+   "fingerprint": "688679dd1a0d",
+   "label": "vp:prob:queens",
+   "number": "57.11",
+   "page": "273",
+   "printed": "Open Problem 57.11",
+   "verified_fingerprint": "688679dd1a0d",
+   "verified_on": "2026-12-17"
+  },
+  "reduced_simkin_entropy": {
+   "environment": "lemma",
+   "file": "ch_attack.tex",
+   "fingerprint": "4dd14ab607fe",
+   "label": "att:lem:reduced",
+   "number": "23.2",
+   "page": "95",
+   "printed": "Lemma 23.2",
+   "verified_fingerprint": "4dd14ab607fe",
+   "verified_on": "2026-12-17"
   },
   "reflected_walk_mixing_conjecture": {
    "environment": "conjecture",
    "file": "ch_polsonscott.tex",
    "fingerprint": "20c87207f14b",
    "label": "conj:reflectedmix",
-   "number": "33.1",
-   "page": "133",
-   "printed": "Conjecture 33.1",
+   "number": "35.1",
+   "page": "154",
+   "printed": "Conjecture 35.1",
    "verified_fingerprint": "20c87207f14b",
    "verified_on": "2026-10-28"
   },
@@ -837,9 +1045,9 @@
    "file": "ch_rates.tex",
    "fingerprint": "8bf480ad400c",
    "label": "thm:riemannmono",
-   "number": "34.1",
-   "page": "137",
-   "printed": "Theorem 34.1",
+   "number": "36.1",
+   "page": "158",
+   "printed": "Theorem 36.1",
    "verified_fingerprint": "8bf480ad400c",
    "verified_on": "2026-10-28"
   },
@@ -848,9 +1056,9 @@
    "file": "p_equals_rp.tex",
    "fingerprint": "4185ebe1be80",
    "label": "prop:median",
-   "number": "44.1",
-   "page": "190",
-   "printed": "Proposition 44.1",
+   "number": "46.1",
+   "page": "212",
+   "printed": "Proposition 46.1",
    "verified_fingerprint": "4185ebe1be80",
    "verified_on": "2026-10-28"
   },
@@ -859,9 +1067,9 @@
    "file": "ch_open3.tex",
    "fingerprint": "d89c336d454a",
    "label": "thm:rungskip",
-   "number": "60.20",
-   "page": "264",
-   "printed": "Theorem 60.20",
+   "number": "63.20",
+   "page": "309",
+   "printed": "Theorem 63.20",
    "verified_fingerprint": "d89c336d454a",
    "verified_on": "2026-10-28"
   },
@@ -881,9 +1089,9 @@
    "file": "ch_open3.tex",
    "fingerprint": "eb0b98e5d601",
    "label": "conj:shatterdepth",
-   "number": "60.21",
-   "page": "266",
-   "printed": "Conjecture 60.21",
+   "number": "63.21",
+   "page": "311",
+   "printed": "Conjecture 63.21",
    "verified_fingerprint": "eb0b98e5d601",
    "verified_on": "2026-10-28"
   },
@@ -892,9 +1100,9 @@
    "file": "ch_staircase.tex",
    "fingerprint": "af0f5a0070ac",
    "label": "lem:spacing",
-   "number": "37.2",
-   "page": "150",
-   "printed": "Lemma 37.2",
+   "number": "39.2",
+   "page": "171",
+   "printed": "Lemma 39.2",
    "verified_fingerprint": "af0f5a0070ac",
    "verified_on": "2026-10-28"
   },
@@ -903,9 +1111,9 @@
    "file": "ch_yakowitz.tex",
    "fingerprint": "cab23dcad667",
    "label": "thm:staircasebracket",
-   "number": "35.3",
-   "page": "142",
-   "printed": "Theorem 35.3",
+   "number": "37.3",
+   "page": "163",
+   "printed": "Theorem 37.3",
    "verified_fingerprint": "cab23dcad667",
    "verified_on": "2026-10-28"
   },
@@ -914,9 +1122,9 @@
    "file": "ch_staircase.tex",
    "fingerprint": "4229f09a8a10",
    "label": "thm:errrep",
-   "number": "37.1",
-   "page": "149",
-   "printed": "Theorem 37.1",
+   "number": "39.1",
+   "page": "170",
+   "printed": "Theorem 39.1",
    "verified_fingerprint": "4229f09a8a10",
    "verified_on": "2026-10-28"
   },
@@ -925,9 +1133,9 @@
    "file": "ch_staircase.tex",
    "fingerprint": "330fb8d992b1",
    "label": "thm:stratbv",
-   "number": "37.6",
-   "page": "153",
-   "printed": "Theorem 37.6",
+   "number": "39.6",
+   "page": "174",
+   "printed": "Theorem 39.6",
    "verified_fingerprint": "330fb8d992b1",
    "verified_on": "2026-10-28"
   },
@@ -936,9 +1144,9 @@
    "file": "ch_beyond.tex",
    "fingerprint": "e2d93af9d52e",
    "label": "thm:stratified",
-   "number": "36.2",
-   "page": "145",
-   "printed": "Theorem 36.2",
+   "number": "38.2",
+   "page": "166",
+   "printed": "Theorem 38.2",
    "verified_fingerprint": "e2d93af9d52e",
    "verified_on": "2026-10-28"
   },
@@ -947,9 +1155,9 @@
    "file": "ch_mixingproof.tex",
    "fingerprint": "af685709ae26",
    "label": "lem:chainfacts",
-   "number": "56.2",
-   "page": "235",
-   "printed": "Lemma 56.2",
+   "number": "59.2",
+   "page": "278",
+   "printed": "Lemma 59.2",
    "verified_fingerprint": "af685709ae26",
    "verified_on": "2026-10-28"
   },
@@ -958,9 +1166,9 @@
    "file": "ch_mixingproof.tex",
    "fingerprint": "ab1e770735af",
    "label": "conj:mixing",
-   "number": "56.1",
-   "page": "235",
-   "printed": "Conjecture 56.1",
+   "number": "59.1",
+   "page": "278",
+   "printed": "Conjecture 59.1",
    "verified_fingerprint": "ab1e770735af",
    "verified_on": "2026-10-28"
   },
@@ -969,20 +1177,31 @@
    "file": "ch_mixingproof.tex",
    "fingerprint": "d2ad38ab6383",
    "label": "lem:four",
-   "number": "56.3",
-   "page": "236",
-   "printed": "Lemma 56.3",
+   "number": "59.3",
+   "page": "279",
+   "printed": "Lemma 59.3",
    "verified_fingerprint": "d2ad38ab6383",
    "verified_on": "2026-10-28"
+  },
+  "temperature_is_slope_of_rate": {
+   "environment": "corollary",
+   "file": "ch_attack.tex",
+   "fingerprint": "36f0272a0979",
+   "label": "att:cor:slope",
+   "number": "23.4",
+   "page": "96",
+   "printed": "Corollary 23.4",
+   "verified_fingerprint": "36f0272a0979",
+   "verified_on": "2026-12-17"
   },
   "trapezoid_bounded_variation_no_log": {
    "environment": "theorem",
    "file": "ch_staircase.tex",
    "fingerprint": "92c3a8934a45",
    "label": "thm:bv",
-   "number": "37.4",
-   "page": "151",
-   "printed": "Theorem 37.4",
+   "number": "39.4",
+   "page": "172",
+   "printed": "Theorem 39.4",
    "verified_fingerprint": "92c3a8934a45",
    "verified_on": "2026-10-28"
   },
@@ -991,9 +1210,9 @@
    "file": "ch_yakowitz.tex",
    "fingerprint": "ea4166d0a2ff",
    "label": "thm:lipbv",
-   "number": "35.2",
-   "page": "141",
-   "printed": "Theorem 35.2",
+   "number": "37.2",
+   "page": "162",
+   "printed": "Theorem 37.2",
    "verified_fingerprint": "ea4166d0a2ff",
    "verified_on": "2026-10-28"
   },
@@ -1002,9 +1221,9 @@
    "file": "ch_staircase.tex",
    "fingerprint": "3e970879ac62",
    "label": "thm:onestep",
-   "number": "37.3",
-   "page": "151",
-   "printed": "Theorem 37.3",
+   "number": "39.3",
+   "page": "172",
+   "printed": "Theorem 39.3",
    "verified_fingerprint": "3e970879ac62",
    "verified_on": "2026-10-28"
   },
@@ -1013,28 +1232,46 @@
    "file": "ch_staircase.tex",
    "fingerprint": "c5f76d7b5a2f",
    "label": "prop:asym",
-   "number": "37.5",
-   "page": "152",
-   "printed": "Proposition 37.5",
+   "number": "39.5",
+   "page": "173",
+   "printed": "Proposition 39.5",
    "verified_fingerprint": "c5f76d7b5a2f",
    "verified_on": "2026-10-28"
+  },
+  "upper_tail_not_gaussian": {
+   "environment": "proposition",
+   "file": "ch_attack.tex",
+   "fingerprint": "1de5fe82797f",
+   "label": "att:prop:upper",
+   "number": "23.10",
+   "page": "101",
+   "printed": "Proposition 23.10",
+   "verified_fingerprint": "1de5fe82797f",
+   "verified_on": "2026-12-17"
   },
   "vertical_likelihood_polynomial_time_conjecture": {
    "environment": "conjecture",
    "file": "ch_polsonscott.tex",
    "fingerprint": "90450b3c06b0",
    "label": "conj:vlpoly",
-   "number": "33.2",
-   "page": "134",
-   "printed": "Conjecture 33.2",
+   "number": "35.2",
+   "page": "155",
+   "printed": "Conjecture 35.2",
    "verified_fingerprint": "90450b3c06b0",
    "verified_on": "2026-10-28"
   }
  },
- "updated": "2026-10-28",
+ "updated": "2026-12-17",
  "zenodo": {
   "concept_doi": "10.5281/zenodo.23738430",
   "doi": "10.5281/zenodo.23738431",
+  "draft": {
+   "doi": "10.5281/zenodo.25339300",
+   "html": "https://zenodo.org/deposit/25339300",
+   "id": 25339300,
+   "reserved_on": "2026-12-17",
+   "version": "1.1.0"
+  },
   "html": "https://zenodo.org/records/23738431",
   "latest_id": 23738431,
   "tag": "v1.0.0",

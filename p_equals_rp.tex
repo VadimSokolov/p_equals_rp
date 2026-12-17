@@ -8,6 +8,7 @@
 \usepackage{graphicx}
 \usepackage{booktabs}
 \usepackage{tikz}
+\usetikzlibrary{arrows.meta}
 \usepackage{fancyhdr}
 \usepackage{titlesec}
 \usepackage[hidelinks]{hyperref}
@@ -44,10 +45,12 @@
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{corollary}[theorem]{Corollary}
 \newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{claimedthm}[theorem]{Claimed Theorem}
 \theoremstyle{definition}
 \newtheorem{definition}[theorem]{Definition}
 \newtheorem{example}[theorem]{Example}
 \newtheorem{problem}[theorem]{Open Problem}
+\newtheorem{principle}[theorem]{Principle}
 \theoremstyle{remark}
 \newtheorem{remark}[theorem]{Remark}
 
@@ -67,6 +70,14 @@
 \newcommand{\Ppoly}{\mathrm{P}/\mathrm{poly}}
 \DeclareMathOperator{\Var}{Var}
 \DeclareMathOperator{\supp}{supp}
+\newcommand{\VP}{\mathrm{VP}}
+\newcommand{\VNP}{\mathrm{VNP}}
+\newcommand{\NEXP}{\mathrm{NEXP}}
+\newcommand{\PIT}{\mathrm{PIT}}
+\newcommand{\PERM}{\mathrm{PERM}}
+\newcommand{\HC}{\mathrm{HC}}
+\DeclareMathOperator{\per}{per}
+\DeclareMathOperator{\vol}{vol}
 
 \begin{document}
 
@@ -163,6 +174,10 @@ October 2026
 \item[$L_x(r)$] The acceptance indicator $\Ind\{ A(x, r) = 1 \}$; $\Lambda_x$ its quantile function, a single step at $p(x)$.
 \item[$\tau$] The mixing time of a Markov chain; $\Phi$ its conductance; and its spectral gap, written $\gamma$ in Chapters~\ref{ch:mixing} and~\ref{ch:symmetric} and in the spectral gap table of Chapter~\ref{ch:open}, where it is defined locally; in the Boltzmann setting $\gamma$ is the temperature, and it is also the cross entropy level $\gamma_t$ of Chapter~\ref{ch:ce} and the Feynman Kac measure $\gamma_t$ of Chapter~\ref{ch:smc}.
 \item[$\alpha$] Simkin's constant, $1.942 \pm 0.003$, with $Q(N) = ((1 \pm o(1)) N e^{-\alpha})^N$.
+\item[$\VP, \VNP$] Valiant's algebraic classes: families of polynomials whose number of variables, degree and arithmetic circuit size are polynomially bounded, and the families $f_n(x) = \sum_{e \in \{0,1\}^{r(n)}} g_n(x,e)$ obtained from them by summing over Boolean latent bits. Chapters~\ref{ch:vpvnp} and~\ref{ch:vpmc}.
+\item[$\PERM_m, \HC_m$] The permanent and the Hamiltonian cycle polynomial of an $m \times m$ matrix of indeterminates, the standard $\VNP$ complete families. Chapter~\ref{ch:vpvnp}.
+\item[$h, \sigma$] In Chapters~\ref{ch:attacks}, \ref{ch:nested} and~\ref{ch:vpmc} the number of attacking pairs and the permutation carrying them: $h = S$ and $\sigma = x$ in the notation above. There $K$ is the number of live points of nested sampling, written $n$ in Chapter~\ref{ch:nested}.
+\item[$\psi_N, I$] The pressure $\psi_N(\beta) = N^{-1} \log \EE_U e^{-\beta h}$ of the tempered queens model, and the rate function $I(c) = \sup_{\beta \ge 0}\{-\beta c - \psi(\beta)\}$, its Legendre transform in the limit. Chapters~\ref{ch:entropy} and~\ref{ch:attacks}.
 \item[$\Pc, \NP, \RP, \BPP$] Complexity classes; see Chapter~\ref{ch:classes} and Appendix~\ref{app:glossary}.
 \end{description}
 
@@ -181,6 +196,8 @@ A reader from computer science who knows complexity but not Monte Carlo should s
 A reader who wants to compute should go to Chapters~\ref{ch:experiments} and~\ref{ch:experiments2}, the exact computations of Chapter~\ref{ch:open}, especially the shattering depth of Section~\ref{sec:depth}, the measured landscape of Chapter~\ref{ch:mixingproof}, the cross entropy experiment of Chapter~\ref{ch:ce}, and the code in Appendix~\ref{app:code}. Every number computed for this book was produced by a script in the code directory, of which Appendix~\ref{app:code} prints the core; numbers quoted from the literature are cited, or attributed in the text. Some figures tell their curves apart by colour; the printed edition shows them in gray, and the digital edition (the PDF of the book's DOI) has them in colour.
 
 The dependence between chapters is as follows. Everything in Part IV uses Chapter~\ref{ch:vertical}. Chapters~\ref{ch:reorder} and~\ref{ch:prp} use Chapters~\ref{ch:classes} and~\ref{ch:pseudo}. Chapter~\ref{ch:theorems} uses Chapters~\ref{ch:jvv}, \ref{ch:npcomplete} and~\ref{ch:prp}. Chapter~\ref{ch:beyond} uses Chapter~\ref{ch:yakowitz}. The historical chapters, \ref{ch:hilbert}, \ref{ch:shannon} and~\ref{ch:history}, can be read at any point or skipped. The Bayesian chapters, \ref{ch:bayes} and~\ref{ch:gbc}, are for readers who want to see the method in its native habitat and are not needed for the thesis.
+
+Three chapters are new in this edition. Chapter~\ref{ch:vpvnp} states a claimed theorem of 2026 on $\VP$ versus $\VNP$, which is unrefereed and which no human mathematician has checked, and draws conditional consequences from it for identity testing; Chapter~\ref{ch:vpmc} collects the vertical likelihood computations, the design principles and the open problems that go with it; Chapter~\ref{ch:attacks} is the large deviation theory of the attack count and continues Chapter~\ref{ch:entropy}. Chapter~\ref{ch:attacks} needs only Chapter~\ref{ch:entropy}; Chapters~\ref{ch:vpvnp} and~\ref{ch:vpmc} use Chapters~\ref{ch:classes} and~\ref{ch:pseudo}, and Chapter~\ref{ch:vpmc} also uses Chapters~\ref{ch:vertical}, \ref{ch:nested} and~\ref{ch:theorems}. A statement that rests on the claimed theorem is printed as a Claimed Theorem or opens by assuming it, and no other result in the book depends on it, so a reader who sets the claim aside loses nothing else.
 
 A word on the dictionary between the two fields, since the same objects go by different names. A normalising constant or evidence is a partition function is a count. A likelihood level set is an energy level set is a set of configurations with at most $m$ violated constraints. A posterior sampler is a Boltzmann\index{Boltzmann distribution} sampler is a level set sampler. Nested sampling is the product estimator is multilevel splitting. The quantile function of the likelihood is the Lorenz curve is the staircase whose widths are the density of states. An FPRAS is a Monte Carlo estimator with bounded relative error and polynomial cost. Rapid mixing is polynomial relaxation time is a conductance bound. We have tried to use the names from both fields and to say which is which.
 
@@ -278,7 +295,7 @@ If there is a language in $\mathrm{E} = \mathrm{DTIME}(2^{O(n)})$ that requires 
 
 The hypothesis is widely believed. It says that there are exponential time problems that cannot be solved by circuits much smaller than the trivial lookup table. If it holds, pseudorandom generator\index{pseudorandom generator}s exist that stretch $O(\log n)$ truly random bits into polynomially many bits indistinguishable from random by circuits of any fixed polynomial size, the constant in the seed length depending on that size, and running a $\BPP$ algorithm on all $2^{O(\log n)} = n^{O(1)}$ outputs of the generator and taking a majority vote derandomizes it.
 
-Kabanets\index{Kabanets and Impagliazzo} and Impagliazzo showed in 2004 that the implication partially reverses: a deterministic polynomial time algorithm for polynomial identity testing would imply either that $\mathrm{NEXP} \not\subseteq \Ppoly$ or that the permanent has no polynomial size arithmetic circuits. Derandomization and circuit lower bounds are, in this sense, closely related problems.
+Kabanets\index{Kabanets and Impagliazzo} and Impagliazzo showed in 2004 that the implication partially reverses: a deterministic polynomial time algorithm for polynomial identity testing would imply either that $\mathrm{NEXP} \not\subseteq \Ppoly$ or that the permanent has no polynomial size arithmetic circuits. Derandomization and circuit lower bounds are, in this sense, closely related problems. In 2026 a claimed theorem, unrefereed and checked by no human mathematician but accompanied by a Lean formalization, asserted that the permanent has no polynomial size arithmetic circuits over every field of characteristic other than two. If it is correct the second alternative holds outright, so the arithmetic obstruction is discharged while the Boolean one is not. Chapter~\ref{ch:vpvnp} states the claim, and everything this book draws from it, including a conditional deterministic identity test for circuits of polynomial formal degree, is conditional on it.
 
 For $\RP$ specifically there is a cleaner statement. Andreev, Clementi and Rolim, and later Goldreich, Vadhan and Wigderson, showed that a hitting set\index{hitting set} generator suffices: a deterministic polynomial time procedure that, for each $n$, outputs a polynomial size set $H_n \subseteq \{0,1\}^{m(n)}$ that intersects every set of density at least $\tfrac12$ recognisable by a polynomial size circuit. Given such an $H_n$, an $\RP$ algorithm is derandomized by running it on every $r \in H_n$: if $x \in L$ the accepting set has density at least a half and $H_n$ hits it; if $x \notin L$ nothing is accepted. We shall return to hitting sets in Chapter~\ref{ch:reorder}, because the quantile reordering produces something that looks very much like one.
 
@@ -295,6 +312,7 @@ In the third, $\Pc \neq \BPP$. Randomness is a genuine resource, some efficientl
 Our thesis in Part IV is addressed to the second world. We claim that vertical likelihood\index{vertical likelihood} Monte Carlo gives the natural coordinates in which to see what $\Pc = \RP$ asserts, that in those coordinates it is a statement about the computability of medians of Boolean functions, and that the structure which makes counting the completions of a partial board a hard $\sharpP$ problem is the same structure, the step widths of a quantile function, that stands between a randomized algorithm and its derandomization.
 
 \input{ch_pseudo}
+\input{ch_vpvnp}
 
 \input{ch_pcp}
 
@@ -470,6 +488,7 @@ As $\gamma \to 0$ the Boltzmann distribution $\pi_\gamma(x) = e^{-S(x)/\gamma} /
 \input{ch_simkin}
 
 \input{ch_entropy}
+\input{ch_attack}
 
 \input{ch_latin}
 
@@ -942,6 +961,7 @@ In the quantile coordinate the failure of mixing shows up as a failure to estima
 \input{ch_ogp}
 
 \input{ch_otherhyp}
+\input{ch_vpmc}
 
 \input{ch_worked}
 
@@ -1537,7 +1557,6 @@ Vadim Sokolov is Associate Professor of Operations Research at George Mason Univ
 
 \bibitem{BotevKroese} Botev, Z. I. and Kroese, D. P. (2012). Efficient Monte Carlo simulation via the generalized splitting method. \emph{Statistics and Computing}, 22, 1 to 16.
 
-\bibitem{Knuth1975} Knuth, D. E. (1975). Estimating the efficiency of backtrack programs. \emph{Mathematics of Computation}, 29, 121 to 136.
 
 \bibitem{VaismanKroese} Vaisman, R. and Kroese, D. P. (2017). Stochastic enumeration method for counting trees. \emph{Methodology and Computing in Applied Probability}, 19, 31 to 73.
 
@@ -1575,6 +1594,106 @@ Vadim Sokolov is Associate Professor of Operations Research at George Mason Univ
 \bibitem{BowtellKeevash} Bowtell, C. and Keevash, P. (2021). The $n$-queens problem. arXiv:2109.08083.
 \bibitem{LuriaSimkin} Luria, Z. and Simkin, M. (2022). A lower bound for the $n$-queens problem. \emph{Proceedings of the 2022 ACM-SIAM Symposium on Discrete Algorithms}, 2185 to 2197.
 \bibitem{BFL} Buhrman, H., Fortnow, L. and Laplante, S. (2002). Resource bounded Kolmogorov complexity revisited. \emph{SIAM Journal on Computing}, 31, 887 to 905.
+\bibitem{AR19} Anari, N. and Rezaei, A. (2019). A tight analysis of Bethe approximation for permanent. In \emph{Proceedings of the 60th IEEE Symposium on Foundations of Computer Science}, 1434 to 1445.
+
+\bibitem{AS16} Alon, N. and Spencer, J. H. (2016). \emph{The Probabilistic Method}, 4th edition. Wiley.
+
+\bibitem{BP12} Birge, J. R. and Polson, N. G. (2012). Optimisation via slice sampling. arXiv 1212.2135.
+
+\bibitem{Bur00b} B\"urgisser, P. (2000). Cook's versus Valiant's hypothesis. \emph{Theoretical Computer Science}, 235, 71 to 88.
+
+\bibitem{Bur04} B\"urgisser, P. (2004). The complexity of factors of multivariate polynomials. \emph{Foundations of Computational Mathematics}, 4, 369 to 396.
+
+\bibitem{CDHL05} Chen, Y., Diaconis, P., Holmes, S. P. and Liu, J. S. (2005). Sequential Monte Carlo methods for statistical analysis of tables. \emph{Journal of the American Statistical Association}, 100, 109 to 120.
+
+\bibitem{CH13} Choi, H. M. and Hobert, J. P. (2013). The Polya Gamma Gibbs sampler for Bayesian logistic regression is uniformly ergodic. \emph{Electronic Journal of Statistics}, 7, 2054 to 2064.
+
+\bibitem{Claude26} Anthropic (2026). VP $\neq$ VNP over every field, with Lean 4 formalization. \url{https://github.com/anthropics/formal-math/tree/main/vp-vnp}.
+
+\bibitem{Csiszar75} Csisz\'ar, I. (1975). $I$ divergence geometry of probability distributions and minimization problems. \emph{Annals of Probability}, 3, 146 to 158.
+
+\bibitem{DE85} Diaconis, P. and Efron, B. (1985). Testing for independence in a two way table: new interpretations of the chi square statistic. \emph{Annals of Statistics}, 13, 845 to 874.
+
+\bibitem{DF88} Dyer, M. E. and Frieze, A. M. (1988). On the complexity of computing the volume of a polyhedron. \emph{SIAM Journal on Computing}, 17, 967 to 974.
+
+\bibitem{DGH01} Diaconis, P., Graham, R. and Holmes, S. P. (2001). Statistical problems involving permutations with restricted positions. In \emph{State of the Art in Probability and Statistics}, IMS Lecture Notes Monograph Series, 36, 195 to 222.
+
+\bibitem{DGH98} Dyer, M., Gritzmann, P. and Hufnagel, A. (1998). On the complexity of computing mixed volumes. \emph{SIAM Journal on Computing}, 27, 356 to 400.
+
+\bibitem{DS91} Diaconis, P. and Stroock, D. (1991). Geometric bounds for eigenvalues of Markov chains. \emph{Annals of Applied Probability}, 1, 36 to 61.
+
+\bibitem{DSt98} Diaconis, P. and Sturmfels, B. (1998). Algebraic algorithms for sampling from conditional distributions. \emph{Annals of Statistics}, 26, 363 to 397.
+
+\bibitem{DeMilloLipton78} DeMillo, R. A. and Lipton, R. J. (1978). A probabilistic remark on algebraic program testing. \emph{Information Processing Letters}, 7, 193 to 195.
+
+\bibitem{Dia09} Diaconis, P. (2009). The Markov chain Monte Carlo revolution. \emph{Bulletin of the American Mathematical Society}, 46, 179 to 205.
+
+\bibitem{ES91} Erd\H{o}s, P. and Spencer, J. (1991). Lopsided Lov\'asz local lemma and Latin transversals. \emph{Discrete Applied Mathematics}, 30, 151 to 154.
+
+\bibitem{Ehrhart62} Ehrhart, E. (1962). Sur les poly\`edres rationnels homoth\'etiques \`a $n$ dimensions. \emph{Comptes Rendus de l'Acad\'emie des Sciences Paris}, 254, 616 to 618.
+
+\bibitem{FK99} Frieze, A. and Kannan, R. (1999). Log Sobolev inequalities and sampling from log concave distributions. \emph{Annals of Applied Probability}, 9, 14 to 26.
+
+\bibitem{Feray18} F\'eray, V. (2018). Weighted dependency graphs. \emph{Electronic Journal of Probability}, 23, paper 93, 1 to 65.
+
+\bibitem{GHM11} Guyader, A., Hengartner, N. and Matzner-L{\o}ber, E. (2011). Simulation and estimation of extreme quantiles and extreme probabilities. \emph{Applied Mathematics and Optimization}, 64, 171 to 196.
+
+\bibitem{GKSS19} Guo, Z., Kumar, M., Saptharishi, R. and Solomon, N. (2019). Derandomization from algebraic hardness: treading the borders. In \emph{Proceedings of the 60th IEEE Symposium on Foundations of Computer Science}, 147 to 157.
+
+\bibitem{GS14} Gurvits, L. and Samorodnitsky, A. (2014). Bounds on the permanent and some applications. In \emph{Proceedings of the 55th IEEE Symposium on Foundations of Computer Science}, 90 to 99.
+
+\bibitem{HuberSchott} Huber, M. and Schott, S. (2011). Using TPA for Bayesian inference. In Bernardo, J. M. et al. (eds.), \emph{Bayesian Statistics 9}, Oxford University Press, 257 to 282.
+
+\bibitem{IKW02} Impagliazzo, R., Kabanets, V. and Wigderson, A. (2002). In search of an easy witness: exponential time versus probabilistic polynomial time. \emph{Journal of Computer and System Sciences}, 65, 672 to 694.
+
+\bibitem{IbarraMoran83} Ibarra, O. H. and Moran, S. (1983). Probabilistic algorithms for deciding equivalence of straight-line programs. \emph{Journal of the ACM}, 30, 217 to 228.
+
+\bibitem{JJP07} Jacquier, E., Johannes, M. and Polson, N. G. (2007). MCMC maximum likelihood for latent state models. \emph{Journal of Econometrics}, 137, 615 to 640.
+
+\bibitem{Kal89} Kaltofen, E. (1989). Factorization of polynomials given by straight line programs. In Micali, S. (ed.), \emph{Randomness and Computation}, Advances in Computing Research, 5, JAI Press, 375 to 412.
+
+\bibitem{LSW00} Linial, N., Samorodnitsky, A. and Wigderson, A. (2000). A deterministic strongly polynomial algorithm for matrix scaling and approximate permanents. \emph{Combinatorica}, 20, 545 to 568.
+
+\bibitem{Lovasz79} Lov\'asz, L. (1979). On determinants, matchings, and random algorithms. In \emph{Fundamentals of Computation Theory}, Akademie-Verlag, Berlin, 565 to 574.
+
+\bibitem{MAM10} Murray, I., Adams, R. P. and MacKay, D. J. C. (2010). Elliptical slice sampling. In \emph{Proceedings of the 13th International Conference on Artificial Intelligence and Statistics}, PMLR 9, 541 to 548.
+
+\bibitem{MGM06} Murray, I., Ghahramani, Z. and MacKay, D. J. C. (2006). MCMC for doubly intractable distributions. In \emph{Proceedings of the 22nd Conference on Uncertainty in Artificial Intelligence}, 359 to 366.
+
+\bibitem{MMGS05} Murray, I., MacKay, D. J. C., Ghahramani, Z. and Skilling, J. (2005). Nested sampling for Potts models. \emph{Advances in Neural Information Processing Systems}, 18, 947 to 954.
+
+\bibitem{MT10} Moser, R. A. and Tardos, G. (2010). A constructive proof of the general Lov\'asz local lemma. \emph{Journal of the ACM}, 57, article 11.
+
+\bibitem{MilmanSchechtman} Milman, V. D. and Schechtman, G. (1986). \emph{Asymptotic Theory of Finite Dimensional Normed Spaces}. Lecture Notes in Mathematics 1200, Springer.
+
+\bibitem{Nea03} Neal, R. M. (2003). Slice sampling. \emph{Annals of Statistics}, 31, 705 to 767.
+
+\bibitem{OAI26b} OpenAI (2026). VP and VNP are different. November 23, 2026 edition. \url{https://github.com/openai/math/tree/main/preprints/VP-and-VNP-are-different-November-23-2026}.
+
+\bibitem{PS16} Polson, N. G. and Scott, J. G. (2016). Mixtures, envelopes and hierarchical duality. \emph{Journal of the Royal Statistical Society Series B}, 78, 701 to 727.
+
+\bibitem{PS25} Polson, N. G. and Sokolov, V. (2025). $MC^2$ mixed integer and linear programming. arXiv 2511.20575.
+
+\bibitem{PSW13} Polson, N. G., Scott, J. G. and Windle, J. (2013). Bayesian inference for logistic models using P\'olya Gamma latent variables. \emph{Journal of the American Statistical Association}, 108, 1339 to 1349.
+
+\bibitem{Pin68} Pincus, M. (1968). A closed form solution of certain programming problems. \emph{Operations Research}, 16, 690 to 694.
+
+\bibitem{Rad97} Radhakrishnan, J. (1997). An entropy proof of Bregman's theorem. \emph{Journal of Combinatorial Theory Series A}, 77, 161 to 164.
+
+\bibitem{Rub99} Rubinstein, R. Y. (1999). The cross entropy method for combinatorial and continuous optimization. \emph{Methodology and Computing in Applied Probability}, 1, 127 to 190.
+
+\bibitem{Ryser63} Ryser, H. J. (1963). \emph{Combinatorial Mathematics}. Carus Mathematical Monographs 14, Mathematical Association of America.
+
+\bibitem{Str88} Strassen, V. (1988). The asymptotic spectrum of tensors. \emph{Journal f\"ur die reine und angewandte Mathematik}, 384, 102 to 152.
+
+\bibitem{Val79} Valiant, L. G. (1979). Completeness classes in algebra. In \emph{Proceedings of the 11th ACM Symposium on Theory of Computing}, 249 to 261.
+
+\bibitem{Walter17} Walter, C. (2017). Point process based Monte Carlo estimation. \emph{Statistics and Computing}, 27, 219 to 236.
+
+\bibitem{ZBCL97} Zhao, L. C., Bai, Z. D., Chao, C. C. and Liang, W. Q. (1997). Error bound in a central limit theorem of double indexed permutation statistics. \emph{Annals of Statistics}, 25, 2210 to 2227.
+
+\bibitem{dBKMR05} de Boer, P. T., Kroese, D. P., Mannor, S. and Rubinstein, R. Y. (2005). A tutorial on the cross entropy method. \emph{Annals of Operations Research}, 134, 19 to 67.
+
 \end{thebibliography}
 
 \cleardoublepage

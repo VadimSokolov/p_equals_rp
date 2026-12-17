@@ -1,7 +1,7 @@
 # Chapter 7. The Three Barriers
 
 <!-- cite:begin -->
-From *P = RP: A Monte Carlo Program for P versus NP* by Nick Polson and Vadim Sokolov (2026), chapter 7. Cite as Polson and Sokolov (2026), *P = RP: A Monte Carlo Program for P versus NP*, edition 1, https://doi.org/10.5281/zenodo.23738431. Book page: https://vsokolov.org/books/p_equals_rp/. Source: https://github.com/VadimSokolov/p_equals_rp.
+From *P = RP: A Monte Carlo Program for P versus NP* by Nick Polson and Vadim Sokolov (2026), chapter 7. Cite as Polson and Sokolov (2026), *P = RP: A Monte Carlo Program for P versus NP*, edition 1, https://doi.org/10.5281/zenodo.25339300. Book page: https://vsokolov.org/books/p_equals_rp/. Source: https://github.com/VadimSokolov/p_equals_rp.
 <!-- cite:end -->
 
 This chapter explains why P versus NP has resisted every known technique through three barrier theorems: relativization (Baker, Gill and Solovay: there are oracles making P = NP and P not equal to NP), natural proofs (Razborov and Rudich: a natural property useful against circuits contradicts pseudorandom functions) and algebrization (Aaronson and Wigderson). It sketches why each holds and which known results (interactive proofs, PCP) escape relativization by arithmetization. It then asks where the Monte Carlo program stands. The sampling half would require a mixing time bound for a concrete Markov chain, which is neither relativizing nor natural, although it must go the wrong way relative to the truth. The derandomization half, a deterministic hitting set, is a circuit lower bound by Kabanets and Impagliazzo, so all barriers apply in full. The chapter states that neither half is a proof and that the book claims neither.

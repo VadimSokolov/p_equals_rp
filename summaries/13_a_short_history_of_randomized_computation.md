@@ -1,7 +1,7 @@
 # Chapter 13. A Short History of Randomized Computation
 
 <!-- cite:begin -->
-From *P = RP: A Monte Carlo Program for P versus NP* by Nick Polson and Vadim Sokolov (2026), chapter 13. Cite as Polson and Sokolov (2026), *P = RP: A Monte Carlo Program for P versus NP*, edition 1, https://doi.org/10.5281/zenodo.23738431. Book page: https://vsokolov.org/books/p_equals_rp/. Source: https://github.com/VadimSokolov/p_equals_rp.
+From *P = RP: A Monte Carlo Program for P versus NP* by Nick Polson and Vadim Sokolov (2026), chapter 13. Cite as Polson and Sokolov (2026), *P = RP: A Monte Carlo Program for P versus NP*, edition 1, https://doi.org/10.5281/zenodo.25339300. Book page: https://vsokolov.org/books/p_equals_rp/. Source: https://github.com/VadimSokolov/p_equals_rp.
 <!-- cite:end -->
 
 This chapter sketches the history of randomized computation and Monte Carlo counting. It begins with Valiant's counting classes and Toda's theorem, continues with the early randomized algorithms (the Metropolis algorithm, the Solovay and Strassen and Rabin primality tests, Gill's definition of RP, BPP, ZPP and PP, polynomial identity testing and the Schwartz and Zippel lemma), and then the hardness versus randomness program (Yao, Blum and Micali, Nisan and Wigderson, Impagliazzo and Wigderson) and Impagliazzo's five worlds. A final part traces Monte Carlo counting: Knuth's estimator for backtrack trees, splitting (Kahn and Harris), Jerrum, Valiant and Vazirani on counting and sampling, annealed importance sampling, nested sampling, and the observation of Polson and Scott that every ladder of distributions traverses the quantile function of the likelihood. It is a survey and presents no new theorem.

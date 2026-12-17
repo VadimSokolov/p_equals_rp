@@ -93,6 +93,47 @@ A sample within total variation $\delta$ of stationarity costs a number of chain
 
 For the unconditioned queens, the exponent $1.8$ measured in Chapter~\ref{ch:experiments2} (fit $1.76$) is the integrated autocorrelation time of one observable and is not the relaxation time $t^*$; the relaxation time measured in this book grows like $N^{3}$ (Chapter~\ref{ch:otherhyp}, $N = 8$ to $12$, log log slope about $3.1$). The theorem counts all $K + 1$ energy levels, at most $\binom N2 + 1$, so with $t^* \approx N^3$ and $\log|\cX| \approx N \log N$ it gives $O(N^{8} \log N / \epsilon^2)$ chain steps; if only about $2N$ rungs are needed, as in the empirical walk (an assumption the theorem does not cover), it gives $O(N^{6} \log N / \epsilon^2)$. Neither is claimed to match the empirical cost of Chapter~\ref{ch:experiments2}, which counts elementary operations rather than chain steps. These are bounds conditional on the measured, not proved, relaxation time.
 
+\section{A refinement for the queens with explicit dependence on $N$}
+
+Theorem~\ref{vp:thm:fpras} refines Theorem~\ref{thm:condfpras_rates} for the queens: the ratio bound may decay with $N$, the disconnected levels below $s_0$ are crossed in one ratio $r_*$, and the levels above $\EE h + 2\sqrt{\Var h}$ are replaced by one factor from uniform sampling, so that about $2N/3$ rungs suffice and the bound becomes $O(N^3 \log N/(\rho_N g_N \varepsilon^2))$; with $g_N \approx N^{-3}$ and $\rho_N$ bounded below this is the $N^6 \log N$ case of the remark after Theorem~\ref{thm:condfpras_rates}, now proved under hypotheses (A) and (B). Everything in this section remains conditional on hypotheses (A) and (B) below.
+
+Fix a level $s_0 \ge 0$; the tables suggest $s_0 = 2$. Let $s_1 = \lceil \EE h + 2 \sqrt{\Var\, h} \rceil$, which by Lemma~\ref{att:lem:meanh} and Theorem~\ref{att:thm:var} is at most $2N/3 + 2\sqrt N$ for large $N$, and write
+\[
+r_s = \PP_U\{h \le s - 1 \mid h \le s\} \ (s_0 < s \le s_1), \ \ r_* = \PP_U\{h = 0 \mid h \le s_0\}.
+\]
+Consider two hypotheses.
+\begin{enumerate}
+\item[(A)] For every $s_0 \le s \le s_1$ the lazy transposition chain on $\{h \le s\}$, which with probability one half proposes a uniform transposition and rejects it if it leaves the set, is irreducible with spectral gap at least $g_N$.
+\item[(B)] $r_s \ge \rho_N$ for every $s_0 < s \le s_1$, and $r_* \ge \rho_N$.
+\end{enumerate}
+
+\begin{theorem}[conditional approximation scheme]\label{vp:thm:fpras}
+Assume (A) and (B). Then for every $0 < \varepsilon \le 1$ there is a randomized algorithm that returns $\hat Q$ with $(1 - \varepsilon) Q(N) \le \hat Q \le (1+\varepsilon) Q(N)$ with probability at least $3/4$, using
+\[
+O\!\left( \frac{N^3 \log N}{\rho_N\, g_N\, \varepsilon^2} \Bigl( 1 + \frac{\log (1/(\rho_N \varepsilon))}{N \log N} \Bigr) \right)
+\]
+steps of the chain. In particular, if $g_N$ and $\rho_N$ are bounded below by inverse polynomials in $N$, then $Q(N)$ has a fully polynomial randomized approximation scheme.
+\end{theorem}
+
+\begin{proof}
+Write $L = s_1 - s_0 + 2$ and
+\[
+\frac{Q(N)}{N!} = \PP_U\{h \le s_1\} \cdot \prod_{s = s_0 + 1}^{s_1} r_s \cdot r_* ,
+\]
+a product of $L$ factors. By Chebyshev's inequality $\PP_U\{h \le s_1\} \ge 3/4$, so every factor is at least $\rho = \min(\rho_N, 3/4)$.
+
+\emph{Sampling.} The first factor is estimated from uniform random permutations. For the others we need draws from the uniform law $\pi_s$ on $\{h \le s\}$. Start the chain of (A) at a fixed solution of the $N$ queens problem, which lies in every level set; explicit solutions are known for all $N \ge 4$. The chain is reversible with respect to $\pi_s$ and lazy, so after $t$ steps its law is within total variation $\tfrac12 \pi_s(x)^{-1/2} (1 - g_N)^t \le \tfrac12 \sqrt{N!}\, e^{-g_N t}$ of $\pi_s$. With $t = \lceil g_N^{-1} ( \tfrac12 \log N! + \log (1/(2\delta)) ) \rceil$ this is at most $\delta$.
+
+\emph{Estimation.} For each factor take $n$ independent draws and let $\hat r$ be the fraction that fall in the smaller set. Then $\EE \hat r = \tilde r$ with $|\tilde r - r| \le \delta$, and $\Var(\hat r)/\tilde r^2 \le 1/(n \tilde r)$. Take $\delta = \rho \varepsilon / (4L)$, so that $\tilde r \ge \rho/2$ and the product of the $\tilde r$ is within a factor $1 \pm \varepsilon/3$ of the product of the $r$. The factors are independent, so the relative variance of the product of the $\hat r$ is at most $(1 + 2/(n\rho))^L - 1$, which is at most $\varepsilon^2/16$ for $n = \lceil 64 L / (\rho \varepsilon^2) \rceil$. By Chebyshev's inequality the product is within a factor $1 \pm \varepsilon/2$ of its mean with probability at least $3/4$. Multiplying by $N!$ gives $\hat Q$ within $1 \pm \varepsilon$ of $Q(N)$.
+
+\emph{Cost.} There are $L n$ draws of $t$ steps each, with $L \le N$ for large $N$, $n = O(N/(\rho \varepsilon^2))$ and $t = O(g_N^{-1}(N \log N + \log(N/(\rho\varepsilon))))$.
+\end{proof}
+
+This is the product estimator of Jerrum, Valiant and Vazirani \cite{JVV} and of Dyer, Frieze and Kannan \cite{DFK}, run down the vertical axis, with the exact variance of Theorem~\ref{att:thm:var} fixing where to start and the enumerations of Table~\ref{vp:tab:exactmix} fixing where to stop. It reduces the randomized half of the programme to two statements, each of which can be tested.
+
+For (A), Table~\ref{vp:tab:exactmix} gives gaps of order $N^{-2}$ at levels two and three for $N \le 9$ and $2/(N-1)$ at the top; nothing is known in between for large $N$. For (B), the exact counts at $N = 9$ give $r_s = 0.18, 0.33, 0.50, 0.64$ for $s = 2, 3, 4, 5$, and $r_* = 0.024$ and $0.017$ at $N = 8$ and $9$ with $s_0 = 2$. From the profiles of Figure~\ref{vp:fig:profile}, $r_*$ is about $3 \times 10^{-3}$, $3 \times 10^{-3}$ and $10^{-3}$ at $N = 12, 16, 20$; each comes from a single run, so the profiles show a decay in $N$ without determining its rate, and a decay between $N^{-2}$ and $N^{-3}$ is consistent with them. By Corollary~\ref{att:cor:slope} the ratios $r_s$ are $e^{-\beta(s/N)}$ to leading order, so (B) at the upper levels is the statement that the inverse temperature stays bounded away from the bottom, and at the bottom it is a polynomial refinement of the large deviation principle. With $g_N \approx N^{-2}$ (the levels $s \ge 2$ of Table~\ref{vp:tab:exactmix}; the giant component of $\{h \le 1\}$ in Table~\ref{tab:gap} has $g_N \approx N^{-3}$) and $\rho_N \approx N^{-3}$ the bound of Theorem~\ref{vp:thm:fpras} is $N^{8} \log N / \varepsilon^2$: polynomial, and far from practical, as first bounds of this kind are.
+
+
 \section{The vertical hitting set lemma}
 
 \begin{lemma}

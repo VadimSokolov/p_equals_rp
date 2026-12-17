@@ -32,6 +32,13 @@ What the book proves, what it cites, and what it conjectures, each in one line w
 \item[Swap neighbourhood] A swap of two rows of a solution creates at most four attacks. Chapter~\ref{ch:mixingproof}.
 \item[Mixing reduction] The swap chain on $G_N$ is reversible, irreducible and aperiodic with uniform stationary law; conductance $\Phi_N \ge N^{-c'}$ gives mixing time $O(N^{2c'} (N \log N + \log(1/\epsilon)))$, and polynomial mixing gives $\Phi_N \ge N^{-c-1}$. Chapter~\ref{ch:mixingproof}.
 \item[Block chain validity] The block chain is reversible on the level set and irreducible under block connectivity. Chapter~\ref{ch:swendsen}.
+\item[Reduced Simkin entropy] With $\eta(x) = -x \log x$, Simkin's queenon entropy is $H_q(\gamma) = -3 - D(\gamma \| \mathcal{U}_\square) + \int \eta(1-\rho^{+}) + \int \eta(1-\rho^{-})$, so $\alpha - 1 = \min_\gamma \{ 2 + D(\gamma \| \mathcal{U}_\square) - \int \eta(1-\rho^{+}) - \int \eta(1-\rho^{-}) \}$, with value $-2$ at the uniform queenon. Chapter~\ref{ch:attacks}.
+\item[Temperature is the slope of the vertical axis] $I_N'(c) = -\beta_N(c)$ and $I_N''(c) = N / \Var_{\beta_N(c)}(h)$, so tempering and nested sampling are Legendre duals and the sampler spends its steps in proportion to $\beta$. Chapter~\ref{ch:attacks}.
+\item[Lower tail at linear scale] $\PP_U\{h \le (2/3 - \varepsilon)N\} \le 2 e^{-r(\varepsilon) N}$ for every $\varepsilon > 0$ and all large $N$; unconditionally $\limsup N^{-1} \log \PP_U\{h \le cN\} < 0$ for every $c < 2/3$. Chapter~\ref{ch:attacks}.
+\item[Exact variance of the attack count] For $N \ge 4$, $\Var\, h$ is an explicit rational function of $N$ on each parity class, with $\Var\, h / N = 61/90 - 29/(90N) + O(N^{-2})$ and not the Poisson $2/3$. Computer assisted, by an Ehrhart reduction to finitely many exact values. Chapter~\ref{ch:attacks}.
+\item[Cumulants and central limit theorem] $|\kappa_r(h)| \le c_r N$ for every $r$, and $(h - 2N/3)/\sqrt{61N/90} \Rightarrow N(0,1)$ with convergence of all moments, through F\'eray's weighted dependency graphs. Chapter~\ref{ch:attacks}.
+\item[The upper tail is not Gaussian] $\PP_U\{h \ge \binom{k}{2}\} \ge (N-k)!/N!$, so no moderate deviation principle holds above the mean at scales $a_N$ with $a_N^2/(N^{3/2} \log N) \to \infty$. Chapter~\ref{ch:attacks}.
+\item[Nested sampling with exact level set draws] With a tie breaking label and $K$ live points, $\log \hat Q$ is unbiased with variance $H/K + 1/K^2$ and expected cost $K H$ oracle calls. Chapters~\ref{ch:nested}, \ref{ch:vpmc}.
 \end{description}
 
 \section*{Computed in this book}
@@ -55,6 +62,21 @@ What the book proves, what it cites, and what it conjectures, each in one line w
 \item[Depth growth] On random boards with two or three fixed queens the shattering depth is $3$ on $75$ of $80$ boards at $N = 12$, and $3$ on $22$ and $4$ on $18$ of $40$ boards at $N = 14$; at $N = 16$, with four or five fixed queens, it is $4$ on $12$ and $3$ on $4$ of $16$ boards. Chapter~\ref{ch:open}.
 \item[Window divergence] The divergence from the solution law to the best order $k$ Markov family grows linearly in $N$ for fixed $k$, and the window needed for one nat is about $N/2$. Chapter~\ref{ch:open}.
 \item[No thermal transition] Energy fluctuations monotone in temperature for $N \le 11$. Chapter~\ref{ch:open}.
+\item[Level set gaps under transpositions] Exact spectral gaps for $N \le 9$: $\{h \le 1\}$ is disconnected at $N = 6, 7, 9$ and has gap $0.0033$ at $N = 8$; $\{h \le 2\}$ is connected with gaps $0.089, 0.044, 0.034, 0.028$ at $N = 6$ to $9$, consistent with order $N^{-2}$ at each fixed level. Chapter~\ref{ch:vpmc}.
+\item[Nested sampling to $N = 20$] Forty runs for each $N$ with $K = 500$: the step count matches $K H$ to within a third of a percent, the mean of $\hat Q / Q$ is within three percent of one, and the spread exceeds $\sqrt{H/K}$ by five to fifty percent with no trend in $N$. At $N = 16$ the spread falls from $0.75$ at two inner moves to $0.22$ at sixty and $0.16$ at two hundred, against the predicted $0.17$. Chapter~\ref{ch:vpmc}.
+\item[Pressure and rate function of the tempered model] $-\psi_N(\beta)$ and its Legendre transform for $N = 12, 16, 20, 24$ by thermodynamic integration, recovering $H/N = 0.869$ to $0.905$ to within one percent in the exponent; the computed rate lies above the Poisson rate for $c \le 0.3$ and shows no corner. Chapter~\ref{ch:attacks}.
+\end{description}
+
+\section*{Conditional}
+
+Results that hold only under a stated hypothesis. The first two assume a claimed theorem of 2026 that is unrefereed and that no human mathematician has checked; the others assume mixing, ratio or regularity hypotheses stated with them.
+
+\begin{description}[style=nextline]
+\item[Identity test from the claimed separation] If Claimed Theorem~\ref{vp:thm:main} is correct, identity testing of circuits over $\mathbb{Z}$ of size $n$ and formal degree at most $n^b$ can be done deterministically in time $2^{2^{O((\log n)^{3/4})}}$, which is subexponential and not polynomial. Chapter~\ref{ch:vpvnp}.
+\item[The arithmetic obstruction discharged] If the same claimed theorem is correct, the arithmetic conclusion of the Kabanets Impagliazzo implication already holds, so a proof of $\Pc = \RP$ would no longer be known to carry an unproved arithmetic lower bound with it; the Boolean obstruction is untouched, and no hitting set generator follows. Chapter~\ref{ch:vpvnp}.
+\item[Approximation scheme for $Q(N)$] Under (A), a spectral gap at least $g_N$ for the transposition chain on $\{h \le s\}$ at every level from $s_0$ to $s_1$, and (B), rung ratios at least $\rho_N$, there is an estimator within $1 \pm \varepsilon$ of $Q(N)$ with probability $3/4$ in $O(N^3 \log N / (\rho_N g_N \varepsilon^2))$ chain steps, and an FPRAS when $g_N$ and $\rho_N$ are bounded below by inverse polynomials. Chapter~\ref{ch:theorems}.
+\item[Large deviation principle for the attack count] If the pressure $\psi$ exists and is differentiable on $(0, \infty)$, then $N^{-1} \log \PP_U\{h \le cN\} \to -I(c)$ for $0 < c < 2/3$, with $I$ convex and decreasing, $I(2/3) = 0$ and $I(0+) \le \alpha - 1$. Chapter~\ref{ch:attacks}.
+\item[Moderate deviations in the lower tail] If the tilted variance per queen tends to $61/90$ uniformly near $\beta = 0$, then $N a_N^{-2} \log \PP_U\{h \le \EE h - x a_N\} \to -45 x^2 / 61$ for $\sqrt N \ll a_N \ll N$. Chapter~\ref{ch:attacks}.
 \end{description}
 
 \section*{Cited}
@@ -73,4 +95,5 @@ Gent, Jefferson and Nightingale (queens completion $\NP$ and $\sharpP$ complete)
 \item[Random queens completion threshold] A shattering threshold $\kappa_c$ in the fraction of randomly fixed queens. Chapter~\ref{ch:ogp}.
 \item[Ordinate chain mixing] Under the Polson Scott weight the log ordinate chain is a reflected symmetric walk with Laplace increments; we conjecture that it mixes in $O(\log^2(1/\rho))$ steps in the reflected model from a warm start, with exact $Z$ and exact draws. We do not prove this. Chapter~\ref{ch:polsonscott}.
 \item[Hitting set form] A polynomial time hitting set generator for all small circuits (equivalently $\mathrm{prRP} = \mathrm{prP}$) implies $\Pc = \RP$; whether such a generator exists is open, and the converse implication is not known. Chapter~\ref{ch:prp}.
+\item[Limit shape through the pressure] The pressure $\psi$ exists, is differentiable, and $\lim_{\beta \to \infty} \psi(\beta) = -(\alpha - 1)$; this is the rate function conjecture of Chapter~\ref{ch:entropy} in Legendre form, and the one sided statement, that $\limsup N^{-1} \log \PP_U\{h \le cN\} < 0$ for every $c < 2/3$, is proved. Chapter~\ref{ch:attacks}.
 \end{description}

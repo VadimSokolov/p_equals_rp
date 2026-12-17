@@ -10,9 +10,9 @@ authors:
   given-names: Vadim
   orcid: https://orcid.org/0000-0002-6618-2965
   affiliation: Operations Research, George Mason University
-version: 1.0.0
-doi: 10.5281/zenodo.23738431
-date-released: '2026-10-28'
+version: 1.1.0
+doi: 10.5281/zenodo.25339300
+date-released: '2026-12-17'
 license: CC-BY-4.0
 repository-code: https://github.com/VadimSokolov/p_equals_rp
 url: https://vsokolov.org/books/p_equals_rp/
@@ -35,7 +35,10 @@ abstract: 'Counting the solutions of the N queens problem is a rare event probab
   Part I sets out the problem from Hilbert, Turing and Shannon to the randomized classes RP and BPP, the barriers, the exponential time hypothesis, Kolmogorov complexity and pseudorandomness. Part II is the queens: Gauss and Nauck, the rare event reformulation, Simkin''s queenon, entropy and rate functions. Part III develops the machinery: product estimators, mixing times, cross entropy, Lorenz curves, vertical likelihood and its Yakowitz type error bounds, nested sampling, sequential Monte Carlo and generative Bayesian computation.
 
 
-  Part IV states the program. The sampling half proves that NP = RP is equivalent to polynomial time sampling and approximate counting of the completions of partial queens boards, and states as conjectures the mixing conditions under which a vertical walk on the energy levels would deliver them. The derandomization half, which gives the book its title, restates promise RP = promise P, which implies P = RP, as the known hitting set problem on the quantile axis and does not claim a proof. The book reports exact computations on the queens: the density of states, the giant component of solutions on conditioned boards, the shattering depth of the bottom level sets, and spectral gaps, all reproducible from the code in its repository, and ends with the open problems and their status.'
+  Part IV states the program. The sampling half proves that NP = RP is equivalent to polynomial time sampling and approximate counting of the completions of partial queens boards, and states as conjectures the mixing conditions under which a vertical walk on the energy levels would deliver them. The derandomization half, which gives the book its title, restates promise RP = promise P, which implies P = RP, as the known hitting set problem on the quantile axis and does not claim a proof. The book reports exact computations on the queens: the density of states, the giant component of solutions on conditioned boards, the shattering depth of the bottom level sets, and spectral gaps, all reproducible from the code in its repository, and ends with the open problems and their status.
+
+
+  Version 1.1.0 adds three chapters. The first discusses a claimed algebraic separation of VP from VNP, an unrefereed formal claim that no human mathematician has checked, and asks what it would say about P = RP: it leaves Boolean randomized computation untouched, and every consequence drawn from it, among them a conditional deterministic identity test, is conditional on the claim. The second is the attack count of a uniform permutation, with its exact variance on each parity class, its asymptotic normality and the large deviation theory that goes with it. The third reads the Monte Carlo program again in that light, with new computations, design principles for a vertical sampler and the open problems that remain.'
 preferred-citation:
   type: book
   title: 'P = RP: A Monte Carlo Program for P versus NP'
@@ -48,7 +51,7 @@ preferred-citation:
     orcid: https://orcid.org/0000-0002-6618-2965
     affiliation: Operations Research, George Mason University
   year: 2026
-  doi: 10.5281/zenodo.23738431
+  doi: 10.5281/zenodo.25339300
   url: https://vsokolov.org/books/p_equals_rp/
   publisher:
     name: Independently published
